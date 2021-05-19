@@ -1,0 +1,2 @@
+# FeatureExtraction_AllanVariance_AllanVarianceClassLibrary
+The MATLAB class library for demonstrating Allan Variance methods
