@@ -1,0 +1,141 @@
+function optimal_interval = fcn_optimalCorrelationIntervalUsingAVAR(...
+                            allan_variance, list_of_correlation_intervals, ...
+                            varargin)
+% fcn_optimalCorrelationIntervalUsingAVAR
+%   This function computes correlation interval at which allan variance is
+%   minimized.
+%   Preference 1: Minimum correlation interval at which the first
+%   truss/minimum is visible.
+%   Preference 2: Correlation interval at which allan variance is
+%   minimized.
+%
+% FORMAT:
+%
+%   optimal_interval = fcn_optimalCorrelationIntervalUsingAVAR(...
+%                      allan_variance, list_of_correlation_intervals)
+%
+% INPUTS:
+%
+%   allan_variance: A Mx1 vector of allan variance.
+%   list_of_correlation_intervals: A Mx1 vector containing list of 
+%   correlation intervals.
+%   varargin: figure number for debugging.
+%
+% OUTPUTS:
+%
+%   optimal_interval: An optimal interval/window length at which allan
+%   variance is minimized.
+%
+% EXAMPLES:
+%
+%   See the script:
+%       script_test_fcn_optimalCorrelationIntervalUsingAVAR.m 
+%       for a full test suite.
+%
+% This function was written on 2021_05_15 by Satya Prasad
+% Questions or comments? szm888@psu.edu
+%
+
+flag_do_debug = 0; % Flag to plot the results for debugging
+flag_check_inputs = 1; % Flag to perform input checking
+
+st = dbstack; %#ok<*UNRCH>
+if flag_do_debug
+    fprintf(1, 'STARTING function: %s, in file: %s\n', st(1).name, st(1).file);
+end
+
+%% Check input arguments
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%   _____                   _       
+%  |_   _|                 | |      
+%    | |  _ __  _ __  _   _| |_ ___ 
+%    | | | '_ \| '_ \| | | | __/ __|
+%   _| |_| | | | |_) | |_| | |_\__ \
+%  |_____|_| |_| .__/ \__,_|\__|___/
+%              | |                  
+%              |_| 
+% See: http://patorjk.com/software/taag/#p=display&f=Big&t=Inputs
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+if flag_check_inputs
+    % Are there the right number of inputs?
+    if 2>nargin || 3<nargin
+        error('Incorrect number of input arguments')
+    end
+    
+    % Check input type and domain
+    fcn_inputChecker(allan_variance, 'avar data');
+    fcn_inputChecker(list_of_correlation_intervals, 'avar interval');
+    if numel(allan_variance)~=numel(list_of_correlation_intervals)
+        error('allan_variance and list_of_correlation_intervals input must be of same length');
+    end
+end
+
+if 3 == nargin
+    fig_num = varargin{1};
+    flag_do_debug = 1;
+elseif 1 == flag_do_debug
+    fig = figure;
+    fig_num = fig.Number;
+end
+
+%% Calculate Optimal Interval
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%   __  __       _       
+%  |  \/  |     (_)      
+%  | \  / | __ _ _ _ __  
+%  | |\/| |/ _` | | '_ \ 
+%  | |  | | (_| | | | | |
+%  |_|  |_|\__,_|_|_| |_|
+% 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Change in allan variance. As the correlation interval is strictly
+% increasing, the sign of derivative of AVAR curve is same as the sign of 
+% change in allan variance
+change_in_avar = diff(allan_variance);
+length_of_change_in_avar = numel(change_in_avar);
+
+% If there is a minimum/truss in AVAR curve, the sign of derivatives will
+% change across the minimum implies the product of successive derivatives
+% will have non-positive sign.
+product_of_succesive_derivatives = ...
+    change_in_avar(1:length_of_change_in_avar-1).*...
+    change_in_avar(2:length_of_change_in_avar); 
+list_of_optimal_intervals = list_of_correlation_intervals(...
+    [false; (0>=product_of_succesive_derivatives)]);
+
+% Optimal interval will be the minimum interval where the sign of 
+% derivative of the AVAR curve changes
+if ~isempty(list_of_optimal_intervals)
+    optimal_interval = list_of_optimal_intervals(1);
+else
+    [~,ind] = min(allan_variance);
+    optimal_interval = list_of_correlation_intervals(ind);    
+end
+
+%% Any debugging?
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%   _____       _                 
+%  |  __ \     | |                
+%  | |  | | ___| |__  _   _  __ _ 
+%  | |  | |/ _ \ '_ \| | | |/ _` |
+%  | |__| |  __/ |_) | |_| | (_| |
+%  |_____/ \___|_.__/ \__,_|\__, |
+%                            __/ |
+%                           |___/ 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+if flag_do_debug
+    figure(fig_num)
+    hold on
+    plot(list_of_correlation_intervals, allan_variance, 'b')
+    xline(optimal_interval, 'r');
+    grid on
+    set(gca,'XScale','log')
+    set(gca,'YScale','log')
+    ylabel('Allan Variance')
+    xlabel('Correlation Interval [No Units]')
+    legend('AVAR Curve', 'Optimal Interval')
+    
+    fprintf(1, 'ENDING function: %s, in file: %s\n\n', st(1).name, st(1).file);
+end
+
+end

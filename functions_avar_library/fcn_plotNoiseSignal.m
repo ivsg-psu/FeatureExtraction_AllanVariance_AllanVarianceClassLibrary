@@ -1,0 +1,66 @@
+function fcn_plotNoiseSignal(noise_signal, time, varargin)
+%% fcn_plotNoiseSignal
+%   This function plots noise signal
+%
+% FORMAT:
+%
+%   fcn_plotNoiseSignal(noise_signal, time, varargin)
+%
+% INPUTS:
+%
+%   noise_signal: A N x 1 vector of data points.
+%   time: A N x 1 vector of time stamps corresponding to 'noise_signal'.
+%   varargin: figure number.
+%
+% OUTPUTS:
+%
+%   A plot of noise signal.
+%
+% This function was written on 2021_05_17 by Satya Prasad
+% Questions or comments? szm888@psu.edu
+%
+
+flag_check_inputs = 1; % Flag to perform input checking
+%% Check input arguments
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%   _____                   _       
+%  |_   _|                 | |      
+%    | |  _ __  _ __  _   _| |_ ___ 
+%    | | | '_ \| '_ \| | | | __/ __|
+%   _| |_| | | | |_) | |_| | |_\__ \
+%  |_____|_| |_| .__/ \__,_|\__|___/
+%              | |                  
+%              |_| 
+% See: http://patorjk.com/software/taag/#p=display&f=Big&t=Inputs
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+if flag_check_inputs
+    % Are there the right number of inputs?
+    if 2>nargin || 3<nargin
+        error('Incorrect number of input arguments')
+    end
+end
+
+if 3 == nargin
+    fig_num = varargin{1};
+else
+    fig = figure;
+    fig_num = fig.Number;
+end
+
+%% Plot the noise signal
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%   __  __       _       
+%  |  \/  |     (_)      
+%  | \  / | __ _ _ _ __  
+%  | |\/| |/ _` | | '_ \ 
+%  | |  | | (_| | | | | |
+%  |_|  |_|\__,_|_|_| |_|
+% 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+figure(fig_num)
+plot(time,noise_signal,'Linewidth',1.2)
+grid on
+ylabel('Noise Signal')
+xlabel('Time [s]')
+
+end
