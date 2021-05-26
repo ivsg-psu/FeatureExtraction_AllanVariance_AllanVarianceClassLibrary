@@ -1,10 +1,10 @@
-function fcn_plotNoiseSignal(noise_signal, time, varargin)
-%% fcn_plotNoiseSignal
+function fcn_AVAR_plotNoiseSignal(noise_signal,time,varargin)
+%% fcn_AVAR_plotNoiseSignal
 %   This function plots noise signal
 %
 % FORMAT:
 %
-%   fcn_plotNoiseSignal(noise_signal, time, varargin)
+%   fcn_AVAR_plotNoiseSignal(noise_signal,time)
 %
 % INPUTS:
 %
@@ -21,6 +21,7 @@ function fcn_plotNoiseSignal(noise_signal, time, varargin)
 %
 
 flag_check_inputs = 1; % Flag to perform input checking
+
 %% Check input arguments
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   _____                   _       
@@ -38,6 +39,10 @@ if flag_check_inputs
     if 2>nargin || 3<nargin
         error('Incorrect number of input arguments')
     end
+    
+    % Check input type and domain
+    fcn_AVAR_checkInputsToFunctions(noise_signal,'avar data');
+    fcn_AVAR_checkInputsToFunctions(time,'time vector');
 end
 
 if 3 == nargin
@@ -60,7 +65,8 @@ end
 figure(fig_num)
 plot(time,noise_signal,'Linewidth',1.2)
 grid on
-ylabel('Noise Signal')
+title('Noise Signal')
+ylabel('Measurement')
 xlabel('Time [s]')
 
 end

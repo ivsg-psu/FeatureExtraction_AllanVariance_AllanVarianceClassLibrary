@@ -1,13 +1,13 @@
-function allan_variance = fcn_avar(data, list_of_correlation_intervals, ...
+function allan_variance = fcn_AVAR_avar(data,list_of_correlation_intervals,...
                           varargin)
-% fcn_avar
+% fcn_AVAR_avar
 %   This function computes allan variance of regularly sampled data over 
 %   correlation interval in 'list_of_correlation_intervals'. It uses normal 
 %   algorithm.
 %
 % FORMAT:
 %
-%   allan_variance = fcn_avar(data, list_of_correlation_intervals)
+%   allan_variance = fcn_AVAR_avar(data,list_of_correlation_intervals)
 %
 % INPUTS:
 %
@@ -24,7 +24,8 @@ function allan_variance = fcn_avar(data, list_of_correlation_intervals, ...
 % EXAMPLES:
 %
 %   See the script:
-%       script_test_fcn_avar.m and script_compare_fcn_avar_with_allanvar.m 
+%       script_test_fcn_AVAR_avar.m and 
+%       script_compare_fcn_AVAR_avar_with_allanvar.m 
 %       for a full test suite.
 %
 % This function was written on 2021_05_14 by Satya Prasad
@@ -58,8 +59,8 @@ if flag_check_inputs
     end
     
     % Check input type and domain
-    fcn_inputChecker(data, 'avar data');
-    fcn_inputChecker(list_of_correlation_intervals, 'avar interval');
+    fcn_AVAR_checkInputsToFunctions(data,'avar data');
+    fcn_AVAR_checkInputsToFunctions(list_of_correlation_intervals,'avar interval');
 end
 
 if 3 == nargin
@@ -93,7 +94,7 @@ for i = 1:number_of_correlation_intervals
     correlation_interval = list_of_correlation_intervals(i);
     allan_variance_sum = 0; % initialize Allan Variance sum to zero
     for m = 1:(number_of_datapoints-2*correlation_interval)
-        allan_variance_sum = allan_variance_sum + ...
+        allan_variance_sum = allan_variance_sum+...
             (mean(data((m+correlation_interval):(m+2*correlation_interval-1)))...
             -mean(data(m:(m+correlation_interval-1)))).^2;
     end
@@ -117,7 +118,7 @@ if flag_do_debug
     figure_title = inputname(1);
     figure_title('_' == figure_title) = ' ';
     figure(fig_num)
-    plot(list_of_correlation_intervals, allan_variance)
+    plot(list_of_correlation_intervals,allan_variance)
     grid on
     set(gca,'XScale','log')
     set(gca,'YScale','log')
