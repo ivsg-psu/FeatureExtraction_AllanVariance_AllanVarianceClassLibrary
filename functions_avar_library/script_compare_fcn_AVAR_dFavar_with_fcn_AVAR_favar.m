@@ -1,5 +1,5 @@
-%% script_compare_fcn_dFavar_with_fcn_favar.m
-% This script comares 'fcn_dFavar' with 'fcn_favar' on a noise signal 
+%% script_compare_fcn_AVAR_dFavar_with_fcn_AVAR_favar.m
+% This script comares 'fcn_AVAR_dFavar' with 'fcn_AVAR_favar' on a noise signal 
 % (Random Walk + White Noise)
 %
 % This script was written on 2021_05_15 by Satya Prasad
@@ -7,7 +7,7 @@
 %
 
 %% Prepare workspace
-clear all %#ok<CLALL>
+clear
 close all
 clc
 
@@ -26,27 +26,27 @@ horizon_size         = 32769; % (2^p + 1) form
 %% Noise generation: Random Walk + White Noise
 time_vector = (1/sampling_frequency)*(0:(number_of_time_steps-1));
 
-random_walk = fcn_generateRandomWalk(random_walk_coefficient, ....
+random_walk = fcn_AVAR_generateRandomWalk(random_walk_coefficient, ....
     sampling_frequency, mean_white_noise, number_of_time_steps); % generate random walk
-white_noise = fcn_generateWhiteNoise(power_spectral_density, ...
+white_noise = fcn_AVAR_generateWhiteNoise(power_spectral_density, ...
     sampling_frequency, mean_white_noise, number_of_time_steps); % generate white noise
 noise_signal = random_walk+white_noise; % random walk plus white noise
 
 %% Calculation of possible correlation intervals
 p = floor(log2(horizon_size));
 list_of_correlation_intervals = 2.^(1:(p-1))'; % A vector of correlation intervals
-list_of_correlation_time      = list_of_correlation_intervals/sampling_frequency; % A vector of correlation time
+list_of_correlation_time = list_of_correlation_intervals/sampling_frequency; % A vector of correlation time
 
 %% Dynamic Allan variance: D-FAVAR
 matrix_dfavar = zeros(number_of_time_steps-horizon_size+1, numel(list_of_correlation_intervals));
 for i = horizon_size:number_of_time_steps
     if i == horizon_size
-        clear fcn_dFavar;
+        clear fcn_AVAR_dFavar;
         data = noise_signal(1:horizon_size);
     else
         data = noise_signal(i-horizon_size:i);
     end
-    dfavar = fcn_dFavar(data, list_of_correlation_intervals); % calculate allan variance
+    dfavar = fcn_AVAR_dFavar(data, list_of_correlation_intervals); % calculate allan variance
     matrix_dfavar(i-horizon_size+1,:) = dfavar';
 end
 
@@ -54,7 +54,7 @@ end
 matrix_davar = zeros(number_of_time_steps-horizon_size+1, numel(list_of_correlation_intervals));
 for i = horizon_size:number_of_time_steps
     data  = noise_signal(i-horizon_size+1:i);
-    davar = fcn_favar(data, list_of_correlation_intervals); % calculate allan variance
+    davar = fcn_AVAR_favar(data, list_of_correlation_intervals); % calculate allan variance
     matrix_davar(i-horizon_size+1,:) = davar';
 end
 
@@ -65,8 +65,9 @@ subplot(1,2,1)
 surf(tau_grid, time_step_grid, matrix_dfavar)
 set(gca,'XScale','log')
 set(gca,'ZScale','log')
-xlabel('Correlation Time [s]')
-ylabel('Time Step, n')
+set(gca,'Ydir','reverse')
+xlabel('Time Step')
+ylabel('Correlation Time [s]')
 zlabel('DAVAR')
 title('D-FAVAR')
 
@@ -74,8 +75,9 @@ subplot(1,2,2)
 surf(tau_grid, time_step_grid, matrix_davar)
 set(gca,'XScale','log')
 set(gca,'ZScale','log')
-xlabel('Correlation Time [s]')
-ylabel('Time Step, n')
+set(gca,'Ydir','reverse')
+xlabel('Time Step')
+ylabel('Correlation Time [s]')
 zlabel('DAVAR')
 title('FAVAR')
 

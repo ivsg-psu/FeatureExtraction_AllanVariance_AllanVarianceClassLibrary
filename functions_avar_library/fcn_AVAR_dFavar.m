@@ -1,6 +1,6 @@
-function dynamic_allan_variance = fcn_dFavar(data, ...
+function dynamic_allan_variance = fcn_AVAR_dFavar(data,...
                                   list_of_correlation_intervals)
-% fcn_dFavar
+% fcn_AVAR_dFavar
 %   This function computes dynamic allan variance of regularly sampled data 
 %   'data' for all the correlation intervals in
 %   'list_of_correlation_intervals'. It's a recursive algorithm over
@@ -8,7 +8,7 @@ function dynamic_allan_variance = fcn_dFavar(data, ...
 %
 % FORMAT:
 %
-%   dynamic_allan_variance = fcn_dFavar(data, list_of_correlation_intervals)
+%   dynamic_allan_variance = fcn_AVAR_dFavar(data,list_of_correlation_intervals)
 %
 % INPUTS:
 %
@@ -24,7 +24,7 @@ function dynamic_allan_variance = fcn_dFavar(data, ...
 % EXAMPLES:
 %
 %   See the script:
-%       script_compare_fcn_dFavar_with_fcn_favar.m for a full test suite.
+%       script_compare_fcn_AVAR_dFavar_with_fcn_AVAR_favar.m for a full test suite.
 %
 % This function was written on 2021_05_15 by Satya Prasad
 % Questions or comments? szm888@psu.edu
@@ -59,8 +59,8 @@ if flag_check_inputs
     
     if ~isempty(allan_variance)
         % Check the input type and domain
-        fcn_inputChecker(data, 'dfavar data');
-        fcn_inputChecker(list_of_correlation_intervals, 'favar interval');
+        fcn_AVAR_checkInputsToFunctions(data,'dfavar data');
+        fcn_AVAR_checkInputsToFunctions(list_of_correlation_intervals,'favar interval');
     end
 end
 
@@ -76,7 +76,7 @@ end
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 if isempty(allan_variance)
     % Initialization Step
-    allan_variance = fcn_favar(data, list_of_correlation_intervals); % Calculate allan variance
+    allan_variance = fcn_AVAR_favar(data, list_of_correlation_intervals); % Calculate allan variance
 else
     % Recurring Step
     number_of_datapoints            = numel(data); % number of data points in the INPUT data
