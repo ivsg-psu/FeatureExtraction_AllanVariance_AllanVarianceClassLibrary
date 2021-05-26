@@ -1,6 +1,6 @@
-function rate_random_walk_coefficient = fcn_characterizeRateRandomWalk(...
-                                        avar, list_of_correlation_time)
-%% fcn_characterizeRateRandomWalk
+function rate_random_walk_coefficient = fcn_AVAR_characterizeRateRandomWalk(...
+                                        avar,list_of_correlation_time)
+%% fcn_AVAR_characterizeRateRandomWalk
 %   This function characterizes rate random walk noise from AVAR of the data.
 %
 %% Reference:
@@ -10,7 +10,7 @@ function rate_random_walk_coefficient = fcn_characterizeRateRandomWalk(...
 % 
 % FORMAT:
 %
-%   rate_random_walk_coefficient = fcn_characterizeRateRandomWalk(avar, ...
+%   rate_random_walk_coefficient = fcn_AVAR_characterizeRateRandomWalk(avar, ...
 %                                  list_of_correlation_time)
 %
 % INPUTS:
@@ -25,7 +25,7 @@ function rate_random_walk_coefficient = fcn_characterizeRateRandomWalk(...
 % EXAMPLES:
 %
 %   See the script:
-%       script_test_fcn_characterizeRateRandomWalk.m for a full test suite.
+%       script_test_fcn_AVAR_characterizeRateRandomWalk.m for a full test suite.
 %
 % This function was written on 2021_05_14 by Satya Prasad
 % Questions or comments? szm888@psu.edu
@@ -58,8 +58,8 @@ if flag_check_inputs
     end
     
     % Check input type and domain
-    fcn_inputChecker(avar, 'avar');
-    fcn_inputChecker(list_of_correlation_time, 'correlation time');
+    fcn_AVAR_checkInputsToFunctions(avar,'avar');
+    fcn_AVAR_checkInputsToFunctions(list_of_correlation_time,'correlation time');
 end
 
 %% Linear Regression to estimate noise coefficient
