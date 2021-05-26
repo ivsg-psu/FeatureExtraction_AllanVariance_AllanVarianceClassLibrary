@@ -1,14 +1,14 @@
-function white_noise = fcn_generateWhiteNoise(power_spectral_density, ...
-                       sampling_frequency, mean_white_noise, ...
-                       number_of_time_steps, varargin)
-%% fcn_generateWhiteNoise
+function white_noise = fcn_AVAR_generateWhiteNoise(power_spectral_density,...
+                       sampling_frequency,mean_white_noise,...
+                       number_of_time_steps,varargin)
+%% fcn_AVAR_generateWhiteNoise
 %   This function generates white noise characterized by
 %   'power_spectral_density'.
 %
 % FORMAT:
 %
-%   white_noise = fcn_generateWhiteNoise(power_spectral_density, ...
-%                 sampling_frequency, mean_white_noise, ...
+%   white_noise = fcn_AVAR_generateWhiteNoise(power_spectral_density,...
+%                 sampling_frequency,mean_white_noise,...
 %                 number_of_time_steps)
 %
 % INPUTS:
@@ -26,7 +26,7 @@ function white_noise = fcn_generateWhiteNoise(power_spectral_density, ...
 % EXAMPLES:
 %
 %   See the script:
-%       script_test_fcn_generateWhiteNoise.m for a full test suite.
+%       script_test_fcn_AVAR_generateWhiteNoise.m for a full test suite.
 %
 % This function was written on 2021_05_14 by Satya Prasad
 % Questions or comments? szm888@psu.edu
@@ -59,10 +59,10 @@ if flag_check_inputs
     end
     
     % Check input type and domain
-    fcn_inputChecker(power_spectral_density, 'positive');
-    fcn_inputChecker(sampling_frequency, 'positive');
-    fcn_inputChecker(mean_white_noise, 'number');
-    fcn_inputChecker(number_of_time_steps, 'positive integer');
+    fcn_inputChecker(power_spectral_density,'positive');
+    fcn_inputChecker(sampling_frequency,'positive');
+    fcn_inputChecker(mean_white_noise,'number');
+    fcn_inputChecker(number_of_time_steps,'positive integer');
 end
 
 if 5 == nargin
@@ -88,8 +88,8 @@ end
 variance_white_noise = power_spectral_density*sampling_frequency;
 
 %% Noise generation: White Noise
-white_noise = normrnd(mean_white_noise, sqrt(variance_white_noise), ...
-                      number_of_time_steps, 1); % white noise
+white_noise = normrnd(mean_white_noise,sqrt(variance_white_noise),...
+                      number_of_time_steps,1); % white noise
 
 %% Any debugging?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -106,7 +106,7 @@ if flag_do_debug
     time_vector = (1/sampling_frequency)*(0:(number_of_time_steps-1))';
     
     figure(fig_num)
-    plot(time_vector, white_noise)
+    plot(time_vector,white_noise)
     grid on
     ylabel('Measurement')
     xlabel('Time [s]')
