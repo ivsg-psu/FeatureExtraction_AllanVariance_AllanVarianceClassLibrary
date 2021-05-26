@@ -1,18 +1,18 @@
-function [quadratic_noise, ramp_noise] = fcn_generateRateRamp(...
-                                         rate_ramp_noise_coefficient, ...
-                                         sampling_frequency, ...
-                                         number_of_time_steps, varargin)
-%% fcn_generateRateRamp
+function [quadratic_noise,ramp_noise] = fcn_AVAR_generateRateRamp(...
+                                        rate_ramp_noise_coefficient,...
+                                        sampling_frequency,...
+                                        number_of_time_steps,varargin)
+%% fcn_AVAR_generateRateRamp
 %   This function generates rate ramp noise characterized by 
 %   'rate_ramp_noise_coefficient'. Ramp noise in measurement rate results 
 %   quadratic noise in measurement.
 %
 % FORMAT:
 %
-%   [quadratic_noise, ramp_noise] = fcn_generateRateRamp(...
-%                                   rate_ramp_noise_coefficient, ...
-%                                   sampling_frequency, ...
-%                                   number_of_time_steps)
+%   [quadratic_noise,ramp_noise] = fcn_AVAR_generateRateRamp(...
+%                                  rate_ramp_noise_coefficient,...
+%                                  sampling_frequency,...
+%                                  number_of_time_steps)
 %
 % INPUTS:
 %
@@ -30,7 +30,7 @@ function [quadratic_noise, ramp_noise] = fcn_generateRateRamp(...
 % EXAMPLES:
 %
 %   See the script:
-%       script_test_fcn_generateRateRamp.m for a full test suite.
+%       script_test_fcn_AVAR_generateRateRamp.m for a full test suite.
 %
 % This function was written on 2021_05_14 by Satya Prasad
 % Questions or comments? szm888@psu.edu
@@ -63,9 +63,9 @@ if flag_check_inputs
     end
     
     % Check input type and domain
-    fcn_inputChecker(rate_ramp_noise_coefficient, 'positive');
-    fcn_inputChecker(sampling_frequency, 'positive');
-    fcn_inputChecker(number_of_time_steps, 'positive integer');
+    fcn_AVAR_checkInputsToFunctions(rate_ramp_noise_coefficient,'positive');
+    fcn_AVAR_checkInputsToFunctions(sampling_frequency,'positive');
+    fcn_AVAR_checkInputsToFunctions(number_of_time_steps,'positive integer');
 end
 
 if 4 == nargin
@@ -109,7 +109,7 @@ quadratic_noise = cumsum([0; ramp_noise(1:number_of_time_steps-1)]...
 if flag_do_debug
     figure(fig_num)
     subplot(2,1,1)
-    plot(time_vector, quadratic_noise)
+    plot(time_vector,quadratic_noise)
     grid on
     ylabel('Measurement')
     title('Rate Ramp')

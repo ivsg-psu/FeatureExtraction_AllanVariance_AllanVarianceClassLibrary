@@ -65,10 +65,10 @@ if flag_check_inputs
     end
     
     % Check input type and domain
-    fcn_inputChecker(rate_random_walk_coefficient,'positive');
-    fcn_inputChecker(sampling_frequency,'positive');
-    fcn_inputChecker(mean_white_noise,'number');
-    fcn_inputChecker(number_of_time_steps,'positive integer');
+    fcn_AVAR_checkInputsToFunctions(rate_random_walk_coefficient,'positive');
+    fcn_AVAR_checkInputsToFunctions(sampling_frequency,'positive');
+    fcn_AVAR_checkInputsToFunctions(mean_white_noise,'number');
+    fcn_AVAR_checkInputsToFunctions(number_of_time_steps,'positive integer');
 end
 
 if 5 == nargin
