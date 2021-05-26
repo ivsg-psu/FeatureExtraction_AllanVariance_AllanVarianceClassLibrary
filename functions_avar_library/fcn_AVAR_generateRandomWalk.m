@@ -1,18 +1,18 @@
-function [random_walk, white_noise] = fcn_generateRandomWalk(...
-                                      random_walk_coefficient, ...
-                                      sampling_frequency, mean_white_noise, ...
-                                      number_of_time_steps, varargin)
-%% fcn_generateRandomWalk
+function [random_walk,white_noise] = fcn_AVAR_generateRandomWalk(...
+                                     random_walk_coefficient,...
+                                     sampling_frequency,mean_white_noise,...
+                                     number_of_time_steps,varargin)
+%% fcn_AVAR_generateRandomWalk
 %   This function generates random walk noise characterized by 
 %   'random_walk_coefficient'. Random walk in measurement needs White noise 
 %   in measurement rate.
 %
 % FORMAT:
 %
-%   [random_walk, white_noise] = fcn_generateRandomWalk(...
-%                                random_walk_coefficient, ...
-%                                sampling_frequency, mean_white_noise, ...
-%                                number_of_time_steps)
+%   [random_walk,white_noise] = fcn_AVAR_generateRandomWalk(...
+%                               random_walk_coefficient,...
+%                               sampling_frequency,mean_white_noise,...
+%                               number_of_time_steps)
 %
 % INPUTS:
 %
@@ -30,7 +30,7 @@ function [random_walk, white_noise] = fcn_generateRandomWalk(...
 % EXAMPLES:
 %
 %   See the script:
-%       script_test_fcn_generateRandomWalk.m for a full test suite.
+%       script_test_fcn_AVAR_generateRandomWalk.m for a full test suite.
 %
 % This function was written on 2021_05_14 by Satya Prasad
 % Questions or comments? szm888@psu.edu
@@ -63,10 +63,10 @@ if flag_check_inputs
     end
     
     % Check input type and domain
-    fcn_inputChecker(random_walk_coefficient, 'positive');
-    fcn_inputChecker(sampling_frequency, 'positive');
-    fcn_inputChecker(mean_white_noise, 'number');
-    fcn_inputChecker(number_of_time_steps, 'positive integer');
+    fcn_inputChecker(random_walk_coefficient,'positive');
+    fcn_inputChecker(sampling_frequency,'positive');
+    fcn_inputChecker(mean_white_noise,'number');
+    fcn_inputChecker(number_of_time_steps,'positive integer');
 end
 
 if 5 == nargin
@@ -94,8 +94,8 @@ variance_white_noise   = power_spectral_density*sampling_frequency;
 sampling_interval      = 1/sampling_frequency; % [seconds]
 
 %% Noise generation: Random Walk
-white_noise = normrnd(mean_white_noise, sqrt(variance_white_noise), ...
-                      number_of_time_steps, 1); % white noise
+white_noise = normrnd(mean_white_noise,sqrt(variance_white_noise),...
+                      number_of_time_steps,1); % white noise
 random_walk = cumsum([0; white_noise(1:number_of_time_steps-1)]...
                      *sampling_interval); % random walk
 
@@ -115,13 +115,13 @@ if flag_do_debug
     
     figure(fig_num)
     subplot(2,1,1)
-    plot(time_vector, random_walk)
+    plot(time_vector,random_walk)
     grid on
     ylabel('Measurement')
     title('Random Walk')
     
     subplot(2,1,2)
-    plot(time_vector, white_noise)
+    plot(time_vector,white_noise)
     grid on
     xlabel('Time [s]')
     ylabel('Measurement Rate')
