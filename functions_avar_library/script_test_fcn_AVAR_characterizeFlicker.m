@@ -1,12 +1,12 @@
-%% script_test_fcn_characterizeFlicker.m
-% This script tests the function 'fcn_characterizeFlicker'
+%% script_test_fcn_AVAR_characterizeFlicker.m
+% This script tests the function 'fcn_AVAR_characterizeFlicker'
 %
 % This script was written on 2021_05_14 by Satya Prasad
 % Questions or comments? szm888@psu.edu
 %
 
 %% Prepare workspace
-clear all %#ok<CLALL>
+clear
 clc
 
 %% Intialization
@@ -21,7 +21,7 @@ mean_white_noise          = 0; % mean of white noise
 number_of_time_steps = 20000;
 
 %% Noise generation: Flicker
-[bias_instability, flicker_noise] = fcn_generateFlicker(...
+[bias_instability, flicker_noise] = fcn_AVAR_generateFlicker(...
     flicker_noise_coefficient, flicker_frequency, sampling_frequency, ...
     mean_white_noise, number_of_time_steps); % generate flicker
 
@@ -30,20 +30,13 @@ p = floor(log2(number_of_time_steps));
 list_of_correlation_intervals = 2.^(1:(p-1))'; % A vector of correlation intervals
 list_of_correlation_time = list_of_correlation_intervals/sampling_frequency; % A vector of correlation time
 
-avar = fcn_avar(flicker_noise, list_of_correlation_intervals); % calculate allan variance
+avar = fcn_AVAR_avar(flicker_noise, list_of_correlation_intervals); % calculate allan variance
 
 %% Noise characterization: Flicker
-est_flicker_noise_coefficient = fcn_characterizeFlicker(avar, ...
+est_flicker_noise_coefficient = fcn_AVAR_characterizeFlicker(avar, ...
     list_of_correlation_time); % estimate noise coefficient
 
 fprintf('Flicker noise is generated using a noise coefficient of %d\n', flicker_noise_coefficient)
 fprintf('Estimated noise coefficient is %d\n', est_flicker_noise_coefficient);
 
-figure(12345)
-plot(list_of_correlation_time, avar)
-grid on
-set(gca,'XScale','log')
-set(gca,'YScale','log')
-ylabel('Allan Variance')
-xlabel('Correlation Time [s]')
-title('Flicker Noise')
+fcn_AVAR_plotAVAR(avar,list_of_correlation_time,12345)
