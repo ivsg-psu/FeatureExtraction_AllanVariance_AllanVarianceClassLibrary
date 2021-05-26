@@ -1,12 +1,12 @@
-%% script_test_fcn_generateRateRandomWalk.m
-% This script tests the function 'fcn_generateRateRandomWalk'
+%% script_test_fcn_AVAR_generateRateRandomWalk.m
+% This script tests the function 'fcn_AVAR_generateRateRandomWalk'
 %
 % This script was written on 2021_05_14 by Satya Prasad
 % Questions or comments? szm888@psu.edu
 %
 
 %% Prepare workspace
-clear all %#ok<CLALL>
+clear
 close all
 clc
 
@@ -19,7 +19,7 @@ sampling_frequency         = 20; % [Hz]
 mean_white_noise           = 0; % mean of white noise
 number_of_time_steps       = 1000;
 
-fcn_generateRateRandomWalk(rate_random_walk_coefficient, sampling_frequency, ....
+fcn_AVAR_generateRateRandomWalk(rate_random_walk_coefficient, sampling_frequency, ....
     mean_white_noise, number_of_time_steps, 12345); % generate rate random walk
 
 %% Example 2: Increase 'sampling_frequency'
@@ -28,7 +28,7 @@ sampling_frequency         = 40; % [Hz]
 mean_white_noise           = 0; % mean of white noise
 number_of_time_steps       = 1000;
 
-fcn_generateRateRandomWalk(rate_random_walk_coefficient, sampling_frequency, ....
+fcn_AVAR_generateRateRandomWalk(rate_random_walk_coefficient, sampling_frequency, ....
     mean_white_noise, number_of_time_steps, 12346); % generate rate random walk
 
 %% Example 3: Increase 'rate_random_walk_coefficient'
@@ -37,7 +37,7 @@ sampling_frequency         = 20; % [Hz]
 mean_white_noise           = 0; % mean of white noise
 number_of_time_steps       = 1000;
 
-fcn_generateRateRandomWalk(rate_random_walk_coefficient, sampling_frequency, ....
+fcn_AVAR_generateRateRandomWalk(rate_random_walk_coefficient, sampling_frequency, ....
     mean_white_noise, number_of_time_steps, 12347); % generate rate random walk
 
 %% Example 4: Error in 'rate_random_walk_coefficient'
@@ -46,7 +46,7 @@ sampling_frequency         = 20; % [Hz]
 mean_white_noise           = 0; % mean of white noise
 number_of_time_steps       = 1000;
 
-fcn_generateRateRandomWalk(rate_random_walk_coefficient, sampling_frequency, ....
+fcn_AVAR_generateRateRandomWalk(rate_random_walk_coefficient, sampling_frequency, ....
     mean_white_noise, number_of_time_steps); % generate rate random walk
 
 %% Example 5: Error in 'sampling_frequency'
@@ -55,7 +55,7 @@ sampling_frequency         = -20; % [Hz]
 mean_white_noise           = 0; % mean of white noise
 number_of_time_steps       = 1000;
 
-fcn_generateRateRandomWalk(rate_random_walk_coefficient, sampling_frequency, ....
+fcn_AVAR_generateRateRandomWalk(rate_random_walk_coefficient, sampling_frequency, ....
     mean_white_noise, number_of_time_steps); % generate rate random walk
 
 %% Example 6: Error in 'mean_white_noise'
@@ -64,7 +64,7 @@ sampling_frequency         = 20; % [Hz]
 mean_white_noise           = 'a'; % mean of white noise
 number_of_time_steps       = 1000;
 
-fcn_generateRateRandomWalk(rate_random_walk_coefficient, sampling_frequency, ....
+fcn_AVAR_generateRateRandomWalk(rate_random_walk_coefficient, sampling_frequency, ....
     mean_white_noise, number_of_time_steps); % generate rate random walk
 
 %% Example 7: Error in 'number_of_time_steps'
@@ -73,5 +73,5 @@ sampling_frequency         = 20; % [Hz]
 mean_white_noise           = 0; % mean of white noise
 number_of_time_steps       = 1000.2;
 
-fcn_generateRateRandomWalk(rate_random_walk_coefficient, sampling_frequency, ....
+fcn_AVAR_generateRateRandomWalk(rate_random_walk_coefficient, sampling_frequency, ....
     mean_white_noise, number_of_time_steps); % generate rate random walk
