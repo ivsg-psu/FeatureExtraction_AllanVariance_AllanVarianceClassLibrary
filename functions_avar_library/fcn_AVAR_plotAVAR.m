@@ -1,10 +1,10 @@
-function fcn_plotAVAR(avar, list_of_correlation_time, varargin)
-%% fcn_plotAVAR
+function fcn_AVAR_plotAVAR(avar,list_of_correlation_time,varargin)
+%% fcn_AVAR_plotAVAR
 %   This function plots allan variance
 %
 % FORMAT:
 %
-%   fcn_plotAVAR(avar, list_of_correlation_time, varargin)
+%   fcn_AVAR_plotAVAR(avar,list_of_correlation_time,varargin)
 %
 % INPUTS:
 %
@@ -22,6 +22,7 @@ function fcn_plotAVAR(avar, list_of_correlation_time, varargin)
 %
 
 flag_check_inputs = 1; % Flag to perform input checking
+
 %% Check input arguments
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   _____                   _       
@@ -39,6 +40,10 @@ if flag_check_inputs
     if 2>nargin || 3<nargin
         error('Incorrect number of input arguments')
     end
+    
+    % Check input type and domain
+    fcn_AVAR_checkInputsToFunctions(avar,'avar');
+    fcn_AVAR_checkInputsToFunctions(list_of_correlation_time,'correlation time');
 end
 
 if 3 == nargin
