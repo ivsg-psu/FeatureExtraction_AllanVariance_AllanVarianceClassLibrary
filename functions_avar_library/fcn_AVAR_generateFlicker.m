@@ -1,22 +1,22 @@
-function [bias_instability, flicker_noise] = fcn_generateFlicker(...
-                                             flicker_noise_coefficient, ...
-                                             flicker_frequency, ...
-                                             sampling_frequency, ...
-                                             mean_white_noise, ...
-                                             number_of_time_steps, varargin)
-%% fcn_generateFlicker
+function [bias_instability,flicker_noise] = fcn_AVAR_generateFlicker(...
+                                            flicker_noise_coefficient,...
+                                            flicker_frequency,...
+                                            sampling_frequency,...
+                                            mean_white_noise,...
+                                            number_of_time_steps,varargin)
+%% fcn_AVAR_generateFlicker
 %   This function generates flicker noise characterized by 
 %   'flicker_noise_coefficient'. Flicker noise in measurement rate results 
 %   bias instability in measurement.
 %
 % FORMAT:
 %
-%   [bias_instability, flicker_noise] = fcn_generateFlicker(...
-%                                       flicker_noise_coefficient, ...
-%                                       flicker_frequency, ...
-%                                       sampling_frequency, ...
-%                                       mean_white_noise, ...
-%                                       number_of_time_steps)
+%   [bias_instability,flicker_noise] = fcn_AVAR_generateFlicker(...
+%                                      flicker_noise_coefficient,...
+%                                      flicker_frequency,...
+%                                      sampling_frequency,...
+%                                      mean_white_noise,...
+%                                      number_of_time_steps)
 %
 % INPUTS:
 %
@@ -35,7 +35,7 @@ function [bias_instability, flicker_noise] = fcn_generateFlicker(...
 % EXAMPLES:
 %
 %   See the script:
-%       script_test_fcn_generateFlicker.m for a full test suite.
+%       script_test_fcn_AVAR_generateFlicker.m for a full test suite.
 %
 % This function was written on 2021_05_14 by Satya Prasad
 % Questions or comments? szm888@psu.edu
@@ -70,11 +70,11 @@ if flag_check_inputs
     end
     
     % Check input type and domain
-    fcn_inputChecker(flicker_noise_coefficient, 'positive');
-    fcn_inputChecker(flicker_frequency, 'positive');
-    fcn_inputChecker(sampling_frequency, 'positive');
-    fcn_inputChecker(mean_white_noise, 'number');
-    fcn_inputChecker(number_of_time_steps, 'positive integer');
+    fcn_AVAR_checkInputsToFunctions(flicker_noise_coefficient,'positive');
+    fcn_AVAR_checkInputsToFunctions(flicker_frequency,'positive');
+    fcn_AVAR_checkInputsToFunctions(sampling_frequency,'positive');
+    fcn_AVAR_checkInputsToFunctions(mean_white_noise,'number');
+    fcn_AVAR_checkInputsToFunctions(number_of_time_steps,'positive integer');
 end
 
 if 6 == nargin
@@ -117,8 +117,8 @@ for k = 1:number_of_terms
     end
 end
 
-white_noise_vector = normrnd(mean_white_noise, sqrt(variance_white_noise), ...
-                             number_of_time_steps, 1); % white noise
+white_noise_vector = normrnd(mean_white_noise,sqrt(variance_white_noise),...
+                             number_of_time_steps,1); % white noise
 flicker_noise = white_noise_vector; % initialize variable to store flicker 
 for i = 2:number_of_time_steps
     for j = 1:min((i-1), number_of_terms)
@@ -145,13 +145,13 @@ if flag_do_debug
     
     figure(fig_num)
     subplot(2,1,1)
-    plot(time_vector, bias_instability)
+    plot(time_vector,bias_instability)
     grid on
     ylabel('Measurement')
     title('Flicker Noise')
     
     subplot(2,1,2)
-    plot(time_vector, flicker_noise)
+    plot(time_vector,flicker_noise)
     grid on
     xlabel('Time [s]')
     ylabel('Measurement Rate')
