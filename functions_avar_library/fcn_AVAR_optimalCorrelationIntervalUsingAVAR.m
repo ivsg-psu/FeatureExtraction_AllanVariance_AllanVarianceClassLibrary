@@ -1,7 +1,7 @@
-function optimal_interval = fcn_optimalCorrelationIntervalUsingAVAR(...
-                            allan_variance, list_of_correlation_intervals, ...
+function optimal_interval = fcn_AVAR_optimalCorrelationIntervalUsingAVAR(...
+                            allan_variance,list_of_correlation_intervals,...
                             varargin)
-% fcn_optimalCorrelationIntervalUsingAVAR
+% fcn_AVAR_optimalCorrelationIntervalUsingAVAR
 %   This function computes correlation interval at which allan variance is
 %   minimized.
 %   Preference 1: Minimum correlation interval at which the first
@@ -11,8 +11,8 @@ function optimal_interval = fcn_optimalCorrelationIntervalUsingAVAR(...
 %
 % FORMAT:
 %
-%   optimal_interval = fcn_optimalCorrelationIntervalUsingAVAR(...
-%                      allan_variance, list_of_correlation_intervals)
+%   optimal_interval = fcn_AVAR_optimalCorrelationIntervalUsingAVAR(...
+%                      allan_variance,list_of_correlation_intervals)
 %
 % INPUTS:
 %
@@ -29,7 +29,7 @@ function optimal_interval = fcn_optimalCorrelationIntervalUsingAVAR(...
 % EXAMPLES:
 %
 %   See the script:
-%       script_test_fcn_optimalCorrelationIntervalUsingAVAR.m 
+%       script_test_fcn_AVAR_optimalCorrelationIntervalUsingAVAR.m 
 %       for a full test suite.
 %
 % This function was written on 2021_05_15 by Satya Prasad
@@ -63,10 +63,10 @@ if flag_check_inputs
     end
     
     % Check input type and domain
-    fcn_inputChecker(allan_variance, 'avar data');
-    fcn_inputChecker(list_of_correlation_intervals, 'avar interval');
+    fcn_AVAR_checkInputsToFunctions(allan_variance,'avar data');
+    fcn_AVAR_checkInputsToFunctions(list_of_correlation_intervals,'avar interval');
     if numel(allan_variance)~=numel(list_of_correlation_intervals)
-        error('allan_variance and list_of_correlation_intervals input must be of same length');
+        error('%s and %s input must be of same length', inputname(1), inputname(2));
     end
 end
 
@@ -126,8 +126,8 @@ end
 if flag_do_debug
     figure(fig_num)
     hold on
-    plot(list_of_correlation_intervals, allan_variance, 'b')
-    xline(optimal_interval, 'r');
+    plot(list_of_correlation_intervals,allan_variance,'b')
+    xline(optimal_interval,'r');
     grid on
     set(gca,'XScale','log')
     set(gca,'YScale','log')
