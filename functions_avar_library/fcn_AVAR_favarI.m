@@ -1,7 +1,7 @@
-function [allan_variance, total_weights] = fcn_favarI(data, weights, ...
-                                           list_of_correlation_intervals, ...
-                                           varargin)
-%% fcn_favarI
+function [allan_variance,total_weights] = fcn_AVAR_favarI(data,weights,...
+                                          list_of_correlation_intervals,...
+                                          varargin)
+%% fcn_AVAR_favarI
 %   This function computes allan variance of irregularly sampled data 'data' 
 %   for all the correlation intervals in 'list_of_correlation_intervals'.
 %   It uses a recursive algorithm, inspired from FFT, over simple averages 
@@ -9,7 +9,7 @@ function [allan_variance, total_weights] = fcn_favarI(data, weights, ...
 %
 % FORMAT:
 %
-%   allan_variance = fcn_favarI(data, weights, list_of_correlation_intervals)
+%   allan_variance = fcn_AVAR_favarI(data,weights,list_of_correlation_intervals)
 %
 % INPUTS:
 %
@@ -31,8 +31,8 @@ function [allan_variance, total_weights] = fcn_favarI(data, weights, ...
 % EXAMPLES:
 %
 %   See the script:
-%       script_test_fcn_favarI and script_compare_fcn_favarI_with_fcn_avarI.m 
-%       for a full test suite.
+%       script_test_fcn_AVAR_favarI and 
+%       script_compare_fcn_AVAR_favarI_with_fcn_AVAR_avarI.m for a full test suite.
 %
 % This function was written on 2021_05_15 by Satya Prasad
 % Questions or comments? szm888@psu.edu
@@ -65,13 +65,13 @@ if flag_check_inputs
     end
     
     % Check the input type and domain
-    fcn_inputChecker(data, 'favar data');
-    fcn_inputChecker(weights, 'favar weights');
+    fcn_AVAR_checkInputsToFunctions(data,'favar data');
+    fcn_AVAR_checkInputsToFunctions(weights,'favar weights');
     % Check the compatibility between 'data' and 'weights' input
     if numel(data)~=numel(weights)
-        error('The data and weights input must be of same length');
+        error('The %s and %s input must be of same length', inputname(1), inputname(2));
     end
-    fcn_inputChecker(list_of_correlation_intervals, 'favar interval');
+    fcn_AVAR_checkInputsToFunctions(list_of_correlation_intervals,'favar interval');
 end
 
 if 4 == nargin
@@ -149,7 +149,7 @@ if flag_do_debug
     figure_title = inputname(1);
     figure_title('_' == figure_title) = ' ';
     figure(fig_num)
-    plot(list_of_correlation_intervals, allan_variance)
+    plot(list_of_correlation_intervals,allan_variance)
     grid on
     set(gca,'XScale','log')
     set(gca,'YScale','log')

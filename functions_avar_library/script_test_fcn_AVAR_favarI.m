@@ -1,12 +1,12 @@
-%% script_test_fcn_favarI.m
-% This script tests the function 'fcn_favarI'
+%% script_test_fcn_AVAR_favarI.m
+% This script tests the function 'fcn_AVAR_favarI'
 %
 % This script was written on 2021_05_15 by Satya Prasad
 % Questions or comments? szm888@psu.edu
 %
 
 %% Prepare workspace
-clear all %#ok<CLALL>
+clear
 close all
 clc
 
@@ -24,7 +24,7 @@ mean_white_noise       = 0; % mean of white noise
 upsampling_factor      = 25;
 ireg_time_vector       = NaN;
 [ireg_white_noise, ireg_time_vector] = ...
-    fcn_generateIrregularWhiteNoise(power_spectral_density, ...
+    fcn_AVAR_generateIrregularWhiteNoise(power_spectral_density, ...
     sampling_frequency, mean_white_noise, number_of_time_steps, ...
     upsampling_factor, ireg_time_vector); % generate white noise
 
@@ -46,7 +46,7 @@ for i = 1:length_of_input_data
         data(i) = mean(temp_data);
     end
 end % END: for loop over the all the data
-fcn_favarI(data, weights, list_of_correlation_intervals, 12345); % calculate allan variance of irregularly sampled data using FAVAR
+fcn_AVAR_favarI(data, weights, list_of_correlation_intervals, 12345); % calculate allan variance of irregularly sampled data using FAVAR
 
 %% Example 2: Random Walk
 random_walk_coefficient = 0.025; % [unit/sqrt(s)]
@@ -55,7 +55,7 @@ mean_white_noise        = 0; % mean of white noise
 upsampling_factor       = 25;
 ireg_time_vector        = NaN;
 [ireg_random_walk, ireg_time_vector] = ...
-    fcn_generateIrregularRandomWalk(random_walk_coefficient, ...
+    fcn_AVAR_generateIrregularRandomWalk(random_walk_coefficient, ...
     sampling_frequency, mean_white_noise, number_of_time_steps, ...
     upsampling_factor, ireg_time_vector); % generate random walk
 
@@ -77,7 +77,7 @@ for i = 1:length_of_input_data
         data(i) = 0;
     end
 end % END: for loop over the all the data
-fcn_favarI(data, weights, list_of_correlation_intervals, 12346); % calculate allan variance of irregularly sampled data using FAVAR
+fcn_AVAR_favarI(data, weights, list_of_correlation_intervals, 12346); % calculate allan variance of irregularly sampled data using FAVAR
 
 %% Example 3: Error in 'data'
 power_spectral_density = 0.0025; % PSD of white noise [unit^2 s]
@@ -86,7 +86,7 @@ mean_white_noise       = 0; % mean of white noise
 upsampling_factor      = 25;
 ireg_time_vector       = NaN;
 [ireg_white_noise, ireg_time_vector] = ...
-    fcn_generateIrregularWhiteNoise(power_spectral_density, ...
+    fcn_AVAR_generateIrregularWhiteNoise(power_spectral_density, ...
     sampling_frequency, mean_white_noise, number_of_time_steps, ...
     upsampling_factor, ireg_time_vector); % generate white noise
 
@@ -109,7 +109,7 @@ for i = 1:length_of_input_data
     end
 end % END: for loop over the all the data
 data = [data; 1];
-fcn_favarI(data, weights, list_of_correlation_intervals, 12345); % calculate allan variance of irregularly sampled data using FAVAR
+fcn_AVAR_favarI(data, weights, list_of_correlation_intervals, 12345); % calculate allan variance of irregularly sampled data using FAVAR
 
 %% Example 4: Error in 'weights'
 power_spectral_density = 0.0025; % PSD of white noise [unit^2 s]
@@ -118,7 +118,7 @@ mean_white_noise       = 0; % mean of white noise
 upsampling_factor      = 25;
 ireg_time_vector       = NaN;
 [ireg_white_noise, ireg_time_vector] = ...
-    fcn_generateIrregularWhiteNoise(power_spectral_density, ...
+    fcn_AVAR_generateIrregularWhiteNoise(power_spectral_density, ...
     sampling_frequency, mean_white_noise, number_of_time_steps, ...
     upsampling_factor, ireg_time_vector); % generate white noise
 
@@ -141,7 +141,7 @@ for i = 1:length_of_input_data
     end
 end % END: for loop over the all the data
 weights = [weights; 1];
-fcn_favarI(data, weights, list_of_correlation_intervals, 12345); % calculate allan variance of irregularly sampled data using FAVAR
+fcn_AVAR_favarI(data, weights, list_of_correlation_intervals, 12345); % calculate allan variance of irregularly sampled data using FAVAR
 
 %% Example 5: Error in 'list_of_correlation_intervals'
 power_spectral_density = 0.0025; % PSD of white noise [unit^2 s]
@@ -150,7 +150,7 @@ mean_white_noise       = 0; % mean of white noise
 upsampling_factor      = 25;
 ireg_time_vector       = NaN;
 [ireg_white_noise, ireg_time_vector] = ...
-    fcn_generateIrregularWhiteNoise(power_spectral_density, ...
+    fcn_AVAR_generateIrregularWhiteNoise(power_spectral_density, ...
     sampling_frequency, mean_white_noise, number_of_time_steps, ...
     upsampling_factor, ireg_time_vector); % generate white noise
 
@@ -173,4 +173,4 @@ for i = 1:length_of_input_data
     end
 end % END: for loop over the all the data
 list_of_correlation_intervals = [list_of_correlation_intervals; 100];
-fcn_favarI(data, weights, list_of_correlation_intervals, 12345); % calculate allan variance of irregularly sampled data using FAVAR
+fcn_AVAR_favarI(data, weights, list_of_correlation_intervals, 12345); % calculate allan variance of irregularly sampled data using FAVAR

@@ -1,5 +1,5 @@
-%% script_compare_fcn_favarI_with_fcn_avarI.m
-% This script compares 'fcn_favarI' with 'fcn_avarI' on a noise signal 
+%% script_compare_fcn_AVAR_favarI_with_fcn_AVAR_avarI.m
+% This script compares 'fcn_AVAR_favarI' with 'fcn_AVAR_avarI' on a noise signal 
 % (Random Walk + White Noise)
 %
 % This script was written on 2021_05_15 by Satya Prasad
@@ -9,7 +9,7 @@
 %   1. Numerical accuracy in the time vector is causing error. Fix it.
 
 %% Prepare workspace
-clear all %#ok<CLALL>
+clear
 close all
 clc
 
@@ -30,10 +30,10 @@ number_of_time_steps = 32769;
 time_vector = (1/sampling_frequency)*(0:(number_of_time_steps-1))';
 
 [ireg_random_walk, ireg_time_vector] = ...
-    fcn_generateIrregularRandomWalk(random_walk_coefficient, ...
+    fcn_AVAR_generateIrregularRandomWalk(random_walk_coefficient, ...
     sampling_frequency, mean_white_noise, number_of_time_steps, ...
     upsampling_factor, ireg_time_vector); % generate random walk
-ireg_white_noise = fcn_generateIrregularWhiteNoise(power_spectral_density, ...
+ireg_white_noise = fcn_AVAR_generateIrregularWhiteNoise(power_spectral_density, ...
     sampling_frequency, mean_white_noise, number_of_time_steps, ...
     upsampling_factor, ireg_time_vector); % generate white noise
 ireg_noise_signal = ireg_random_walk+ireg_white_noise; % random walk plus white noise (irregularly sampled)
@@ -48,7 +48,7 @@ list_of_correlation_time = list_of_correlation_intervals/sampling_frequency; % l
 sampling_interval = 1/sampling_frequency;
 min_time = time_vector(1);
 max_time = time_vector(end);
-ireg_avar = fcn_avarI(ireg_noise_signal, ireg_time_vector, ...
+ireg_avar = fcn_AVAR_avarI(ireg_noise_signal, ireg_time_vector, ...
     list_of_correlation_time, sampling_interval, min_time, max_time); % calculate allan variance using normal algorithm
 
 %%% Data preprocessing into intervals and calculation of weights and average
@@ -67,37 +67,9 @@ for i = 1:length_of_input_data
         input_data(i) = mean(data);
     end
 end % END: for loop over the all the data
-ireg_favar = fcn_favarI(input_data, input_weights, ...
+ireg_favar = fcn_AVAR_favarI(input_data, input_weights, ...
     list_of_correlation_intervals); % calculate allan variance of irregularly sampled data using FAVAR
 
 %% Plots for noise, allan variance
-%%%%%%%%%% Plot for noise signal
-figure(12345)
-clf
-plot(ireg_time_vector, ireg_noise_signal)
-grid on
-xlabel('Time [s]')
-ylabel('Measurement')
-title('Noise Signal')
-
-%%%%%%%%%% Plot for AVAR
-figure(12346)
-clf
-hold on
-plot(list_of_correlation_time, ireg_favar, 'r.', 'Markersize', 13)
-plot(list_of_correlation_time, ireg_avar, 'bo', 'Markersize', 13)
-grid on
-set(gca,'XScale','log')
-set(gca,'YScale','log')
-ylabel('Allan Variance')
-xlabel('Correlation Time [s]')
-legend('FAVAR-I', 'AVAR-I')
-
-figure(12347)
-clf
-plot(list_of_correlation_time, abs(ireg_avar-ireg_favar))
-grid on
-set(gca,'XScale','log')
-set(gca,'YScale','log')
-ylabel('Absolute Error')
-xlabel('Correlation Time [s]')
+fcn_AVAR_plotNoiseSignal(ireg_noise_signal,ireg_time_vector,12345); % Plot for noise signal
+fcn_AVAR_plotCompareAvar('FAVAR-I',ireg_favar,'AVAR-I',ireg_avar,list_of_correlation_time,12346); % Plot for AVAR
