@@ -1,13 +1,13 @@
-function dynamic_allan_variance = fcn_dFavarI(data, weights, ...
+function dynamic_allan_variance = fcn_AVAR_dFavarI(data,weights,...
                                   list_of_correlation_intervals)
-% fcn_dFavarI
+% fcn_AVAR_dFavarI
 %   This function computes dynamic allan variance of irregularly sampled 
 %   data 'data' for all the correlation intervals in 
 %   'list_of_correlation_intervals'
 %
 % FORMAT:
 %
-%   dynamic_allan_variance = fcn_dFavarI(data, weights, ...
+%   dynamic_allan_variance = fcn_AVAR_dFavarI(data,weights,...
 %                            list_of_correlation_intervals)
 %
 % INPUTS:
@@ -26,7 +26,7 @@ function dynamic_allan_variance = fcn_dFavarI(data, weights, ...
 % EXAMPLES:
 %
 %   See the script:
-%       script_compare_fcn_dFavarI_with_fcn_favarI.m for a full test suite.
+%       script_compare_fcn_AVAR_dFavarI_with_fcn_AVAR_favarI.m for a full test suite.
 %
 % This function was written on 2021_05_15 by Satya Prasad
 % Questions or comments? szm888@psu.edu
@@ -61,13 +61,13 @@ if flag_check_inputs
     
     if ~isempty(allan_variance)
         % Check the input type and domain
-        fcn_inputChecker(data, 'dfavar data');
-        fcn_inputChecker(weights, 'dfavar weights');
+        fcn_AVAR_checkInputsToFunctions(data,'dfavar data');
+        fcn_AVAR_checkInputsToFunctions(weights,'dfavar weights');
         % Check the compatibility between 'data' and 'weights' input
         if numel(data)~=numel(weights)
             error('The data and weights input must be of same length');
         end
-        fcn_inputChecker(list_of_correlation_intervals, 'favar interval');
+        fcn_AVAR_checkInputsToFunctions(list_of_correlation_intervals,'favar interval');
     end
 end
 
@@ -83,7 +83,7 @@ end
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 if isempty(allan_variance)
     % Initialization Step
-    [allan_variance, total_weights] = fcn_favarI(data, weights, ....
+    [allan_variance, total_weights] = fcn_AVAR_favarI(data,weights,....
         list_of_correlation_intervals); % Calculate allan variance
 else
     % Recurring Step
