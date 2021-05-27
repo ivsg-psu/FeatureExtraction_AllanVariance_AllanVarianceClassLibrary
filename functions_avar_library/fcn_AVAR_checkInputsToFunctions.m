@@ -15,6 +15,8 @@ function fcn_AVAR_checkInputsToFunctions(variable,variable_type_string)
 %   variable: the variable to check
 %   variable_type_string: a string representing the variable type to check.
 %   The current strings include:
+%       'string': A string input
+%
 %       'number': A real number.
 %
 %       'non negative': A non-negative number.
@@ -106,6 +108,14 @@ end
 variable_name = inputname(1); % Grab the variable name
 variable_type_string = lower(variable_type_string); % Make the variable lower case
 
+%% A String
+if strcmpi(variable_type_string,'string')
+    % Check if the input type is 'string'
+    if ~ischar(variable)
+        error('The %s input must be string', variable_name);
+    end
+end
+
 %% Any Real Number
 if strcmpi(variable_type_string,'number')
     % Check if the input type is 'real number'
@@ -115,7 +125,7 @@ if strcmpi(variable_type_string,'number')
 end
 
 %% Non-Negative Number
-if strcmpi(variable_type_string, 'non negative')
+if strcmpi(variable_type_string,'non negative')
     % Check if the input type is 'non-negative real number'
     if ~isnumeric(variable) || ~isreal(variable) || 1~=numel(variable) ...
             || 0>variable
@@ -133,7 +143,7 @@ if strcmpi(variable_type_string,'positive')
 end
 
 %% Positive Integer
-if strcmpi(variable_type_string, 'positive integer')
+if strcmpi(variable_type_string,'positive integer')
     % Check if the input type is 'positive integer'
     if ~isnumeric(variable) || ~isreal(variable) || 1~=numel(variable) || ...
             0>=variable || floor(variable)~=variable
@@ -142,7 +152,7 @@ if strcmpi(variable_type_string, 'positive integer')
 end
 
 %% AVAR
-if strcmpi(variable_type_string, 'avar')
+if strcmpi(variable_type_string,'avar')
     % Check if the input type is 'avar'
     if any(~isnumeric(variable)) || any(~isreal(variable)) || ...
             1~=size(variable,2) || any(0>variable)
@@ -151,7 +161,7 @@ if strcmpi(variable_type_string, 'avar')
 end
 
 %% Correlation Time
-if strcmpi(variable_type_string, 'correlation time')
+if strcmpi(variable_type_string,'correlation time')
     % Check if the input type is 'correlation time'
     if any(~isnumeric(variable)) || any(~isreal(variable)) || ...
             1~=size(variable,2) || any(0>=variable)
@@ -160,7 +170,7 @@ if strcmpi(variable_type_string, 'correlation time')
 end
 
 %% Data for calculating AVAR using normal algorithm
-if strcmpi(variable_type_string, 'avar data')
+if strcmpi(variable_type_string,'avar data')
     % Check if the input type is 'avar data'
     if any(~isnumeric(variable)) || any(~isreal(variable)) || ...
             1~=size(variable,2)
@@ -169,7 +179,7 @@ if strcmpi(variable_type_string, 'avar data')
 end
 
 %% List of correlation intervals for calculating AVAR using normal algorithm
-if strcmpi(variable_type_string, 'avar interval')
+if strcmpi(variable_type_string,'avar interval')
     % Check if the input type is 'avar interval'
     if any(~isnumeric(variable)) || any(~isreal(variable)) || ...
             1~=size(variable,2) ||  any(0>=variable) || ...
@@ -179,7 +189,7 @@ if strcmpi(variable_type_string, 'avar interval')
 end
 
 %% Data for calculating AVAR using FAVAR algorithm
-if strcmpi(variable_type_string, 'favar data')
+if strcmpi(variable_type_string,'favar data')
     % Check if the input type is 'favar data'
     number_of_datapoints = size(variable,1);
     p = floor(log2(number_of_datapoints));
@@ -191,7 +201,7 @@ if strcmpi(variable_type_string, 'favar data')
 end
 
 %% Weights for calculating AVAR using FAVAR algorithm
-if strcmpi(variable_type_string, 'favar weights')
+if strcmpi(variable_type_string,'favar weights')
     % Check if the input type is 'favar weights'
     number_of_datapoints = size(variable,1);
     p = floor(log2(number_of_datapoints));
@@ -203,7 +213,7 @@ if strcmpi(variable_type_string, 'favar weights')
 end
 
 %% List of correlation intervals for calculating AVAR/DAVAR using FAVAR algorithm
-if strcmpi(variable_type_string, 'favar interval')
+if strcmpi(variable_type_string,'favar interval')
     % Check if the input type is 'favar interval'
     if any(~isnumeric(variable)) || any(~isreal(variable)) || ...
             1~=size(variable,2) || any(1>=variable) || ...
@@ -214,7 +224,7 @@ if strcmpi(variable_type_string, 'favar interval')
 end
 
 %% Data for calculating DAVAR using FAVAR algorithm
-if strcmpi(variable_type_string, 'dfavar data')
+if strcmpi(variable_type_string,'dfavar data')
     % Check if the input type is 'dfavar data'
     number_of_datapoints = size(variable,1);
     p = floor(log2(number_of_datapoints));
@@ -238,11 +248,11 @@ if strcmpi(variable_type_string, 'dfavar weights')
 end
 
 %% Time vector
-if strcmpi(variable_type_string, 'time vector')
+if strcmpi(variable_type_string,'time vector')
     % Check if the input type is 'time vector'
     if any(~isnumeric(variable)) || any(~isreal(variable)) || ...
             1~=size(variable,2) || any(0>variable) || any(0>diff(variable))
-        error('The %s input must be a N x 1 vector of non-decreasing non-negative numbers or NaN', variable_name);
+        error('The %s input must be a N x 1 vector of non-decreasing non-negative numbers', variable_name);
     end
 end
 

@@ -1,7 +1,7 @@
-function [allan_variance, variance_bounds] = ...
-    fcn_favarIWithVarianceBounds(data, weights, ...
-    list_of_correlation_intervals, varargin)
-%% fcn_favarIWithVarianceBounds
+function [allan_variance,variance_bounds] = ...
+    fcn_AVAR_favarIVarianceWithAvarAsMean(data,weights,...
+    list_of_correlation_intervals,varargin)
+%% fcn_AVAR_favarIVarianceWithAvarAsMean
 %   This function computes allan variance of irregularly sampled data 'data' 
 %   for all the correlation intervals in 'list_of_correlation_intervals'.
 %   It uses a recursive algorithm, inspired from FFT, over simple averages 
@@ -9,8 +9,8 @@ function [allan_variance, variance_bounds] = ...
 %
 % FORMAT:
 %
-%   [allan_variance, variance_bounds] = ...
-%       fcn_favarIWithVarianceBounds(data, weights, ...
+%   [allan_variance,variance_bounds] = ...
+%       fcn_AVAR_favarIVarianceWithAvarAsMean(data,weights,...
 %       list_of_correlation_intervals)
 %
 % INPUTS:
@@ -32,7 +32,7 @@ function [allan_variance, variance_bounds] = ...
 % EXAMPLES:
 %
 %   See the script:
-%       script_test_fcn_favarIWithVarianceBounds 
+%       script_test_fcn_AVAR_favarIVarianceWithAvarAsMean
 %       for a full test suite.
 %
 % This function was written on 2021_05_15 by Satya Prasad
@@ -66,13 +66,13 @@ if flag_check_inputs
     end
     
     % Check the input type and domain
-    fcn_inputChecker(data, 'favar data');
-    fcn_inputChecker(weights, 'favar weights');
+    fcn_AVAR_checkInputsToFunctions(data,'favar data');
+    fcn_AVAR_checkInputsToFunctions(weights,'favar weights');
     % Check the compatibility between 'data' and 'weights' input
     if numel(data)~=numel(weights)
-        error('The data and weights input must be of same length');
+        error('The %s and %s input must be of same length', inputname(1), inputname(2));
     end
-    fcn_inputChecker(list_of_correlation_intervals, 'favar interval');
+    fcn_AVAR_checkInputsToFunctions(list_of_correlation_intervals, 'favar interval');
 end
 
 if 4 == nargin
@@ -132,7 +132,7 @@ for i = 1:number_of_correlation_intervals % loop over the list of correlation_in
     
     total_weight = sum(product_of_weights);
     allan_variance(i) = 0.5*allan_variance_sum/total_weight; % write Allan Variance to the output
-    variance_bounds(i) = 0.5*std(product_of_weights.*(difference_of_means.^2));
+    variance_bounds(i) = var(0.5*product_of_weights.*(difference_of_means.^2));
 end % END: For loop over correlation_intervals
 
 %% Any debugging?
@@ -148,7 +148,7 @@ end % END: For loop over correlation_intervals
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 if flag_do_debug
     figure(fig_num)
-    errorbar(list_of_correlation_intervals, allan_variance, 3*variance_bounds)
+    errorbar(list_of_correlation_intervals,allan_variance,sqrt(variance_bounds))
     grid on
     set(gca,'XScale','log')
     ylabel('Allan Variance')
