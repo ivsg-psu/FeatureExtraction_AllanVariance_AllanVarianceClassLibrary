@@ -1,12 +1,12 @@
-%% script_test_fcn_generateIrregularRandomWalk.m
-% This script tests the function 'fcn_generateIrregularRandomWalk'
+%% script_test_fcn_AVAR_generateIrregularRandomWalk.m
+% This script tests the function 'fcn_AVAR_generateIrregularRandomWalk'
 %
 % This script was written on 2021_05_14 by Satya Prasad
 % Questions or comments? szm888@psu.edu
 %
 
 %% Prepare workspace
-clear all %#ok<CLALL>
+clear
 close all
 clc
 
@@ -21,7 +21,7 @@ number_of_time_steps    = 1000;
 upsampling_factor       = 25;
 ireg_time_vector        = NaN;
 
-fcn_generateIrregularRandomWalk(random_walk_coefficient, sampling_frequency, ...
+fcn_AVAR_generateIrregularRandomWalk(random_walk_coefficient, sampling_frequency, ...
     mean_white_noise, number_of_time_steps, upsampling_factor, ...
     ireg_time_vector, 12345); % generate random walk
 
@@ -33,7 +33,7 @@ number_of_time_steps    = 1000;
 upsampling_factor       = 25;
 ireg_time_vector        = NaN;
 
-fcn_generateIrregularRandomWalk(random_walk_coefficient, sampling_frequency, ...
+fcn_AVAR_generateIrregularRandomWalk(random_walk_coefficient, sampling_frequency, ...
     mean_white_noise, number_of_time_steps, upsampling_factor, ...
     ireg_time_vector, 12346); % generate random walk
 
@@ -45,7 +45,7 @@ number_of_time_steps    = 1000;
 upsampling_factor       = 25;
 ireg_time_vector        = NaN;
 
-fcn_generateIrregularRandomWalk(random_walk_coefficient, sampling_frequency, ...
+fcn_AVAR_generateIrregularRandomWalk(random_walk_coefficient, sampling_frequency, ...
     mean_white_noise, number_of_time_steps, upsampling_factor, ...
     ireg_time_vector, 12347); % generate random walk
 
@@ -57,7 +57,7 @@ number_of_time_steps    = 1000;
 upsampling_factor       = 50;
 ireg_time_vector        = NaN;
 
-fcn_generateIrregularRandomWalk(random_walk_coefficient, sampling_frequency, ...
+fcn_AVAR_generateIrregularRandomWalk(random_walk_coefficient, sampling_frequency, ...
     mean_white_noise, number_of_time_steps, upsampling_factor, ...
     ireg_time_vector, 12348); % generate random walk
 
@@ -69,7 +69,7 @@ number_of_time_steps    = 1000;
 upsampling_factor       = 25;
 ireg_time_vector        = NaN;
 
-fcn_generateIrregularRandomWalk(random_walk_coefficient, sampling_frequency, ...
+fcn_AVAR_generateIrregularRandomWalk(random_walk_coefficient, sampling_frequency, ...
     mean_white_noise, number_of_time_steps, upsampling_factor, ...
     ireg_time_vector); % generate random walk
 
@@ -81,7 +81,7 @@ number_of_time_steps    = 1000;
 upsampling_factor       = 25;
 ireg_time_vector        = NaN;
 
-fcn_generateIrregularRandomWalk(random_walk_coefficient, sampling_frequency, ...
+fcn_AVAR_generateIrregularRandomWalk(random_walk_coefficient, sampling_frequency, ...
     mean_white_noise, number_of_time_steps, upsampling_factor, ...
     ireg_time_vector); % generate random walk
 
@@ -93,7 +93,7 @@ number_of_time_steps    = 1000;
 upsampling_factor       = 25;
 ireg_time_vector        = NaN;
 
-fcn_generateIrregularRandomWalk(random_walk_coefficient, sampling_frequency, ...
+fcn_AVAR_generateIrregularRandomWalk(random_walk_coefficient, sampling_frequency, ...
     mean_white_noise, number_of_time_steps, upsampling_factor, ...
     ireg_time_vector); % generate random walk
 
@@ -105,7 +105,7 @@ number_of_time_steps    = 1000.2;
 upsampling_factor       = 25;
 ireg_time_vector        = NaN;
 
-fcn_generateIrregularRandomWalk(random_walk_coefficient, sampling_frequency, ...
+fcn_AVAR_generateIrregularRandomWalk(random_walk_coefficient, sampling_frequency, ...
     mean_white_noise, number_of_time_steps, upsampling_factor, ...
     ireg_time_vector); % generate random walk
 
@@ -117,7 +117,7 @@ number_of_time_steps    = 1000;
 upsampling_factor       = -25;
 ireg_time_vector        = NaN;
 
-fcn_generateIrregularRandomWalk(random_walk_coefficient, sampling_frequency, ...
+fcn_AVAR_generateIrregularRandomWalk(random_walk_coefficient, sampling_frequency, ...
     mean_white_noise, number_of_time_steps, upsampling_factor, ...
     ireg_time_vector); % generate random walk
 
@@ -129,6 +129,6 @@ number_of_time_steps    = 1000;
 upsampling_factor       = 25;
 ireg_time_vector        = -1;
 
-fcn_generateIrregularRandomWalk(random_walk_coefficient, sampling_frequency, ...
+fcn_AVAR_generateIrregularRandomWalk(random_walk_coefficient, sampling_frequency, ...
     mean_white_noise, number_of_time_steps, upsampling_factor, ...
     ireg_time_vector); % generate random walk
