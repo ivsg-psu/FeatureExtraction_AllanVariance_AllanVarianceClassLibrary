@@ -1,18 +1,18 @@
-function allan_variance = fcn_avarI(data_x, data_t, ...
-                          list_of_correlation_time, sampling_interval, ...
-                          min_time, max_time, varargin)
+function allan_variance = fcn_AVAR_avarI(data_x,data_t,...
+                          list_of_correlation_time,sampling_interval,...
+                          min_time,max_time,varargin)
 %% coded by Hossein Haeri %%
 %% please cite this paper if you used the code: https://ieeexplore.ieee.org/abstract/document/9268459 %%
 %% the code estimates the Allan variance of irregularly sampled data (equation (6) in the paper)
-% fcn_avarI
+% fcn_AVAR_avarI
 %   This function computes allan variance of irregularly sampled data. It
 %   uses the algorithm presented in the above paper.
 %
 % FORMAT:
 %
-%   allan_variance = fcn_avarI(data_x, data_t, ...
-%                    list_of_correlation_time, ...
-%                    sampling_interval, min_time, ...
+%   allan_variance = fcn_AVAR_avarI(data_x,data_t,...
+%                    list_of_correlation_time,...
+%                    sampling_interval,min_time,...
 %                    max_time)
 %
 % INPUTS:
@@ -66,19 +66,19 @@ if flag_check_inputs
     end
     
     % Check input type and domain
-    fcn_inputChecker(data_x, 'avar data');
-    fcn_inputChecker(data_t, 'time vector');
+    fcn_AVAR_checkInputsToFunctions(data_x,'avar data');
+    fcn_AVAR_checkInputsToFunctions(data_t,'time vector');
     % Check the compatibility between 'data_x' and 'data_t' input
     if numel(data_x)~=numel(data_t)
-        error('The data_x and data_t input must be of same length');
+        error('The %s and %s input must be of same length', inputname(1), inputname(2));
     end
-    fcn_inputChecker(list_of_correlation_time, 'correlation time');
-    fcn_inputChecker(sampling_interval, 'positive');
+    fcn_AVAR_checkInputsToFunctions(list_of_correlation_time,'correlation time');
+    fcn_AVAR_checkInputsToFunctions(sampling_interval,'positive');
     if ~isnan(min_time)
-        fcn_inputChecker(min_time, 'non negative');
+        fcn_AVAR_checkInputsToFunctions(min_time,'non negative');
     end
     if ~isnan(max_time)
-        fcn_inputChecker(max_time, 'positive');
+        fcn_AVAR_checkInputsToFunctions(max_time,'positive');
     end
 end
 
