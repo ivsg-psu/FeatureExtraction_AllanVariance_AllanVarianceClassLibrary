@@ -35,8 +35,8 @@ function allan_variance = fcn_AVAR_avarI(data_x,data_t,...
 % EXAMPLES:
 %
 %   See the script:
-%       script_test_fcn_avarI.m and script_compare_fcn_avarI_with_fcn_avar.m 
-%       for a full test suite.
+%       script_test_fcn_AVAR_avarI.m and 
+%       script_compare_fcn_AVAR_avarI_with_fcn_AVAR_avar.m for a full test suite.
 %
 
 flag_do_debug = 0; % Flag to plot the results for debugging
