@@ -15,14 +15,12 @@ rng('default') % set random seeds
 %% Define constants and parameters
 random_walk_coefficient = 0.025; % [unit/sqrt(s)]
 sampling_frequency      = 20; % [Hz]
-mean_white_noise        = 0; % mean of white noise
 
 number_of_time_steps = 20000;
 
 %% Noise generation: Random Walk
 [random_walk, rate_of_random_walk] = fcn_AVAR_generateRandomWalk(...
-    random_walk_coefficient, sampling_frequency, mean_white_noise, ...
-    number_of_time_steps); % generate random walk
+    random_walk_coefficient, sampling_frequency, number_of_time_steps); % generate random walk
 
 %% Allan variance: Rate of Random Walk
 p = floor(log2(number_of_time_steps));

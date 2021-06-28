@@ -72,13 +72,13 @@ end
 %  |_|  |_|\__,_|_|_| |_|
 % 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-T_FN    = ones(length(list_of_correlation_time),1);
+T_FN    = ones(numel(list_of_correlation_time),1);
 sigma_A = avar;
 W       = diag(10.^round(log10(sigma_A)));
 temp    = (T_FN')*W*T_FN;
 C_FN    = (eye(size(temp))/temp)*(T_FN')*W*sigma_A;
 
-flicker_noise_coefficient = sqrt(C_FN)/0.664;
+flicker_noise_coefficient = sqrt(C_FN)/0.6643;
 
 %% Any debugging?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

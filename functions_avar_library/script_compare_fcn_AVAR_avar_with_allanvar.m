@@ -26,7 +26,7 @@ number_of_time_steps = 16385;
 time_vector = (1/sampling_frequency)*(0:(number_of_time_steps-1))';
 
 random_walk = fcn_AVAR_generateRandomWalk(random_walk_coefficient, ....
-    sampling_frequency, mean_white_noise, number_of_time_steps); % generate random walk
+    sampling_frequency, number_of_time_steps); % generate random walk
 white_noise = fcn_AVAR_generateWhiteNoise(power_spectral_density, ...
     sampling_frequency, mean_white_noise, number_of_time_steps); % generate white noise
 noise_signal = random_walk+white_noise; % random walk plus white noise

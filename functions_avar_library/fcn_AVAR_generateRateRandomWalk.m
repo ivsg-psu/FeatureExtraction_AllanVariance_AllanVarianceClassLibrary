@@ -1,7 +1,6 @@
 function [bias_instability,random_walk] = fcn_AVAR_generateRateRandomWalk(...
                                           rate_random_walk_coefficient,...
                                           sampling_frequency,...
-                                          mean_white_noise,...
                                           number_of_time_steps,varargin)
 %% fcn_AVAR_generateRateRandomWalk
 %   This function generates rate random walk noise characterized by 
@@ -13,14 +12,12 @@ function [bias_instability,random_walk] = fcn_AVAR_generateRateRandomWalk(...
 %   [bias_instability,random_walk] = fcn_AVAR_generateRateRandomWalk(...
 %                                    rate_random_walk_coefficient,...
 %                                    sampling_frequency,...
-%                                    mean_white_noise,...
 %                                    number_of_time_steps)
 %
 % INPUTS:
 %
 %   rate_random_walk_coefficient: Noise coefficient for rate random walk [unit/s^(3/2)].
 %   sampling_frequency: Sampling frequency of the output [Hz].
-%   mean_white_noise: Mean of white noise.
 %   number_of_time_steps: Desired length of output.
 %   varargin: figure number for debugging.
 %
@@ -60,18 +57,17 @@ end
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 if flag_check_inputs
     % Are there the right number of inputs?
-    if 4>nargin || 5<nargin
+    if 3>nargin || 4<nargin
         error('Incorrect number of input arguments')
     end
     
     % Check input type and domain
     fcn_AVAR_checkInputsToFunctions(rate_random_walk_coefficient,'positive');
     fcn_AVAR_checkInputsToFunctions(sampling_frequency,'positive');
-    fcn_AVAR_checkInputsToFunctions(mean_white_noise,'number');
     fcn_AVAR_checkInputsToFunctions(number_of_time_steps,'positive integer');
 end
 
-if 5 == nargin
+if 4 == nargin
     fig_num = varargin{1};
     flag_do_debug = 1;
 elseif 1 == flag_do_debug
@@ -96,6 +92,7 @@ variance_white_noise   = power_spectral_density*sampling_frequency;
 sampling_interval      = 1/sampling_frequency; % [seconds]
 
 %% Noise generation: Rate Random Walk
+mean_white_noise = 0; % default value
 % vector of measurement acceleration
 measurement_acceleration = normrnd(mean_white_noise,...
                                    sqrt(variance_white_noise),...

@@ -16,14 +16,13 @@ rng('default') % set random seeds
 flicker_noise_coefficient = 0.0224; % [unit/s]
 flicker_frequency         = 0.01; % [Hz]
 sampling_frequency        = 20; % [Hz]
-mean_white_noise          = 0; % mean of white noise
 
 number_of_time_steps = 20000;
 
 %% Noise generation: Flicker
 [bias_instability, flicker_noise] = fcn_AVAR_generateFlicker(...
     flicker_noise_coefficient, flicker_frequency, sampling_frequency, ...
-    mean_white_noise, number_of_time_steps); % generate flicker
+    number_of_time_steps); % generate flicker
 
 %% Allan variance: Flicker
 p = floor(log2(number_of_time_steps));

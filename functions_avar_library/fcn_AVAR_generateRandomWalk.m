@@ -1,6 +1,6 @@
 function [random_walk,white_noise] = fcn_AVAR_generateRandomWalk(...
                                      random_walk_coefficient,...
-                                     sampling_frequency,mean_white_noise,...
+                                     sampling_frequency,...
                                      number_of_time_steps,varargin)
 %% fcn_AVAR_generateRandomWalk
 %   This function generates random walk noise characterized by 
@@ -11,14 +11,12 @@ function [random_walk,white_noise] = fcn_AVAR_generateRandomWalk(...
 %
 %   [random_walk,white_noise] = fcn_AVAR_generateRandomWalk(...
 %                               random_walk_coefficient,...
-%                               sampling_frequency,mean_white_noise,...
-%                               number_of_time_steps)
+%                               sampling_frequency,number_of_time_steps)
 %
 % INPUTS:
 %
 %   random_walk_coefficient: Noise coefficient for random walk [unit/sqrt(s)].
 %   sampling_frequency: Sampling frequency of the output [Hz].
-%   mean_white_noise: Mean of white noise.
 %   number_of_time_steps: Desired length of output.
 %   varargin: figure number for debugging.
 %
@@ -58,18 +56,17 @@ end
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 if flag_check_inputs
     % Are there the right number of inputs?
-    if 4>nargin || 5<nargin
+    if 3>nargin || 4<nargin
         error('Incorrect number of input arguments')
     end
     
     % Check input type and domain
     fcn_AVAR_checkInputsToFunctions(random_walk_coefficient,'positive');
     fcn_AVAR_checkInputsToFunctions(sampling_frequency,'positive');
-    fcn_AVAR_checkInputsToFunctions(mean_white_noise,'number');
     fcn_AVAR_checkInputsToFunctions(number_of_time_steps,'positive integer');
 end
 
-if 5 == nargin
+if 4 == nargin
     fig_num = varargin{1};
     flag_do_debug = 1;
 elseif 1 == flag_do_debug
@@ -94,6 +91,7 @@ variance_white_noise   = power_spectral_density*sampling_frequency;
 sampling_interval      = 1/sampling_frequency; % [seconds]
 
 %% Noise generation: Random Walk
+mean_white_noise = 0; % default value
 white_noise = normrnd(mean_white_noise,sqrt(variance_white_noise),...
                       number_of_time_steps,1); % white noise
 random_walk = cumsum([0; white_noise(1:number_of_time_steps-1)]...
