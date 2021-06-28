@@ -2,7 +2,6 @@ function [bias_instability,flicker_noise] = fcn_AVAR_generateFlicker(...
                                             flicker_noise_coefficient,...
                                             flicker_frequency,...
                                             sampling_frequency,...
-                                            mean_white_noise,...
                                             number_of_time_steps,varargin)
 %% fcn_AVAR_generateFlicker
 %   This function generates flicker noise characterized by 
@@ -15,7 +14,6 @@ function [bias_instability,flicker_noise] = fcn_AVAR_generateFlicker(...
 %                                      flicker_noise_coefficient,...
 %                                      flicker_frequency,...
 %                                      sampling_frequency,...
-%                                      mean_white_noise,...
 %                                      number_of_time_steps)
 %
 % INPUTS:
@@ -23,7 +21,6 @@ function [bias_instability,flicker_noise] = fcn_AVAR_generateFlicker(...
 %   flicker_noise_coefficient: Noise coefficient for flicker [unit/s].
 %   flicker_frequency: Flicker frequency [Hz].
 %   sampling_frequency: Sampling frequency of the output [Hz].
-%   mean_white_noise: Mean of white noise.
 %   number_of_time_steps: Desired length of ouput.
 %   varargin: figure number for debugging.
 %
@@ -40,8 +37,6 @@ function [bias_instability,flicker_noise] = fcn_AVAR_generateFlicker(...
 % This function was written on 2021_05_14 by Satya Prasad
 % Questions or comments? szm888@psu.edu
 %
-% TODO:
-% 1) Need to have a fresh look into Flicker Noise.
 
 flag_do_debug = 0; % Flag to plot the results for debugging
 flag_check_inputs = 1; % Flag to perform input checking
@@ -65,7 +60,7 @@ end
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 if flag_check_inputs
     % Are there the right number of inputs?
-    if 5>nargin || 6<nargin
+    if 4>nargin || 5<nargin
         error('Incorrect number of input arguments')
     end
     
@@ -73,11 +68,10 @@ if flag_check_inputs
     fcn_AVAR_checkInputsToFunctions(flicker_noise_coefficient,'positive');
     fcn_AVAR_checkInputsToFunctions(flicker_frequency,'positive');
     fcn_AVAR_checkInputsToFunctions(sampling_frequency,'positive');
-    fcn_AVAR_checkInputsToFunctions(mean_white_noise,'number');
     fcn_AVAR_checkInputsToFunctions(number_of_time_steps,'positive integer');
 end
 
-if 6 == nargin
+if 5 == nargin
     fig_num = varargin{1};
     flag_do_debug = 1;
 elseif 1 == flag_do_debug
@@ -117,15 +111,16 @@ for k = 1:number_of_terms
     end
 end
 
+mean_white_noise = 0; % default value
 white_noise_vector = normrnd(mean_white_noise,sqrt(variance_white_noise),...
-                             number_of_time_steps,1); % white noise
-flicker_noise = white_noise_vector; % initialize variable to store flicker 
-for i = 2:number_of_time_steps
-    for j = 1:min((i-1), number_of_terms)
-        flicker_noise(i) = flicker_noise(i)-...
-            a_vector(j)*flicker_noise(i-j); % flicker noise
-    end
+                             number_of_time_steps+number_of_terms,1); % white noise
+temp_flicker_noise = zeros(number_of_time_steps+number_of_terms,1); % initialize variable to store flicker 
+for i = number_of_terms+1:number_of_time_steps+number_of_terms
+    temp_flicker_noise(i) = ...
+        -sum(a_vector.*temp_flicker_noise(i-1:-1:i-number_of_terms))+...
+        white_noise_vector(i); % flicker noise
 end
+flicker_noise = temp_flicker_noise(number_of_terms+1:end); % flicker noise of desired length
 bias_instability = cumsum([0; flicker_noise(1:number_of_time_steps-1)]...
                           *sampling_interval); % bias instability
 
