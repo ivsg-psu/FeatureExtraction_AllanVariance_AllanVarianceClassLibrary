@@ -51,6 +51,8 @@ function fcn_AVAR_checkInputsToFunctions(variable,variable_type_string)
 %       'time vector': A N x 1 vector of non-decreasing non-negative 
 %           numbers or NaN.
 %
+%       'probability': It should lie between 0 and 1.
+%
 %   Note that the variable_type_string is not case sensitive: for example, 
 %   'avar' and 'Avar' or 'AVAR' all give the same result.
 %
@@ -193,9 +195,8 @@ if strcmpi(variable_type_string,'favar data')
     % Check if the input type is 'favar data'
     number_of_datapoints = size(variable,1);
     p = floor(log2(number_of_datapoints));
-    if any(~isnumeric(variable)) || any(~isreal(variable)) || ...
-            1~=size(variable,2) || (2^p+1~=number_of_datapoints) || ...
-            5>number_of_datapoints
+    if ~isnumeric(variable) || ~isreal(variable) || 1~=size(variable,2) || ...
+            (2^p+1~=number_of_datapoints) || 5>number_of_datapoints
         error('The %s input must be a N x 1 vector of real numbers, where N is of the form 2^p+1 (p >= 2)', variable_name);
     end
 end
@@ -215,9 +216,8 @@ end
 %% List of correlation intervals for calculating AVAR/DAVAR using FAVAR algorithm
 if strcmpi(variable_type_string,'favar interval')
     % Check if the input type is 'favar interval'
-    if any(~isnumeric(variable)) || any(~isreal(variable)) || ...
-            1~=size(variable,2) || any(1>=variable) || ...
-            any(floor(log2(variable))~=log2(variable)) || ...
+    if ~isnumeric(variable) || ~isreal(variable) || 1~=size(variable,2) || ...
+            any(1>=variable) || any(floor(log2(variable))~=log2(variable)) || ...
             any(1~=diff(log2(variable)))
         error('The %s input must be a M x 1 vector of increasing numbers of form 2^p (p >= 1)', variable_name);
     end
@@ -228,9 +228,8 @@ if strcmpi(variable_type_string,'dfavar data')
     % Check if the input type is 'dfavar data'
     number_of_datapoints = size(variable,1);
     p = floor(log2(number_of_datapoints));
-    if any(~isnumeric(variable)) || any(~isreal(variable)) || ...
-            1~=size(variable,2) || (2^p+2~=number_of_datapoints) || ...
-            6>number_of_datapoints
+    if ~isnumeric(variable) || ~isreal(variable) || 1~=size(variable,2) || ...
+            (2^p+2~=number_of_datapoints) || 6>number_of_datapoints
         error('The %s input must be a N x 1 vector of real numbers, where N is of the form 2^p+2 (p >= 2)', variable_name);
     end
 end
@@ -253,6 +252,15 @@ if strcmpi(variable_type_string,'time vector')
     if any(~isnumeric(variable)) || any(~isreal(variable)) || ...
             1~=size(variable,2) || any(0>variable) || any(0>diff(variable))
         error('The %s input must be a N x 1 vector of non-decreasing non-negative numbers', variable_name);
+    end
+end
+
+%% Probability
+if strcmpi(variable_type_string,'probability')
+    % Check if the input type is 'probability'
+    if ~isnumeric(variable) || ~isreal(variable) || 1~=numel(variable) || ...
+            0>variable || 1<variable
+        error('The %s input must lie between 0 and 1', variable_name);
     end
 end
 

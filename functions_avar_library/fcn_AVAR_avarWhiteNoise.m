@@ -1,0 +1,106 @@
+function avar_white_noise = fcn_AVAR_avarWhiteNoise(power_spectral_density,...
+                            list_of_correlation_time,varargin)
+%% fcn_AVAR_avarWhiteNoise
+%   This function calculates AVAR of white noise from power spectral
+%   density.
+%
+% FORMAT:
+%
+%   avar_white_noise = fcn_AVAR_avarWhiteNoise(power_spectral_density,...
+%                      list_of_correlation_time)
+%
+% INPUTS:
+%
+%   power_spectral_density: Power spectral density of white noise [unit^2 s].
+%   list_of_correlation_time: A M x 1 vector containing list of correlation time(s).
+%   varargin: figure number for debugging.
+%
+% OUTPUTS:
+%
+%   avar_white_noise: A M x 1 vector of AVAR of white noise.
+%
+% EXAMPLES:
+%
+%   See the script:
+%       script_test_fcn_AVAR_avarWhiteNoise.m for a full test suite.
+%
+% This function was written on 2021_06_28 by Satya Prasad
+% Questions or comments? szm888@psu.edu
+%
+
+flag_do_debug = 0; % Flag to plot the results for debugging
+flag_check_inputs = 1; % Flag to perform input checking
+
+st = dbstack; %#ok<*UNRCH>
+if flag_do_debug
+    fprintf(1, 'STARTING function: %s, in file: %s\n', st(1).name, st(1).file);
+end
+
+%% Check input arguments
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%   _____                   _       
+%  |_   _|                 | |      
+%    | |  _ __  _ __  _   _| |_ ___ 
+%    | | | '_ \| '_ \| | | | __/ __|
+%   _| |_| | | | |_) | |_| | |_\__ \
+%  |_____|_| |_| .__/ \__,_|\__|___/
+%              | |                  
+%              |_| 
+% See: http://patorjk.com/software/taag/#p=display&f=Big&t=Inputs
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+if flag_check_inputs
+    % Are there the right number of inputs?
+    if 2>nargin || 3<nargin
+        error('Incorrect number of input arguments')
+    end
+    
+    % Check input type and domain
+    fcn_AVAR_checkInputsToFunctions(power_spectral_density,'positive');
+    fcn_AVAR_checkInputsToFunctions(list_of_correlation_time,'correlation time');
+end
+
+if 3 == nargin
+    fig_num = varargin{1};
+    flag_do_debug = 1;
+elseif 1 == flag_do_debug
+    fig = figure;
+    fig_num = fig.Number;
+end
+
+%% Calculate AVAR of White Noise
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%   __  __       _       
+%  |  \/  |     (_)      
+%  | \  / | __ _ _ _ __  
+%  | |\/| |/ _` | | '_ \ 
+%  | |  | | (_| | | | | |
+%  |_|  |_|\__,_|_|_| |_|
+% 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+avar_white_noise = power_spectral_density./list_of_correlation_time;
+
+%% Any debugging?
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%   _____       _                 
+%  |  __ \     | |                
+%  | |  | | ___| |__  _   _  __ _ 
+%  | |  | |/ _ \ '_ \| | | |/ _` |
+%  | |__| |  __/ |_) | |_| | (_| |
+%  |_____/ \___|_.__/ \__,_|\__, |
+%                            __/ |
+%                           |___/ 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+if flag_do_debug
+    figure(fig_num)
+    plot(list_of_correlation_time,avar_white_noise)
+    grid on
+    set(gca,'YScale','log')
+    set(gca,'XScale','log')
+    ylabel('Actual AVAR')
+    xlabel('Correlation Time [s]')
+    title('White Noise')
+    
+    fprintf(1, 'ENDING function: %s, in file: %s\n\n', st(1).name, st(1).file);
+end
+
+end
