@@ -1,7 +1,7 @@
 function [ireg_random_walk,ireg_time_vector,reg_random_walk] = ...
     fcn_AVAR_generateIrregularRandomWalk(random_walk_coefficient,...
-    sampling_frequency,mean_white_noise,number_of_time_steps,...
-    upsampling_factor,ireg_time_vector,varargin)
+    sampling_frequency,number_of_time_steps,upsampling_factor,...
+    ireg_time_vector,varargin)
 %% fcn_AVAR_generateIrregularRandomWalk
 %   This function generates irregularly sampled random walk noise 
 %   characterized by random_walk_coefficient. Irregularly sampled data is 
@@ -14,14 +14,13 @@ function [ireg_random_walk,ireg_time_vector,reg_random_walk] = ...
 %
 %   [ireg_random_walk,ireg_time_vector,reg_random_walk] = ...
 %       fcn_AVAR_generateIrregularRandomWalk(random_walk_coefficient,...
-%       sampling_frequency,mean_white_noise,number_of_time_steps,...
-%       upsampling_factor,ireg_time_vector)
+%       sampling_frequency,number_of_time_steps,upsampling_factor,...
+%       ireg_time_vector)
 %
 % INPUTS:
 %
 %   random_walk_coefficient: Noise coefficient for random walk [unit/sqrt(s)].
 %   sampling_frequency: Target sampling frequency [Hz].
-%   mean_white_noise: Mean of white noise.
 %   number_of_time_steps: Desired length of output.
 %   upsampling_factor: Factor to upsampled actual random walk.
 %   ireg_time_vector: A 'number_of_time_steps x 1' vector of time 
@@ -68,14 +67,13 @@ end
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 if flag_check_inputs
     % Are there the right number of inputs?
-    if 6>nargin || 7<nargin
+    if 5>nargin || 6<nargin
         error('Incorrect number of input arguments')
     end
     
     % Check input type and domain
     fcn_AVAR_checkInputsToFunctions(random_walk_coefficient,'positive');
     fcn_AVAR_checkInputsToFunctions(sampling_frequency,'positive');
-    fcn_AVAR_checkInputsToFunctions(mean_white_noise,'number');
     fcn_AVAR_checkInputsToFunctions(number_of_time_steps,'positive integer');
     fcn_AVAR_checkInputsToFunctions(upsampling_factor,'positive integer');
     if ~isnan(ireg_time_vector)
@@ -83,7 +81,7 @@ if flag_check_inputs
     end
 end
 
-if 7 == nargin
+if 6 == nargin
     fig_num = varargin{1};
     flag_do_debug = 1;
 elseif 1 == flag_do_debug
@@ -112,6 +110,7 @@ variance_white_noise = power_spectral_density*actual_frequency;
 sampling_interval    = 1/actual_frequency; % [seconds]
 
 %% Noise generation: Random Walk
+mean_white_noise = 0; % default value
 % white noise in measurement rate
 measurement_rate = normrnd(mean_white_noise,sqrt(variance_white_noise),...
                            actual_number_of_time_steps,1);

@@ -30,15 +30,5 @@ avar_estimate = fcn_AVAR_avar(white_noise, list_of_correlation_intervals, 12345)
 % actual AVAR
 avar_actual   = fcn_AVAR_avarWhiteNoise(power_spectral_density, list_of_correlation_time, 12346);
 
-figure(12347)
-clf
-plot(list_of_correlation_time, avar_actual, 'r', 'Linewidth', 1.2)
-hold on
-plot(list_of_correlation_time, avar_estimate, 'b--', 'Linewidth', 1.2)
-grid on
-legend('Actual', 'Estimate')
-set(gca,'YScale','log')
-set(gca,'XScale','log')
-ylabel('AVAR')
-xlabel('Correlation Time [s]')
-title('White Noise')
+fcn_AVAR_plotCompareAvar('Actual',avar_actual,'Estimate',avar_estimate,...
+                         list_of_correlation_time,12347); % Plot for AVAR
