@@ -120,7 +120,7 @@ for tau_indx = 1:number_of_correlation_time
     
     % store the AVAR samples accumulatively across the time (this 
     % calculates the numerator in the equation (6) of the paper)
-    E = 0;
+    allan_variance_sum = 0;
     
     % for each sliding time t
     for t = min_time:sampling_interval:max_time-2*correlation_time
@@ -129,11 +129,11 @@ for tau_indx = 1:number_of_correlation_time
         x_2 = data_x(t+correlation_time<=data_t & t+2*correlation_time>data_t);
         
         % count how many points each window contains
-        c_1 = numel(x_1);
-        c_2 = numel(x_2);
+        w_1 = numel(x_1);
+        w_2 = numel(x_2);
         
         % calculate the weight
-        weight = c_1 * c_2;
+        weight = w_1*w_2;
         
         % compute average values of each window
         x_bar_1 = mean(x_1);
@@ -141,16 +141,14 @@ for tau_indx = 1:number_of_correlation_time
         
         % if weight is nonzero then
         if ~(0==weight)
-            %  add the weighted squared difference of averages to E
-            E = E + weight*(x_bar_1 - x_bar_2)^2;
+            % add the weighted squared difference of averages to allan_variance_sum
+            allan_variance_sum = allan_variance_sum + weight*(x_bar_1-x_bar_2)^2;
             % keep track of total weights
             total_weight = total_weight + weight;
         end
     end
     % normalize expected value with respect of the weights
-    E = 0.5*E/total_weight;
-    
-    allan_variance(tau_indx) = E;
+    allan_variance(tau_indx) = 0.5*allan_variance_sum/total_weight;
 end
 
 %% Any debugging?

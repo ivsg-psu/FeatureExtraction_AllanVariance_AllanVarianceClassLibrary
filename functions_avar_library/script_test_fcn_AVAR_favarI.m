@@ -51,12 +51,11 @@ fcn_AVAR_favarI(data, weights, list_of_correlation_intervals, 12345); % calculat
 %% Example 2: Random Walk
 random_walk_coefficient = 0.025; % [unit/sqrt(s)]
 sampling_frequency      = 20; % [Hz]
-mean_white_noise        = 0; % mean of white noise
 upsampling_factor       = 25;
 ireg_time_vector        = NaN;
 [ireg_random_walk, ireg_time_vector] = ...
     fcn_AVAR_generateIrregularRandomWalk(random_walk_coefficient, ...
-    sampling_frequency, mean_white_noise, number_of_time_steps, ...
+    sampling_frequency, number_of_time_steps, ...
     upsampling_factor, ireg_time_vector); % generate random walk
 
 time_vector = (1/sampling_frequency)*(0:number_of_time_steps-1)';

@@ -13,16 +13,16 @@ clc
 %% Intialization
 rng('default') % set random seeds
 
-number_of_time_steps = 16385;
+number_of_time_steps = 2049;
 p = floor(log2(number_of_time_steps));
 list_of_correlation_intervals = 2.^(1:(p-1))'; % list of correlation intervals
 
 %% Example 1: White Noise
-power_spectral_density  = 0.0025; % PSD of white noise [unit^2 s]
-sampling_frequency      = 20; % [Hz]
-mean_white_noise        = 0; % mean of white noise
-upsampling_factor       = 25;
-ireg_time_vector        = NaN;
+power_spectral_density = 0.0025; % PSD of white noise [unit^2 s]
+sampling_frequency     = 20; % [Hz]
+mean_white_noise       = 0; % mean of white noise
+upsampling_factor      = 25;
+ireg_time_vector       = NaN;
 [ireg_white_noise, ireg_time_vector] = ...
     fcn_AVAR_generateIrregularWhiteNoise(power_spectral_density, ...
     sampling_frequency, mean_white_noise, number_of_time_steps, ...

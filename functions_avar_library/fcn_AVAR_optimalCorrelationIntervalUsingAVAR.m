@@ -109,7 +109,8 @@ if ~isempty(list_of_optimal_intervals)
     optimal_interval = list_of_optimal_intervals(1);
 else
     [~,ind] = min(allan_variance);
-    optimal_interval = list_of_correlation_intervals(ind);    
+    optimal_interval = list_of_correlation_intervals(ind);
+    warning('Derivative of AVAR curve is not changing the sign.');
 end
 
 %% Any debugging?

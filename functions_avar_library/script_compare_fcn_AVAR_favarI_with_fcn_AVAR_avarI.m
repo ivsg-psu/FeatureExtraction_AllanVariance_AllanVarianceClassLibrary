@@ -5,8 +5,6 @@
 % This script was written on 2021_05_15 by Satya Prasad
 % Questions or comments? szm888@psu.edu
 %
-% todo:
-%   1. Numerical accuracy in the time vector is causing error. Fix it.
 
 %% Prepare workspace
 clear
@@ -31,13 +29,12 @@ time_vector = (1/sampling_frequency)*(0:(number_of_time_steps-1))';
 
 [ireg_random_walk, ireg_time_vector] = ...
     fcn_AVAR_generateIrregularRandomWalk(random_walk_coefficient, ...
-    sampling_frequency, mean_white_noise, number_of_time_steps, ...
+    sampling_frequency, number_of_time_steps, ...
     upsampling_factor, ireg_time_vector); % generate random walk
 ireg_white_noise = fcn_AVAR_generateIrregularWhiteNoise(power_spectral_density, ...
     sampling_frequency, mean_white_noise, number_of_time_steps, ...
     upsampling_factor, ireg_time_vector); % generate white noise
 ireg_noise_signal = ireg_random_walk+ireg_white_noise; % random walk plus white noise (irregularly sampled)
-ireg_time_vector = round(ireg_time_vector,3);
 
 %% Calculation of possible correlation intervals
 p = floor(log2(number_of_time_steps));
@@ -47,7 +44,7 @@ list_of_correlation_time = list_of_correlation_intervals/sampling_frequency; % l
 %% Allan variance: Compare AVAR-I with FAVAR-I
 sampling_interval = 1/sampling_frequency;
 min_time = time_vector(1);
-max_time = time_vector(end);
+max_time = time_vector(end);%+sampling_interval;
 ireg_avar = fcn_AVAR_avarI(ireg_noise_signal, ireg_time_vector, ...
     list_of_correlation_time, sampling_interval, min_time, max_time); % calculate allan variance using normal algorithm
 
@@ -60,7 +57,8 @@ for i = 1:length_of_input_data
         data = ireg_noise_signal(ireg_time_vector>=time_vector(i) & ...
                                  ireg_time_vector<time_vector(i+1));
     else
-        data = ireg_noise_signal(ireg_time_vector>=time_vector(i));
+        data = ireg_noise_signal(ireg_time_vector>=time_vector(i) & ...
+                                 ireg_time_vector<time_vector(i)+sampling_interval);
     end
     input_weights(i) = numel(data);
     if ~isempty(data)
