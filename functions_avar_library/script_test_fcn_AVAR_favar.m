@@ -1,7 +1,5 @@
 %% script_test_fcn_AVAR_favar.m
 % This script tests 'fcn_AVAR_favar' on different type of noise signals.
-% The AVAR is evaluated on measurements so the actual noise component might
-% lie in measurement rate.
 %
 % This script was written on 2021_05_15 by Satya Prasad
 % Questions or comments? szm888@psu.edu
