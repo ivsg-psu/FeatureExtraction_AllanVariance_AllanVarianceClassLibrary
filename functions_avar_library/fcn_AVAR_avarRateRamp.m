@@ -1,0 +1,106 @@
+function avar_rate_ramp = fcn_AVAR_avarRateRamp(rate_ramp_noise_coefficient,...
+                          list_of_correlation_time,varargin)
+%% fcn_AVAR_avarRateRamp
+%   This function calculates AVAR of rate ramp from rate ramp
+%   coefficient.
+%
+% FORMAT:
+%
+%   avar_rate_ramp = fcn_AVAR_avarRateRamp(rate_ramp_noise_coefficient,...
+%                    list_of_correlation_time)
+%
+% INPUTS:
+%
+%   rate_ramp_noise_coefficient: Noise coefficient for rate ramp [unit/s^2].
+%   list_of_correlation_time: A M x 1 vector containing list of correlation time(s).
+%   varargin: figure number for debugging.
+%
+% OUTPUTS:
+%
+%   avar_rate_ramp: A M x 1 vector of AVAR of rate ramp.
+%
+% EXAMPLES:
+%
+%   See the script:
+%       script_test_fcn_AVAR_avarRateRamp.m for a full test suite.
+%
+% This function was written on 2021_07_01 by Satya Prasad
+% Questions or comments? szm888@psu.edu
+%
+
+flag_do_debug = 0; % Flag to plot the results for debugging
+flag_check_inputs = 1; % Flag to perform input checking
+
+st = dbstack; %#ok<*UNRCH>
+if flag_do_debug
+    fprintf(1, 'STARTING function: %s, in file: %s\n', st(1).name, st(1).file);
+end
+
+%% Check input arguments
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%   _____                   _       
+%  |_   _|                 | |      
+%    | |  _ __  _ __  _   _| |_ ___ 
+%    | | | '_ \| '_ \| | | | __/ __|
+%   _| |_| | | | |_) | |_| | |_\__ \
+%  |_____|_| |_| .__/ \__,_|\__|___/
+%              | |                  
+%              |_| 
+% See: http://patorjk.com/software/taag/#p=display&f=Big&t=Inputs
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+if flag_check_inputs
+    % Are there the right number of inputs?
+    if 2>nargin || 3<nargin
+        error('Incorrect number of input arguments')
+    end
+    
+    % Check input type and domain
+    fcn_AVAR_checkInputsToFunctions(rate_ramp_noise_coefficient,'positive');
+    fcn_AVAR_checkInputsToFunctions(list_of_correlation_time,'correlation time');
+end
+
+if 3 == nargin
+    fig_num = varargin{1};
+    flag_do_debug = 1;
+elseif 1 == flag_do_debug
+    fig = figure;
+    fig_num = fig.Number;
+end
+
+%% Calculate AVAR of Rate Ramp
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%   __  __       _       
+%  |  \/  |     (_)      
+%  | \  / | __ _ _ _ __  
+%  | |\/| |/ _` | | '_ \ 
+%  | |  | | (_| | | | | |
+%  |_|  |_|\__,_|_|_| |_|
+% 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+avar_rate_ramp = (rate_ramp_noise_coefficient^2/2)*(list_of_correlation_time.^2);
+
+%% Any debugging?
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%   _____       _                 
+%  |  __ \     | |                
+%  | |  | | ___| |__  _   _  __ _ 
+%  | |  | |/ _ \ '_ \| | | |/ _` |
+%  | |__| |  __/ |_) | |_| | (_| |
+%  |_____/ \___|_.__/ \__,_|\__, |
+%                            __/ |
+%                           |___/ 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+if flag_do_debug
+    figure(fig_num)
+    plot(list_of_correlation_time,avar_rate_ramp)
+    grid on
+    set(gca,'YScale','log')
+    set(gca,'XScale','log')
+    ylabel('Actual AVAR')
+    xlabel('Correlation Time [s]')
+    title('Rate Ramp')
+    
+    fprintf(1, 'ENDING function: %s, in file: %s\n\n', st(1).name, st(1).file);
+end
+
+end
