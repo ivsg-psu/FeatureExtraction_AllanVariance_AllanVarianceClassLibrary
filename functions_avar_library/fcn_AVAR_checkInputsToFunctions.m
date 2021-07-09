@@ -31,9 +31,14 @@ function fcn_AVAR_checkInputsToFunctions(variable,variable_type_string)
 %
 %       'avar data': A N x 1 vector of real numbers.
 %
+%       'mavar data': A N x k vector of real numbers.
+%
 %       'avar interval': A M x 1 vector of increasing positive integers.
 %
 %       'favar data': A N x 1 vector of real numbers, where N is of the 
+%           form 2^p+1 (p >= 2).
+%
+%       'mfavar data': A N x k vector of real numbers, where N is of the 
 %           form 2^p+1 (p >= 2).
 %
 %       'favar weights': A N x 1 vector of non-negative numbers, where N is 
@@ -180,6 +185,14 @@ if strcmpi(variable_type_string,'avar data')
     end
 end
 
+%% Data for calculating k-dimensional AVAR using normal algorithm
+if strcmpi(variable_type_string,'mavar data')
+    % Check if the input type is 'mavar data'
+    if any(~isnumeric(variable)) || any(~isreal(variable))
+        error('The %s input must be a N x k vector of real numbers', variable_name);
+    end
+end
+
 %% List of correlation intervals for calculating AVAR using normal algorithm
 if strcmpi(variable_type_string,'avar interval')
     % Check if the input type is 'avar interval'
@@ -198,6 +211,17 @@ if strcmpi(variable_type_string,'favar data')
     if ~isnumeric(variable) || ~isreal(variable) || 1~=size(variable,2) || ...
             (2^p+1~=number_of_datapoints) || 5>number_of_datapoints
         error('The %s input must be a N x 1 vector of real numbers, where N is of the form 2^p+1 (p >= 2)', variable_name);
+    end
+end
+
+%% Data for calculating k-dimensional AVAR using FAVAR algorithm
+if strcmpi(variable_type_string,'mfavar data')
+    % Check if the input type is 'mfavar data'
+    number_of_datapoints = size(variable,1);
+    p = floor(log2(number_of_datapoints));
+    if ~isnumeric(variable) || ~isreal(variable) || ...
+            (2^p+1~=number_of_datapoints) || 5>number_of_datapoints
+        error('The %s input must be a N x k vector of real numbers, where N is of the form 2^p+1 (p >= 2)', variable_name);
     end
 end
 
