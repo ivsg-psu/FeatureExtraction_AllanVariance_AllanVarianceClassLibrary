@@ -1,4 +1,4 @@
-%% script_test_fcn_AVAR_characterizeRandomWalkirregular.m
+%% script_test_fcn_AVAR_characterizeRandomWalk_irregular.m
 % This script tests the function 'fcn_AVAR_characterizeRandomWalk' for
 % irregularly sampled data
 %
@@ -25,8 +25,8 @@ number_of_time_steps = 20000;
 %% Noise generation: Random Walk
 [ireg_random_walk, ireg_time_vector] = ...
     fcn_AVAR_generateIrregularRandomWalk(random_walk_coefficient, ...
-    sampling_frequency, mean_white_noise, number_of_time_steps, ...
-    upsampling_factor, ireg_time_vector); % generate random walk
+    sampling_frequency, number_of_time_steps, upsampling_factor, ...
+    ireg_time_vector); % generate random walk
 
 %% Allan variance: Rate of Random Walk
 p = floor(log2(number_of_time_steps));
