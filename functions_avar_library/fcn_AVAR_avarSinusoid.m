@@ -1,0 +1,111 @@
+function avar_sinusoid = fcn_AVAR_avarSinusoid(amplitude,angular_freq,...
+                            list_of_correlation_time,varargin)
+%% fcn_AVAR_avarSinusoid
+%   This function calculates AVAR of a sinusoid
+%
+% FORMAT:
+%
+%   avar_sinusoid = fcn_AVAR_avarSinusoid(amplitude,angular_freq,...
+%                   list_of_correlation_time)
+%
+% INPUTS:
+%   amplitude: Amplitude of sine wave [unit].
+%   angular_freq: Angular frequency of sine wave [rad/s].
+%   list_of_correlation_time: A M x 1 vector containing list of correlation 
+%   time(s).
+%   varargin: figure number for debugging.
+%
+% OUTPUTS:
+%   avar_sinusoid: A M x 1 vector of AVAR of sinusoid.
+%
+% EXAMPLES:
+%
+%   See the script:
+%       script_test_fcn_AVAR_avarSinusoid.m for a full test suite.
+%
+% This function was written on 2021_11_26 by Satya Prasad
+% Questions or comments? szm888@psu.edu
+%
+
+flag_do_debug = 0; % Flag to plot the results for debugging
+flag_check_inputs = 1; % Flag to perform input checking
+
+st = dbstack; %#ok<*UNRCH>
+if flag_do_debug
+    fprintf(1, 'STARTING function: %s, in file: %s\n', st(1).name, st(1).file);
+end
+
+%% Check input arguments
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%   _____                   _       
+%  |_   _|                 | |      
+%    | |  _ __  _ __  _   _| |_ ___ 
+%    | | | '_ \| '_ \| | | | __/ __|
+%   _| |_| | | | |_) | |_| | |_\__ \
+%  |_____|_| |_| .__/ \__,_|\__|___/
+%              | |                  
+%              |_| 
+% See: http://patorjk.com/software/taag/#p=display&f=Big&t=Inputs
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+if flag_check_inputs
+    % Are there the right number of inputs?
+    if 3>nargin || 4<nargin
+        error('Incorrect number of input arguments')
+    end
+    
+    % Check input type and domain
+    fcn_AVAR_checkInputsToFunctions(amplitude,'number');
+    fcn_AVAR_checkInputsToFunctions(angular_freq,'positive');
+    fcn_AVAR_checkInputsToFunctions(list_of_correlation_time,'correlation time');
+end
+
+if 4==nargin
+    fig_num = varargin{1};
+    flag_do_debug = 1;
+elseif 1 == flag_do_debug
+    fig = figure;
+    fig_num = fig.Number;
+end
+
+%% Calculate AVAR of Sinusoid
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%   __  __       _       
+%  |  \/  |     (_)      
+%  | \  / | __ _ _ _ __  
+%  | |\/| |/ _` | | '_ \ 
+%  | |  | | (_| | | | | |
+%  |_|  |_|\__,_|_|_| |_|
+% 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+avar_sinusoid = (amplitude^2)*...
+        (((sin(angular_freq*list_of_correlation_time/2).^2)./...
+          (angular_freq*list_of_correlation_time/2)).^2);
+
+%% Any debugging?
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%   _____       _                 
+%  |  __ \     | |                
+%  | |  | | ___| |__  _   _  __ _ 
+%  | |  | |/ _ \ '_ \| | | |/ _` |
+%  | |__| |  __/ |_) | |_| | (_| |
+%  |_____/ \___|_.__/ \__,_|\__, |
+%                            __/ |
+%                           |___/ 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+if flag_do_debug
+    figure(fig_num)
+    hold on
+    plot(list_of_correlation_time,avar_sinusoid,'b','Linewidth',1.2)
+    xline(2*pi/angular_freq,'r','Linewidth',1.2);
+    grid on
+    set(gca,'YScale','log')
+    set(gca,'XScale','log')
+    ylabel('Actual AVAR')
+    xlabel('Correlation Time [s]')
+    legend('AVAR Curve', 'Sinusoid Frequency');
+    title('Sinusoid')
+    
+    fprintf(1, 'ENDING function: %s, in file: %s\n\n', st(1).name, st(1).file);
+end
+
+end
