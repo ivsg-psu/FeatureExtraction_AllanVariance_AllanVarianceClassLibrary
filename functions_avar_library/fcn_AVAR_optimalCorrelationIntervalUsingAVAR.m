@@ -127,15 +127,15 @@ end
 if flag_do_debug
     figure(fig_num)
     hold on
-    plot(list_of_correlation_intervals,allan_variance,'b')
-    xline(optimal_interval,'r');
+    plot(list_of_correlation_intervals/20,allan_variance,'b','Linewidth',1.2)
+    xline(optimal_interval/20,'r','Linewidth',1.2);
     grid on
     set(gca,'XScale','log')
     set(gca,'YScale','log')
-    ylabel('Allan Variance')
-    xlabel('Correlation Interval [No Units]')
+    ylabel('Allan Variance [Unit^2]')
+    xlabel('Correlation Time [s]')
     legend('AVAR Curve', 'Optimal Interval')
-    
+    ylim([1e-3 1e0])
     fprintf(1, 'ENDING function: %s, in file: %s\n\n', st(1).name, st(1).file);
 end
 

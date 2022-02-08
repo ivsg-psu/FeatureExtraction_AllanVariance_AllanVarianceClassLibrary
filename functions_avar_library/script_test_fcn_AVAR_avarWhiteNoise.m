@@ -6,7 +6,7 @@
 %
 
 %% Prepare workspace
-clear
+clear all %#ok<CLALL>
 close all
 clc
 
@@ -20,11 +20,10 @@ list_of_correlation_intervals = 2.^(1:(p-1))'; % list of correlation intervals
 %% Example 1: White Noise
 power_spectral_density = 0.0025; % PSD of white noise [unit^2 s]
 sampling_frequency   = 20; % [Hz]
-mean_white_noise     = 0; % mean of white noise
 list_of_correlation_time = list_of_correlation_intervals/sampling_frequency;
 
 white_noise = fcn_AVAR_generateWhiteNoise(power_spectral_density, ...
-    sampling_frequency, mean_white_noise, number_of_time_steps); % generate white noise
+    sampling_frequency, number_of_time_steps); % generate white noise
 % estimate AVAR
 avar_estimate = fcn_AVAR_avar(white_noise, list_of_correlation_intervals, 12345);
 % actual AVAR

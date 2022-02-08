@@ -92,13 +92,12 @@ avar_random_walk = (random_walk_coefficient^2/3)*list_of_correlation_time;
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 if flag_do_debug
     figure(fig_num)
-    plot(list_of_correlation_time,avar_random_walk)
+    plot(list_of_correlation_time,avar_random_walk,'b','Linewidth',1.2)
     grid on
-    set(gca,'YScale','log')
     set(gca,'XScale','log')
-    ylabel('Actual AVAR')
-    xlabel('Correlation Time [s]')
-    title('Random Walk')
+    set(gca,'YScale','log')
+    ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',13)
+    xlabel('Correlation Time $[s]$','Interpreter','latex','FontSize',13)
     
     fprintf(1, 'ENDING function: %s, in file: %s\n\n', st(1).name, st(1).file);
 end

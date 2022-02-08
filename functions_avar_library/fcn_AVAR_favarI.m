@@ -149,12 +149,12 @@ if flag_do_debug
     figure_title = inputname(1);
     figure_title('_' == figure_title) = ' ';
     figure(fig_num)
-    plot(list_of_correlation_intervals,allan_variance)
+    plot(list_of_correlation_intervals,allan_variance,'b','Linewidth',1.2)
     grid on
     set(gca,'XScale','log')
     set(gca,'YScale','log')
-    ylabel('FAVAR-I')
-    xlabel('Correlation Interval [No Units]')
+    ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',13)
+    xlabel('Correlation Interval [No Units]','Interpreter','latex','FontSize',13)
     title(figure_title)
     
     fprintf(1, 'ENDING function: %s, in file: %s\n\n', st(1).name, st(1).file);

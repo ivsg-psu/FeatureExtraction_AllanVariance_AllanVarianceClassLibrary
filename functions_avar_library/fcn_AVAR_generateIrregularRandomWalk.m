@@ -102,7 +102,8 @@ end
 %% Derived parameters
 power_spectral_density = random_walk_coefficient^2;
 % actual length of random walk generated
-actual_number_of_time_steps = upsampling_factor*number_of_time_steps;
+actual_number_of_time_steps = upsampling_factor*number_of_time_steps-...
+                              upsampling_factor+1;
 % actual frequency at which random walk is generated
 actual_frequency     = upsampling_factor*sampling_frequency;
 % variance of white noise
@@ -119,8 +120,7 @@ random_walk = cumsum([0; measurement_rate(1:actual_number_of_time_steps-1)]...
 
 if isnan(ireg_time_vector)
     indices_of_irregularly_sampled_data = ...
-        sort(randperm(actual_number_of_time_steps-upsampling_factor+1,...
-                      number_of_time_steps))';
+        sort(randperm(actual_number_of_time_steps,number_of_time_steps))';
     % time at which data is sampled
     ireg_time_vector = sampling_interval*...
         (indices_of_irregularly_sampled_data-1);
@@ -145,12 +145,17 @@ reg_random_walk = random_walk(1:upsampling_factor:actual_number_of_time_steps);
 %                           |___/ 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 if flag_do_debug
+    mag_lb = min(ireg_random_walk);
+    mag_ub = max(ireg_random_walk);
+    mag_range = mag_ub-mag_lb;
+    
     figure(fig_num)
-    plot(ireg_time_vector,ireg_random_walk)
+    plot(ireg_time_vector,ireg_random_walk,'g')
     grid on
-    xlabel('Time [s]')
-    ylabel('Measurement')
-    title('Random Walk')
+    ylabel('Random Walk $[Unit]$','Interpreter','latex','FontSize',13)
+    xlabel('Time $[s]$','Interpreter','latex','FontSize',13)
+    xlim([ireg_time_vector(1) ireg_time_vector(end)])
+    ylim([mag_lb-0.1*mag_range mag_ub+0.1*mag_range])
     
     fprintf(1, 'ENDING function: %s, in file: %s\n\n', st(1).name, st(1).file);
 end

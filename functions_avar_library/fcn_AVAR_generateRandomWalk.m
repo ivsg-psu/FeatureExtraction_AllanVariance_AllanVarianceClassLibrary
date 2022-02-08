@@ -110,19 +110,17 @@ random_walk = cumsum([0; white_noise(1:number_of_time_steps-1)]...
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 if flag_do_debug
     time_vector = sampling_interval*(0:(number_of_time_steps-1))';
+    mag_lb = min(random_walk);
+    mag_ub = max(random_walk);
+    mag_range = mag_ub-mag_lb;
     
     figure(fig_num)
-    subplot(2,1,1)
-    plot(time_vector,random_walk)
+    plot(time_vector,random_walk,'b')
     grid on
-    ylabel('Measurement')
-    title('Random Walk')
-    
-    subplot(2,1,2)
-    plot(time_vector,white_noise)
-    grid on
-    xlabel('Time [s]')
-    ylabel('Measurement Rate')
+    ylabel('Random Walk $[Unit]$','Interpreter','latex','FontSize',13)
+    xlabel('Time $[s]$','Interpreter','latex','FontSize',13)
+    xlim([time_vector(1) time_vector(end)])
+    ylim([mag_lb-0.1*mag_range mag_ub+0.1*mag_range])
     
     fprintf(1, 'ENDING function: %s, in file: %s\n\n', st(1).name, st(1).file);
 end

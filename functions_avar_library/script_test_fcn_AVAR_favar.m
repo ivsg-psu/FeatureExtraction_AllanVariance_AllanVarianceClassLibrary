@@ -6,7 +6,7 @@
 %
 
 %% Prepare workspace
-clear
+clear all %#ok<CLALL>
 close all
 clc
 
@@ -20,10 +20,9 @@ list_of_correlation_intervals = 2.^(1:(p-1))'; % list of correlation intervals
 %% Example 1: White Noise
 power_spectral_density = 0.0025; % PSD of white noise [unit^2 s]
 sampling_frequency   = 20; % [Hz]
-mean_white_noise     = 0; % mean of white noise
 
 white_noise = fcn_AVAR_generateWhiteNoise(power_spectral_density, ...
-    sampling_frequency, mean_white_noise, number_of_time_steps); % generate white noise
+    sampling_frequency, number_of_time_steps); % generate white noise
 white_noise = white_noise(number_of_time_steps-2^p:number_of_time_steps);
 fcn_AVAR_favar(white_noise, list_of_correlation_intervals, 12345);
 
@@ -67,18 +66,16 @@ fcn_AVAR_favar(flicker_noise, list_of_correlation_intervals, 12349);
 %% Example 6: Error in input 'data'
 power_spectral_density = 0.0025; % PSD of white noise [unit^2 s]
 sampling_frequency   = 20; % [Hz]
-mean_white_noise     = 0; % mean of white noise
 
 white_noise = fcn_AVAR_generateWhiteNoise(power_spectral_density, ...
-    sampling_frequency, mean_white_noise, number_of_time_steps); % generate white noise
+    sampling_frequency, number_of_time_steps); % generate white noise
 fcn_AVAR_favar([1; white_noise], list_of_correlation_intervals);
 
 %% Example 7: Error in 'correlations_intervals'
 power_spectral_density = 0.0025; % PSD of white noise [unit^2 s]
 sampling_frequency   = 20; % [Hz]
-mean_white_noise     = 0; % mean of white noise
 
 white_noise = fcn_AVAR_generateWhiteNoise(power_spectral_density, ...
-    sampling_frequency, mean_white_noise, number_of_time_steps); % generate white noise
+    sampling_frequency, number_of_time_steps); % generate white noise
 white_noise = white_noise(number_of_time_steps-2^p:number_of_time_steps);
 fcn_AVAR_favar(white_noise, [list_of_correlation_intervals; 100]);

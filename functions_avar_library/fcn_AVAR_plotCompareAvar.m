@@ -81,22 +81,14 @@ end
 % 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 figure(fig_num)
-subplot(2,1,1)
-plot(list_of_correlation_time,avar_method1,'r.','Markersize',13)
+plot(list_of_correlation_time,avar_method1,'r','Linewidth',1.2)
 hold on
-plot(list_of_correlation_time,avar_method2,'bo','Markersize',13)
+plot(list_of_correlation_time,avar_method2,'b--','Linewidth',1.2)
 grid on
 set(gca,'XScale','log')
 set(gca,'YScale','log')
-ylabel('Allan Variance')
-legend(name_method1,name_method2,'Location','best')
-
-subplot(2,1,2)
-plot(list_of_correlation_time,abs(avar_method1-avar_method2))
-grid on
-set(gca,'XScale','log')
-set(gca,'YScale','log')
-ylabel('Absolute Error')
-xlabel('Correlation Time [s]')
+ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',13)
+xlabel('Correlation Time $[s]$','Interpreter','latex','FontSize',13)
+legend(name_method1,name_method2,'Location','best','Interpreter','latex','FontSize',13)
 
 end

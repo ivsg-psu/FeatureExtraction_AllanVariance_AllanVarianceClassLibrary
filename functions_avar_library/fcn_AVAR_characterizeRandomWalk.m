@@ -79,7 +79,7 @@ temp    = (T_ARW')*W*T_ARW;
 C_ARW   = (eye(size(temp))/temp)*(T_ARW')*W*sigma_A;
 
 random_walk_coefficient = sqrt(C_ARW);
- 
+
 %% Any debugging?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   _____       _                 

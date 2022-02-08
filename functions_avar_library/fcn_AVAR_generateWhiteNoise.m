@@ -1,6 +1,5 @@
 function white_noise = fcn_AVAR_generateWhiteNoise(power_spectral_density,...
-                       sampling_frequency,mean_white_noise,...
-                       number_of_time_steps,varargin)
+                       sampling_frequency,number_of_time_steps,varargin)
 %% fcn_AVAR_generateWhiteNoise
 %   This function generates white noise characterized by
 %   'power_spectral_density'.
@@ -8,14 +7,12 @@ function white_noise = fcn_AVAR_generateWhiteNoise(power_spectral_density,...
 % FORMAT:
 %
 %   white_noise = fcn_AVAR_generateWhiteNoise(power_spectral_density,...
-%                 sampling_frequency,mean_white_noise,...
-%                 number_of_time_steps)
+%                 sampling_frequency,number_of_time_steps)
 %
 % INPUTS:
 %
 %   power_spectral_density: Power spectral density of white noise [unit^2 s].
 %   sampling_frequency: Sampling frequency of the output [Hz].
-%   mean_white_noise: Mean of white noise.
 %   number_of_time_steps: Desired length of output.
 %   varargin: figure number for debugging.
 %
@@ -54,18 +51,17 @@ end
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 if flag_check_inputs
     % Are there the right number of inputs?
-    if 4>nargin || 5<nargin
+    if 3>nargin || 4<nargin
         error('Incorrect number of input arguments')
     end
     
     % Check input type and domain
     fcn_AVAR_checkInputsToFunctions(power_spectral_density,'positive');
     fcn_AVAR_checkInputsToFunctions(sampling_frequency,'positive');
-    fcn_AVAR_checkInputsToFunctions(mean_white_noise,'number');
     fcn_AVAR_checkInputsToFunctions(number_of_time_steps,'positive integer');
 end
 
-if 5 == nargin
+if 4 == nargin
     fig_num = varargin{1};
     flag_do_debug = 1;
 elseif 1 == flag_do_debug
@@ -88,6 +84,7 @@ end
 variance_white_noise = power_spectral_density*sampling_frequency;
 
 %% Noise generation: White Noise
+mean_white_noise = 0; % default value
 white_noise = normrnd(mean_white_noise,sqrt(variance_white_noise),...
                       number_of_time_steps,1); % white noise
 
@@ -104,13 +101,17 @@ white_noise = normrnd(mean_white_noise,sqrt(variance_white_noise),...
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 if flag_do_debug
     time_vector = (1/sampling_frequency)*(0:(number_of_time_steps-1))';
+    mag_lb = min(white_noise);
+    mag_ub = max(white_noise);
+    mag_range = mag_ub-mag_lb;
     
     figure(fig_num)
-    plot(time_vector,white_noise)
+    plot(time_vector,white_noise,'b')
     grid on
-    ylabel('Measurement')
-    xlabel('Time [s]')
-    title('White Noise')
+    ylabel('White Noise $[Unit]$','Interpreter','latex','FontSize',13)
+    xlabel('Time $[s]$','Interpreter','latex','FontSize',13)
+    xlim([time_vector(1) time_vector(end)])
+    ylim([mag_lb-0.1*mag_range mag_ub+0.1*mag_range])
     
     fprintf(1, 'ENDING function: %s, in file: %s\n\n', st(1).name, st(1).file);
 end
