@@ -7,7 +7,7 @@
 %
 
 %% Prepare workspace
-clear
+clear all %#ok<CLALL>
 close all
 clc
 
@@ -18,7 +18,6 @@ rng('default') % set random seeds
 random_walk_coefficient = 0.025; % [unit/sqrt(s)]
 power_spectral_density  = 0.0025; % PSD of white noise [unit^2 s]
 sampling_frequency      = 20; % [Hz]
-mean_white_noise        = 0; % mean of white noise
 
 number_of_time_steps = 65537;
 horizon_size         = 32769; % (2^p + 1) form
@@ -29,12 +28,12 @@ time_vector = (1/sampling_frequency)*(0:(number_of_time_steps-1));
 random_walk = fcn_AVAR_generateRandomWalk(random_walk_coefficient, ....
     sampling_frequency, number_of_time_steps); % generate random walk
 white_noise = fcn_AVAR_generateWhiteNoise(power_spectral_density, ...
-    sampling_frequency, mean_white_noise, number_of_time_steps); % generate white noise
+    sampling_frequency, number_of_time_steps); % generate white noise
 noise_signal = random_walk+white_noise; % random walk plus white noise
 
 %% Calculation of possible correlation intervals
 p = floor(log2(horizon_size));
-list_of_correlation_intervals = 2.^(1:(p-1))'; % A vector of correlation intervals
+list_of_correlation_intervals = 2.^(1:(p-2))'; % A vector of correlation intervals
 list_of_correlation_time = list_of_correlation_intervals/sampling_frequency; % A vector of correlation time
 
 %% Dynamic Allan variance: D-FAVAR

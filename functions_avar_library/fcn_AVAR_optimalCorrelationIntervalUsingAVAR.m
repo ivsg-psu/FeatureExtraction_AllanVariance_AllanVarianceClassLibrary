@@ -132,10 +132,15 @@ if flag_do_debug
     grid on
     set(gca,'XScale','log')
     set(gca,'YScale','log')
-    ylabel('Allan Variance [Unit^2]')
-    xlabel('Correlation Time [s]')
-    legend('AVAR Curve', 'Optimal Interval')
-    ylim([1e-3 1e0])
+    ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',13)
+    xlabel('Correlation Time $[s]$','Interpreter','latex','FontSize',13)
+    legend('AVAR Curve', 'Optimal Interval','Interpreter','latex','FontSize',13)
+    % Get handle to current axes.
+    ax = gca;
+    % Set x and y font sizes.
+    ax.XAxis.FontSize = 13;
+    ax.YAxis.FontSize = 13;
+    
     fprintf(1, 'ENDING function: %s, in file: %s\n\n', st(1).name, st(1).file);
 end
 

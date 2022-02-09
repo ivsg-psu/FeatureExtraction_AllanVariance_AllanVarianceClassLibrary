@@ -7,7 +7,7 @@
 %
 
 %% Prepare workspace
-clear
+clear all %#ok<CLALL>
 close all
 clc
 
@@ -18,7 +18,6 @@ rng('default') % set random seeds
 random_walk_coefficient = 0.025; % [unit/sqrt(s)]
 power_spectral_density  = 0.0025; % PSD of white noise [unit^2 s]
 sampling_frequency      = 20; % [Hz]
-mean_white_noise        = 0; % mean of white noise
 upsampling_factor       = 25;
 ireg_time_vector        = NaN;
 
@@ -33,7 +32,7 @@ time_vector = (1/sampling_frequency)*(0:(number_of_time_steps-1));
     sampling_frequency, number_of_time_steps, ...
     upsampling_factor, ireg_time_vector); % generate random walk
 ireg_white_noise = fcn_AVAR_generateIrregularWhiteNoise(power_spectral_density, ...
-    sampling_frequency, mean_white_noise, number_of_time_steps, ...
+    sampling_frequency, number_of_time_steps, ...
     upsampling_factor, ireg_time_vector); % generate white noise
 ireg_noise_signal = ireg_random_walk+ireg_white_noise; % random walk plus white noise (irregularly sampled)
 
@@ -43,20 +42,12 @@ list_of_correlation_intervals = 2.^(1:(p-1))'; % A vector of correlation interva
 list_of_correlation_time = list_of_correlation_intervals/sampling_frequency; % A vector of correlation time(s)
 
 %% Data Preprocessing into Intervals
-input_data    = zeros(number_of_time_steps,1); % initialize input data with zeros
-input_weights = zeros(number_of_time_steps,1); % initialize input weights with zeros
-
-for i = 1:number_of_time_steps
-    if i < number_of_time_steps
-        data = ireg_noise_signal(ireg_time_vector>=time_vector(i) & ireg_time_vector<time_vector(i+1));
-    else
-        data = ireg_noise_signal(ireg_time_vector>=time_vector(i));
-    end
-    input_weights(i) = numel(data);
-    if ~isempty(data)
-        input_data(i) = mean(data);
-    end
-end % END: for loop over the all the data
+sampling_interval = 1/sampling_frequency;
+min_time = time_vector(1);
+max_time = time_vector(end);
+[input_data, input_weights] = ...
+    fcn_AVAR_irregular2regularWeightedData(ireg_noise_signal, ...
+    ireg_time_vector, sampling_interval, min_time, max_time);
 
 %% Dynamic Allan variance of irregularly sampled data
 matrix_dfavar = zeros(number_of_time_steps-horizon_size+1, numel(list_of_correlation_intervals));
