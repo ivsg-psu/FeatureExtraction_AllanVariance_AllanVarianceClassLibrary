@@ -107,18 +107,39 @@ quadratic_noise = cumsum([0; ramp_noise(1:number_of_time_steps-1)]...
 %                           |___/ 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 if flag_do_debug
-    figure(fig_num)
-    subplot(2,1,1)
-    plot(time_vector,quadratic_noise)
-    grid on
-    ylabel('Measurement')
-    title('Rate Ramp')
+    mag_lb = min(quadratic_noise);
+    mag_ub = max(quadratic_noise);
+    mag_range = mag_ub-mag_lb;
     
-    subplot(2,1,2)
-    plot(time_vector, ramp_noise)
+    figure(fig_num)
+    clf
+    subplot(2,1,1)
+    plot(time_vector,quadratic_noise,'b','Linewidth',1.2)
     grid on
-    xlabel('Time [s]')
-    ylabel('Measurement Rate')
+    ylabel('Measurement $[Unit]$','Interpreter','latex','FontSize',11)
+    % Get handle to current axes.
+    ax = gca;
+    % Set x and y font sizes.
+    ax.XAxis.FontSize = 11;
+    ax.YAxis.FontSize = 11;
+    xlim([time_vector(1) time_vector(end)])
+    ylim([mag_lb-0.1*mag_range mag_ub+0.1*mag_range])
+    
+    mag_lb = min(ramp_noise);
+    mag_ub = max(ramp_noise);
+    mag_range = mag_ub-mag_lb;
+    subplot(2,1,2)
+    plot(time_vector,ramp_noise,'b','Linewidth',1.2)
+    grid on
+    ylabel('Measurement Rate $[Unit/s]$','Interpreter','latex','FontSize',11)
+    xlabel('Time $[s]$','Interpreter','latex','FontSize',11)
+    % Get handle to current axes.
+    ax = gca;
+    % Set x and y font sizes.
+    ax.XAxis.FontSize = 11;
+    ax.YAxis.FontSize = 11;
+    xlim([time_vector(1) time_vector(end)])
+    ylim([mag_lb-0.1*mag_range mag_ub+0.1*mag_range])
     
     fprintf(1, 'ENDING function: %s, in file: %s\n\n', st(1).name, st(1).file);
 end

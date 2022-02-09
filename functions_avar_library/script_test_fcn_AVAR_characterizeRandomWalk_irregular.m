@@ -1,13 +1,14 @@
 %% script_test_fcn_AVAR_characterizeRandomWalk_irregular.m
-% This script tests the function 'fcn_AVAR_characterizeRandomWalk' for
-% irregularly sampled data
+% This script tests the function 'fcn_AVAR_characterizeRateRandomWalk' for
+% characterizing irregularly sampled data random walk
 %
 % This script was written on 2021_05_14 by Satya Prasad
 % Questions or comments? szm888@psu.edu
 %
 
 %% Prepare workspace
-clear
+clear all %#ok<CLALL>
+close all
 clc
 
 %% Intialization
@@ -16,7 +17,7 @@ rng('default') % set random seeds
 %% Define constants and parameters
 random_walk_coefficient = 0.025; % [unit/sqrt(s)]
 sampling_frequency      = 20; % [Hz]
-mean_white_noise        = 0; % mean of white noise
+sampling_interval       = 1/sampling_frequency;
 upsampling_factor       = 25;
 ireg_time_vector        = NaN;
 
@@ -31,11 +32,10 @@ number_of_time_steps = 20000;
 %% Allan variance: Rate of Random Walk
 p = floor(log2(number_of_time_steps));
 list_of_correlation_intervals = 2.^(1:(p-1))'; % A vector of correlation intervals
+list_of_correlation_time      = list_of_correlation_intervals/sampling_frequency;
 
 data_x = ireg_random_walk;
 data_t = ireg_time_vector;
-list_of_correlation_time = list_of_correlation_intervals/sampling_frequency;
-sampling_interval = 1/sampling_frequency;
 min_time = NaN;
 max_time = NaN;
 avar = fcn_AVAR_avarI(data_x, data_t, list_of_correlation_time, sampling_interval, ...
@@ -43,7 +43,7 @@ avar = fcn_AVAR_avarI(data_x, data_t, list_of_correlation_time, sampling_interva
 
 %% Noise characterization: Random Walk
 end_index = 9; % Fit only the straight line
-est_random_walk_coefficient = fcn_AVAR_characterizeRandomWalk(avar(1:end_index), ...
+est_random_walk_coefficient = fcn_AVAR_characterizeRateRandomWalk(avar(1:end_index), ...
     list_of_correlation_time(1:end_index)); % estimate noise coefficient
 
 fprintf('Random Walk is generated using a noise coefficient of %d\n', random_walk_coefficient)

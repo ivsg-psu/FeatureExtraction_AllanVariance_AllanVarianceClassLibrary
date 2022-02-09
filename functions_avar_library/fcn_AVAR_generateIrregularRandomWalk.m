@@ -150,10 +150,16 @@ if flag_do_debug
     mag_range = mag_ub-mag_lb;
     
     figure(fig_num)
-    plot(ireg_time_vector,ireg_random_walk,'g')
+    clf
+    plot(ireg_time_vector,ireg_random_walk,'g','Linewidth',0.7)
     grid on
-    ylabel('Random Walk $[Unit]$','Interpreter','latex','FontSize',13)
+    ylabel('Measurement $[Unit]$','Interpreter','latex','FontSize',13)
     xlabel('Time $[s]$','Interpreter','latex','FontSize',13)
+    % Get handle to current axes.
+    ax = gca;
+    % Set x and y font sizes.
+    ax.XAxis.FontSize = 13;
+    ax.YAxis.FontSize = 13;
     xlim([ireg_time_vector(1) ireg_time_vector(end)])
     ylim([mag_lb-0.1*mag_range mag_ub+0.1*mag_range])
     

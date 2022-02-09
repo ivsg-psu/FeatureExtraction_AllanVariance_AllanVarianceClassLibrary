@@ -106,10 +106,16 @@ if flag_do_debug
     mag_range = mag_ub-mag_lb;
     
     figure(fig_num)
+    clf
     plot(time_vector,white_noise,'b')
     grid on
-    ylabel('White Noise $[Unit]$','Interpreter','latex','FontSize',13)
+    ylabel('Measurement $[Unit]$','Interpreter','latex','FontSize',13)
     xlabel('Time $[s]$','Interpreter','latex','FontSize',13)
+    % Get handle to current axes.
+    ax = gca;
+    % Set x and y font sizes.
+    ax.XAxis.FontSize = 13;
+    ax.YAxis.FontSize = 13;
     xlim([time_vector(1) time_vector(end)])
     ylim([mag_lb-0.1*mag_range mag_ub+0.1*mag_range])
     

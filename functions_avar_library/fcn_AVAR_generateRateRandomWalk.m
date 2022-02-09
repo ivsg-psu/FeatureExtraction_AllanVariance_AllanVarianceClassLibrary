@@ -115,19 +115,39 @@ bias_instability = cumsum([0; random_walk(1:number_of_time_steps-1)]...
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 if flag_do_debug
     time_vector = sampling_interval*(0:(number_of_time_steps-1))';
+    mag_lb = min(bias_instability);
+    mag_ub = max(bias_instability);
+    mag_range = mag_ub-mag_lb;
     
     figure(fig_num)
+    clf
     subplot(2,1,1)
-    plot(time_vector,bias_instability)
+    plot(time_vector,bias_instability,'b','Linewidth',1.2)
     grid on
-    ylabel('Measurement')
-    title('Rate Random Walk')
+    ylabel('Measurement $[Unit]$','Interpreter','latex','FontSize',11)
+    % Get handle to current axes.
+    ax = gca;
+    % Set x and y font sizes.
+    ax.XAxis.FontSize = 11;
+    ax.YAxis.FontSize = 11;
+    xlim([time_vector(1) time_vector(end)])
+    ylim([mag_lb-0.1*mag_range mag_ub+0.1*mag_range])
     
+    mag_lb = min(random_walk);
+    mag_ub = max(random_walk);
+    mag_range = mag_ub-mag_lb;
     subplot(2,1,2)
-    plot(time_vector,random_walk)
+    plot(time_vector,random_walk,'b','Linewidth',0.7)
     grid on
-    xlabel('Time [s]')
-    ylabel('Measurement Rate')
+    ylabel('Measurement Rate $[Unit/s]$','Interpreter','latex','FontSize',11)
+    xlabel('Time $[s]$','Interpreter','latex','FontSize',11)
+    % Get handle to current axes.
+    ax = gca;
+    % Set x and y font sizes.
+    ax.XAxis.FontSize = 11;
+    ax.YAxis.FontSize = 11;
+    xlim([time_vector(1) time_vector(end)])
+    ylim([mag_lb-0.1*mag_range mag_ub+0.1*mag_range])
     
     fprintf(1, 'ENDING function: %s, in file: %s\n\n', st(1).name, st(1).file);
 end

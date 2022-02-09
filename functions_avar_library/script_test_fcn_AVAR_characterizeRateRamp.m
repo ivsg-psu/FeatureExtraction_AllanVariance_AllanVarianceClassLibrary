@@ -6,7 +6,8 @@
 %
 
 %% Prepare workspace
-clear
+clear all
+close all
 clc
 
 %% Intialization
