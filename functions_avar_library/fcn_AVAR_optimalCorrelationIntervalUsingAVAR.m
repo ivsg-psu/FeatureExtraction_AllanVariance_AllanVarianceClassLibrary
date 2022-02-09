@@ -126,6 +126,7 @@ end
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 if flag_do_debug
     figure(fig_num)
+    clf
     hold on
     plot(list_of_correlation_intervals/20,allan_variance,'b','Linewidth',1.2)
     xline(optimal_interval/20,'r','Linewidth',1.2);

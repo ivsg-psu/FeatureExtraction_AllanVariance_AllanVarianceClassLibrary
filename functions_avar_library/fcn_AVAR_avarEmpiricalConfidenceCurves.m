@@ -5,8 +5,7 @@ function [allan_variance,lower_confidence_curve,upper_confidence_curve] = ...
 %   This function computes allan variance of regularly sampled data 'data'
 %   for all the correlation intervals in 'list_of_correlation_intervals'.
 %   It uses a recursive algorithm, inspired from FFT, over simple averages 
-%   along correlation intervals. It also calculates variance of AVAR and
-%   confidence curves of AVAR.
+%   along correlation intervals.
 %
 % FORMAT:
 %
@@ -16,22 +15,21 @@ function [allan_variance,lower_confidence_curve,upper_confidence_curve] = ...
 %
 % INPUTS:
 %
-%   data: A N x 1 vector of data points.
-%   list_of_correlation_intervals: A M x 1 vector containing list of 
-%   correlation intervals.
+%   data: A Nx1 vector of data points. N should be of form 2^p+1 (p >= 2).
+%   list_of_correlation_intervals: A Mx1 vector containing list of 
+%   correlation intervals. Each interval must be of the form 2^p (p >= 1).
 %   confidence_coefficient: A confidence level between 0 and 1 to estimate
 %   confidence and detection curves.
 %   noise_type:
-%              'wn' -> White Noise
-%              'rw' -> Random Walk
+%              'wn'  -> White Noise
+%              'rw'  -> Random Walk
+%              'fn'  -> Flicker Noise
 %   varargin: figure number for debugging.
 %
 % OUTPUTS:
 %
 %   allan_variance: A Mx1 vector containing allan variance corresponding to 
 %   the correlation intervals.
-%   expected_avar: Expected values of 'allan_variance'.
-%   variance_avar: Variance of 'allan_variance'.
 %   lower_confidence_curve: Lower bound on AVAR estimate with a confidence
 %   of 'confidence_coefficient'.
 %   upper_confidence_curve: Upper bound on AVAR estimate with a confidence
@@ -40,14 +38,15 @@ function [allan_variance,lower_confidence_curve,upper_confidence_curve] = ...
 % EXAMPLES:
 %
 %   See the script:
-%       script_test_fcn_AVAR_avarAndConfidenceCurves.m for a full test suite.
+%       script_test_fcn_AVAR_favarAndConfidenceCurves.m for a full test suite.
 %
-% This function was written on 2022_02_07 by Satya Prasad
+% This function was written on 2022_02_08 by Satya Prasad
 % Questions or comments? szm888@psu.edu
-%
+%% ToDO
+% Add DOF for rate random walk and rate ramp
 
 flag_do_debug = 0; % Flag to plot the results for debugging
-flag_check_inputs = 0; % Flag to perform input checking
+flag_check_inputs = 1; % Flag to perform input checking
 
 st = dbstack; %#ok<*UNRCH>
 if flag_do_debug
@@ -73,8 +72,8 @@ if flag_check_inputs
     end
     
     % Check the input type and domain
-    fcn_AVAR_checkInputsToFunctions(data,'avar data');
-    fcn_AVAR_checkInputsToFunctions(list_of_correlation_intervals,'avar interval');
+    fcn_AVAR_checkInputsToFunctions(data,'favar data');
+    fcn_AVAR_checkInputsToFunctions(list_of_correlation_intervals,'favar interval');
     fcn_AVAR_checkInputsToFunctions(confidence_coefficient,'probability');
     fcn_AVAR_checkInputsToFunctions(noise_type,'string');
 end
@@ -98,26 +97,32 @@ end
 % 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % number of data points in the INPUT data
-number_of_datapoints = numel(data);
-% number of interested correlation intervals
+number_of_datapoints            = numel(data);
+% number of correlation intervals
 number_of_correlation_intervals = numel(list_of_correlation_intervals);
 
+vector_of_means = data(1:number_of_datapoints-1); % intialize vector of means with the data
+length_of_vector_of_means = numel(vector_of_means); % length of vector_of_means
+
 % initialize variable to store allan variance
-allan_variance = nan(number_of_correlation_intervals,1);
-for i = 1:number_of_correlation_intervals
-    % loop over the list of correlation intervals
+allan_variance = nan(number_of_correlation_intervals, 1);
+for i = 1:number_of_correlation_intervals  % loop over the list of correlation_intervals
+    correlation_interval = list_of_correlation_intervals(i); % correlation_interval
     
-    correlation_interval = list_of_correlation_intervals(i);
-    allan_variance_sum = 0; % initialize Allan Variance sum to zero
-    for m = 1:(number_of_datapoints-2*correlation_interval)
-        allan_variance_sum = allan_variance_sum+...
-            (mean(data((m+correlation_interval):(m+2*correlation_interval-1)))...
-            -mean(data(m:(m+correlation_interval-1)))).^2;
-    end
+    % Recurring step
+    vector_of_means = 0.5*(vector_of_means(1:(length_of_vector_of_means-correlation_interval/2))+...
+                           vector_of_means((1+correlation_interval/2):length_of_vector_of_means));
+    length_of_vector_of_means = numel(vector_of_means); % length of vector_of_means
+    
+    vector_of_means_front = vector_of_means((1+correlation_interval):length_of_vector_of_means);
+    vector_of_means_back  = vector_of_means(1:(length_of_vector_of_means-correlation_interval));
+    
+    allan_variance_sum = sum((vector_of_means_front-vector_of_means_back).^2);
+    
     % write Allan Variance to the output
     allan_variance(i) = 0.5*allan_variance_sum/...
                         (number_of_datapoints-2*correlation_interval);
-end
+end % END: For loop over correlation_intervals
 
 if strcmp(noise_type,'wn')
     % calculate degrees of freedom of the estimator using empirical equation
@@ -133,6 +138,14 @@ elseif strcmp(noise_type,'rw')
                       3*list_of_correlation_intervals*(number_of_datapoints-1)+...
                       4*list_of_correlation_intervals.^2)/...
                      (number_of_datapoints-3)^2);
+elseif strcmp(noise_type,'fn')
+    % calculate degrees of freedom of the estimator using empirial equation
+    % (flicker noise)
+    dof_empirical = (5*number_of_datapoints^2)./...
+                    (4*list_of_correlation_intervals.*...
+                     (number_of_datapoints+3*list_of_correlation_intervals));
+    dof_empirical(1==list_of_correlation_intervals) = ...
+        2*(number_of_datapoints-2)/(2.3*number_of_datapoints-4.9);
 end
 chi1_squared = icdf('Chisquare',0.5*(1-confidence_coefficient),dof_empirical);
 chi2_squared = icdf('Chisquare',0.5*(1+confidence_coefficient),dof_empirical);
@@ -154,6 +167,7 @@ upper_confidence_curve = (dof_empirical.*allan_variance)./chi1_squared;
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 if flag_do_debug
     figure(fig_num)
+    clf
     plot(list_of_correlation_intervals,allan_variance,'r','Linewidth',1.2)
     hold on
     plot(list_of_correlation_intervals,lower_confidence_curve,'g--','Linewidth',1.2)
@@ -163,7 +177,12 @@ if flag_do_debug
     set(gca,'YScale','log')
     ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',13)
     xlabel('Correlation Interval [No Units]','Interpreter','latex','FontSize',13)
-    legend('Estimated AVAR','Lower Bound','Upper Bound')
+    legend('Estimated AVAR','Lower Bound','Upper Bound','Interpreter','latex','FontSize',13)
+    % Get handle to current axes.
+    ax = gca;
+    % Set x and y font sizes.
+    ax.XAxis.FontSize = 13;
+    ax.YAxis.FontSize = 13;
     
     fprintf(1, 'ENDING function: %s, in file: %s\n\n', st(1).name, st(1).file);
 end
