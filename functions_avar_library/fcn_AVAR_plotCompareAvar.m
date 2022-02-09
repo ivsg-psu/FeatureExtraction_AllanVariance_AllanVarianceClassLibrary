@@ -81,14 +81,20 @@ end
 % 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 figure(fig_num)
-plot(list_of_correlation_time,avar_method1,'r','Linewidth',1.2)
+clf
+plot(list_of_correlation_time,avar_method1,'b','Linewidth',1.2)
 hold on
-plot(list_of_correlation_time,avar_method2,'b--','Linewidth',1.2)
+plot(list_of_correlation_time,avar_method2,'r--','Linewidth',1.2)
 grid on
 set(gca,'XScale','log')
 set(gca,'YScale','log')
 ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',13)
 xlabel('Correlation Time $[s]$','Interpreter','latex','FontSize',13)
 legend(name_method1,name_method2,'Location','best','Interpreter','latex','FontSize',13)
+% Get handle to current axes.
+ax = gca;
+% Set x and y font sizes.
+ax.XAxis.FontSize = 13;
+ax.YAxis.FontSize = 13;
 
 end

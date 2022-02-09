@@ -6,7 +6,7 @@
 %
 
 %% Prepare workspace
-clear
+clear all %#ok<CLALL>
 close all
 clc
 
@@ -26,13 +26,10 @@ list_of_correlation_time = list_of_correlation_intervals/sampling_frequency;
 [~, rate_ramp] = fcn_AVAR_generateRateRamp(rate_ramp_noise_coefficient, ...
     sampling_frequency, number_of_time_steps); % generate rate ramp
 % estimate AVAR
-avar_estimate = fcn_AVAR_avar(rate_ramp, list_of_correlation_intervals); % Normal
-favar_estimate = fcn_AVAR_favar(rate_ramp, list_of_correlation_intervals); % Favar
+avar_estimated  = fcn_AVAR_avar(rate_ramp, list_of_correlation_intervals); % Normal
 % actual AVAR
-avar_actual = fcn_AVAR_avarRateRamp(rate_ramp_noise_coefficient, ...
-    list_of_correlation_time);
+avar_calculated = fcn_AVAR_avarRateRamp(rate_ramp_noise_coefficient, ...
+    list_of_correlation_time,12345);
 
-fcn_AVAR_plotCompareAvar('Actual',avar_actual,'AVAR',avar_estimate,...
+fcn_AVAR_plotCompareAvar('Calculated',avar_calculated,'Estimated',avar_estimated,...
                          list_of_correlation_time,12346); % Plot for AVAR
-fcn_AVAR_plotCompareAvar('Actual',avar_actual,'FAVAR',favar_estimate,...
-                         list_of_correlation_time,12347); % Plot for AVAR

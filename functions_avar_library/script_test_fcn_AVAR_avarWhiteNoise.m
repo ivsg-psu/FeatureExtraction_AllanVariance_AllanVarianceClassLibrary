@@ -19,15 +19,15 @@ list_of_correlation_intervals = 2.^(1:(p-1))'; % list of correlation intervals
 
 %% Example 1: White Noise
 power_spectral_density = 0.0025; % PSD of white noise [unit^2 s]
-sampling_frequency   = 20; % [Hz]
+sampling_frequency     = 20; % [Hz]
 list_of_correlation_time = list_of_correlation_intervals/sampling_frequency;
 
 white_noise = fcn_AVAR_generateWhiteNoise(power_spectral_density, ...
     sampling_frequency, number_of_time_steps); % generate white noise
 % estimate AVAR
-avar_estimate = fcn_AVAR_avar(white_noise, list_of_correlation_intervals, 12345);
+avar_estimated  = fcn_AVAR_avar(white_noise, list_of_correlation_intervals, 12345);
 % actual AVAR
-avar_actual   = fcn_AVAR_avarWhiteNoise(power_spectral_density, list_of_correlation_time, 12346);
+avar_calculated = fcn_AVAR_avarWhiteNoise(power_spectral_density, list_of_correlation_time, 12346);
 
-fcn_AVAR_plotCompareAvar('Actual',avar_actual,'Estimate',avar_estimate,...
+fcn_AVAR_plotCompareAvar('Calculated',avar_calculated,'Estimated',avar_estimated,...
                          list_of_correlation_time,12347); % Plot for AVAR

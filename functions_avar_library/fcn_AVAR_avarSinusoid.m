@@ -94,16 +94,21 @@ avar_sinusoid = (amplitude^2)*...
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 if flag_do_debug
     figure(fig_num)
+    clf
     hold on
     plot(list_of_correlation_time,avar_sinusoid,'b','Linewidth',1.2)
     xline(2*pi/angular_freq,'r','Linewidth',1.2);
     grid on
     set(gca,'YScale','log')
     set(gca,'XScale','log')
-    ylabel('Actual AVAR')
-    xlabel('Correlation Time [s]')
-    legend('AVAR Curve', 'Sinusoid Frequency');
-    title('Sinusoid')
+    ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',13)
+    xlabel('Correlation Time $[s]$','Interpreter','latex','FontSize',13)
+    legend('AVAR Curve','Sinusoid Frequency','Interpreter','latex','FontSize',13)
+    % Get handle to current axes.
+    ax = gca;
+    % Set x and y font sizes.
+    ax.XAxis.FontSize = 13;
+    ax.YAxis.FontSize = 13;
     
     fprintf(1, 'ENDING function: %s, in file: %s\n\n', st(1).name, st(1).file);
 end

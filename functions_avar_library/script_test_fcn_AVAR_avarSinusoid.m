@@ -3,7 +3,6 @@
 %
 % This script was written on 2021_11_26 by Satya Prasad
 % Questions or comments? szm888@psu.edu
-%
 
 %% Prepare workspace
 clear all %#ok<CLALL>
@@ -28,9 +27,9 @@ sample_sinusoid = amplitude*sin(angular_freq*time_vector);
 sample_sinusoid = sample_sinusoid(1:2^p+1);
 
 %% Estimate AVAR
-avar_estimate = fcn_AVAR_favar(sample_sinusoid,list_of_correlation_intervals); % estimate AVAR
-avar_actual   = fcn_AVAR_avarSinusoid(amplitude,angular_freq,list_of_correlation_time,12345); % actual AVAR
+avar_estimated  = fcn_AVAR_favar(sample_sinusoid,list_of_correlation_intervals); % estimate AVAR
+avar_calculated = fcn_AVAR_avarSinusoid(amplitude,angular_freq,list_of_correlation_time,12345); % actual AVAR
 
 %% Plots
-fcn_AVAR_plotCompareAvar('Actual',avar_actual,'Estimate',avar_estimate,...
+fcn_AVAR_plotCompareAvar('Calculated',avar_calculated,'Estimated',avar_estimated,...
                          list_of_correlation_time,12346); % Plot for AVAR

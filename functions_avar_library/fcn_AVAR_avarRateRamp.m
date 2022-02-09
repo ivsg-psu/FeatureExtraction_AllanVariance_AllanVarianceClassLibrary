@@ -92,13 +92,18 @@ avar_rate_ramp = (rate_ramp_noise_coefficient^2/2)*(list_of_correlation_time.^2)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 if flag_do_debug
     figure(fig_num)
-    plot(list_of_correlation_time,avar_rate_ramp)
+    clf
+    plot(list_of_correlation_time,avar_rate_ramp,'b','Linewidth',1.2)
     grid on
     set(gca,'YScale','log')
     set(gca,'XScale','log')
-    ylabel('Actual AVAR')
-    xlabel('Correlation Time [s]')
-    title('Rate Ramp')
+    ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',13)
+    xlabel('Correlation Time $[s]$','Interpreter','latex','FontSize',13)
+    % Get handle to current axes.
+    ax = gca;
+    % Set x and y font sizes.
+    ax.XAxis.FontSize = 13;
+    ax.YAxis.FontSize = 13;
     
     fprintf(1, 'ENDING function: %s, in file: %s\n\n', st(1).name, st(1).file);
 end
