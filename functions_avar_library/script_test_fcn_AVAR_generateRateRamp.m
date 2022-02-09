@@ -6,7 +6,7 @@
 %
 
 %% Prepare worksapce
-clear
+clear all %#ok<CLALL>
 close all
 clc
 
