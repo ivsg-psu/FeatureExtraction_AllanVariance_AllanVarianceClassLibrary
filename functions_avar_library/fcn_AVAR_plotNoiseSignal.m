@@ -62,11 +62,22 @@ end
 %  |_|  |_|\__,_|_|_| |_|
 % 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+mag_lb = min(noise_signal);
+mag_ub = max(noise_signal);
+mag_range = mag_ub-mag_lb;
+
 figure(fig_num)
-plot(time,noise_signal,'Linewidth',1.2)
+clf
+plot(time,noise_signal,'b')
 grid on
-title('Noise Signal')
-ylabel('Measurement')
-xlabel('Time [s]')
+ylabel('Measurement $[Unit]$','Interpreter','latex','FontSize',13)
+xlabel('Time $[s]$','Interpreter','latex','FontSize',13)
+% Get handle to current axes.
+ax = gca;
+% Set x and y font sizes.
+ax.XAxis.FontSize = 13;
+ax.YAxis.FontSize = 13;
+xlim([time(1) time(end)])
+ylim([mag_lb-0.1*mag_range mag_ub+0.1*mag_range])
 
 end

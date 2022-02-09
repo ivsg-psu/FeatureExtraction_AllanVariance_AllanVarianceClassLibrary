@@ -3,7 +3,8 @@ function fcn_AVAR_plotCompareAvar2(name_method1,avar_method1,name_method2,...
                                    varargin)
 %% fcn_AVAR_plotCompareAvar2
 %   This function plots AVAR of noise signal computed by two different
-%   methods or AVAR of two different noise signals.
+%   methods or AVAR of two different noise signals. It also plots absolute
+%   error.
 %
 % FORMAT:
 %
@@ -81,22 +82,33 @@ end
 % 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 figure(fig_num)
+clf
 subplot(2,1,1)
-plot(list_of_correlation_time,avar_method1,'ro','Markersize',13)
+plot(list_of_correlation_time,avar_method1,'r.','Markersize',13)
 hold on
-plot(list_of_correlation_time,avar_method2,'b.','Markersize',13)
+plot(list_of_correlation_time,avar_method2,'bo','Markersize',13)
 grid on
 set(gca,'XScale','log')
 set(gca,'YScale','log')
-ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',13)
-legend(name_method1,name_method2,'Location','best','Interpreter','latex','FontSize',13)
+ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',11)
+legend(name_method1,name_method2,'Location','best','Interpreter','latex','FontSize',11)
+% Get handle to current axes.
+ax = gca;
+% Set x and y font sizes.
+ax.XAxis.FontSize = 11;
+ax.YAxis.FontSize = 11;
 
 subplot(2,1,2)
 plot(list_of_correlation_time,abs(avar_method1-avar_method2),'r','Linewidth',1.2)
 grid on
 set(gca,'XScale','log')
-set(gca,'YScale','log')
-ylabel('Absolute Error $[Unit^2]$','Interpreter','latex','FontSize',13)
-xlabel('Correlation Time $[s]$','Interpreter','latex','FontSize',13)
+% set(gca,'YScale','log')
+ylabel('Absolute Error $[Unit^2]$','Interpreter','latex','FontSize',11)
+xlabel('Correlation Time $[s]$','Interpreter','latex','FontSize',11)
+% Get handle to current axes.
+ax = gca;
+% Set x and y font sizes.
+ax.XAxis.FontSize = 11;
+ax.YAxis.FontSize = 11;
 
 end

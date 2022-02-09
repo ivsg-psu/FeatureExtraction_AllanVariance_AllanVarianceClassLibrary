@@ -124,7 +124,12 @@ if flag_do_debug
     set(gca,'YScale','log')
     ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',13)
     xlabel('Correlation Interval [No Units]','Interpreter','latex','FontSize',13)
-    title(figure_title)
+    title(figure_title,'Interpreter','latex','FontSize',13)
+    % Get handle to current axes.
+    ax = gca;
+    % Set x and y font sizes.
+    ax.XAxis.FontSize = 13;
+    ax.YAxis.FontSize = 13;
     
     fprintf(1, 'ENDING function: %s, in file: %s\n\n', st(1).name, st(1).file);
 end

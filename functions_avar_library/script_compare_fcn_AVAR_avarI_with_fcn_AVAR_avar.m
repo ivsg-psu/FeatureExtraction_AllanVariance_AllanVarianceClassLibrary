@@ -7,7 +7,7 @@
 %
 
 %% Prepare workspace
-clear
+clear all %#ok<CLALL>
 close all
 clc
 
@@ -18,7 +18,6 @@ rng('default') % set random seeds
 random_walk_coefficient = 0.025; % random walk coefficient [unit/sqrt(s)]
 power_spectral_density  = 0.0025; % PSD of white noise [unit^2 s]
 sampling_frequency      = 20; % [Hz]
-mean_white_noise        = 0; % mean of white noise
 
 number_of_time_steps = 16385;
 
@@ -28,7 +27,7 @@ time_vector = (1/sampling_frequency)*(0:(number_of_time_steps-1))';
 random_walk = fcn_AVAR_generateRandomWalk(random_walk_coefficient, ....
     sampling_frequency, number_of_time_steps); % generate random walk
 white_noise = fcn_AVAR_generateWhiteNoise(power_spectral_density, ...
-    sampling_frequency, mean_white_noise, number_of_time_steps); % generate white noise
+    sampling_frequency, number_of_time_steps); % generate white noise
 noise_signal = random_walk+white_noise; % random walk plus white noise
 
 %% Calculation of possible correlation intervals
@@ -44,5 +43,5 @@ reg_avar = fcn_AVAR_avar(noise_signal, list_of_correlation_intervals); % calcula
 
 %% Plots for noise, allan variance
 fcn_AVAR_plotNoiseSignal(noise_signal,time_vector,12345); % Plot for noise signal
-fcn_AVAR_plotCompareAvar('AVAR-I',ireg_avar,'AVAR',reg_avar,...
+fcn_AVAR_plotCompareAvar2('AVAR-I',ireg_avar,'AVAR',reg_avar,...
                          list_of_correlation_time,12346); % Plot for AVAR

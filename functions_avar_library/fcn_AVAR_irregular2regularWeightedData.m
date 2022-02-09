@@ -26,10 +26,12 @@ output_data    = nan(length_of_output_data,1); % initialize output data
 output_weights = nan(length_of_output_data,1); % initialize output weights
 for i = 1:length_of_output_data
     if i < length_of_output_data
-        temp_data = dependent_variable(independent_variable>=reg_time_vector(i) & ...
-                                       independent_variable<reg_time_vector(i+1));
+        % `0' is replaced with `-1e-6' to avoid errors due to numerical precision
+        temp_data = dependent_variable(independent_variable-reg_time_vector(i)>=-1e-6 & ...
+                                       independent_variable-reg_time_vector(i+1)<-1e-6);
     else
-        temp_data = dependent_variable(independent_variable>=reg_time_vector(i));
+        % `0' is replaced with `-1e-6' to avoid errors due to numerical precision
+        temp_data = dependent_variable(independent_variable-reg_time_vector(i)>=-1e-6);
     end
     output_weights(i) = numel(temp_data);
     if isempty(temp_data)

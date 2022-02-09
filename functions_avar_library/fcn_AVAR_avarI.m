@@ -125,8 +125,9 @@ for tau_indx = 1:number_of_correlation_time
     % for each sliding time t
     for t = min_time:sampling_interval:max_time-2*correlation_time
         % extract data points which fall into the two adjacent windows 1 and 2
-        x_1 = data_x(t<=data_t & t+correlation_time>data_t);
-        x_2 = data_x(t+correlation_time<=data_t & t+2*correlation_time>data_t);
+        % `0' is replaced with `-1e-6' to avoid errors due to numerical precision
+        x_1 = data_x((data_t-t)>=-1e-6 & (data_t-(t+correlation_time))<-1e-6);
+        x_2 = data_x((data_t-(t+correlation_time))>=-1e-6 & (data_t-(t+2*correlation_time))<-1e-6);
         
         % count how many points each window contains
         w_1 = numel(x_1);
@@ -172,7 +173,12 @@ if flag_do_debug
     set(gca,'YScale','log')
     ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',13)
     xlabel('Correlation Time $[s]$','Interpreter','latex','FontSize',13)
-    title(figure_title)
+    title(figure_title,'Interpreter','latex','FontSize',13)
+    % Get handle to current axes.
+    ax = gca;
+    % Set x and y font sizes.
+    ax.XAxis.FontSize = 13;
+    ax.YAxis.FontSize = 13;
     
     fprintf(1, 'ENDING function: %s, in file: %s\n\n', st(1).name, st(1).file);
 end
