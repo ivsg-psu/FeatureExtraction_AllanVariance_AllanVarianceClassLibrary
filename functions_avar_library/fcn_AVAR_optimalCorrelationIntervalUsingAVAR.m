@@ -128,13 +128,13 @@ if flag_do_debug
     figure(fig_num)
     clf
     hold on
-    plot(list_of_correlation_intervals/20,allan_variance,'b','Linewidth',1.2)
-    xline(optimal_interval/20,'r','Linewidth',1.2);
+    plot(list_of_correlation_intervals,allan_variance,'b','Linewidth',1.2)
+    xline(optimal_interval,'r','Linewidth',1.2);
     grid on
     set(gca,'XScale','log')
     set(gca,'YScale','log')
     ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',13)
-    xlabel('Correlation Time $[s]$','Interpreter','latex','FontSize',13)
+    xlabel('Correlation Interval [No Units]','Interpreter','latex','FontSize',13)
     legend('AVAR Curve', 'Optimal Interval','Interpreter','latex','FontSize',13)
     % Get handle to current axes.
     ax = gca;

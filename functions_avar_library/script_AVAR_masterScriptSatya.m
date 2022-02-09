@@ -273,5 +273,34 @@ max_time = (number_of_time_steps-1)/sampling_frequency;
 favar = fcn_AVAR_favarI(data, weights, list_of_correlation_intervals);
 avar  = fcn_AVAR_avarI(noise_signal, ireg_time_vector, list_of_correlation_time, ...
         sampling_interval, min_time, max_time);
-fcn_AVAR_plotCompareAvar2('FAVAR', favar, 'AVAR', avar, ...
+fcn_AVAR_plotCompareAvar2('FAVAR-I', favar, 'AVAR-I', avar, ...
                           list_of_correlation_time, 12)
+
+%% Optimal interval
+rng('default') % set random seeds
+% Define constants and parameters
+random_walk_coefficient = 0.025; % [unit/sqrt(s)]
+power_spectral_density  = 0.0025; % PSD of white noise [unit^2 s]
+sampling_frequency      = 20; % [Hz]
+upsampling_factor       = 25;
+ireg_time_vector        = NaN;
+
+number_of_time_steps = 65537;
+
+% Noise generation: Random Walk+White Noise
+time_vector = (1/sampling_frequency)*(0:(number_of_time_steps-1))';
+
+random_walk = fcn_AVAR_generateRandomWalk(random_walk_coefficient, ...
+    sampling_frequency, number_of_time_steps); % generate random walk
+white_noise = fcn_AVAR_generateWhiteNoise(power_spectral_density, ...
+    sampling_frequency, number_of_time_steps); % generate white noise
+reg_noise_signal  = random_walk+white_noise; % random walk plus white noise (regularly sampled)
+
+% Calculation of possible correlation intervals
+p = floor(log2(number_of_time_steps));
+list_of_correlation_intervals = 2.^(1:(p-2))'; % list of correlation intervals
+
+% Allan Variance: FAVAR
+reg_favar = fcn_AVAR_favar(reg_noise_signal, list_of_correlation_intervals); % calculate allan variance uisng FAVAR algorithm
+fcn_AVAR_optimalCorrelationIntervalUsingAVAR(reg_favar, ...
+                   list_of_correlation_intervals, 13);
