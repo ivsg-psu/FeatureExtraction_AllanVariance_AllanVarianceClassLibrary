@@ -105,7 +105,7 @@ actual_number_of_time_steps = upsampling_factor*number_of_time_steps-...
                               upsampling_factor+1;
 % actual frequency at which white noise is generated
 actual_frequency     = upsampling_factor*sampling_frequency;
-variance_white_noise = power_spectral_density*sampling_frequency;
+variance_white_noise = power_spectral_density*actual_frequency;
 sampling_interval    = 1/actual_frequency;
 
 %% Noise generation: White Noise
