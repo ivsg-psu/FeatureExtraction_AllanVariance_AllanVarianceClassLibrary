@@ -66,19 +66,68 @@ if flag_check_inputs
     end
     
     % Check input type and domain
-    fcn_AVAR_checkInputsToFunctions(data_x,'avar data');
-    fcn_AVAR_checkInputsToFunctions(data_t,'time vector');
-    % Check the compatibility between 'data_x' and 'data_t' input
-    if numel(data_x)~=numel(data_t)
-        error('The %s and %s input must be of same length', inputname(1), inputname(2));
+    try
+        fcn_AVAR_checkInputsToFunctions(data_x,'avar data');
+    catch ME
+        assert(strcmp(ME.message,...
+            'The data_x input must be a N x 1 vector of real numbers'));
+        fprintf(1, '%s\n\n', ME.message)
+        return;
     end
-    fcn_AVAR_checkInputsToFunctions(list_of_correlation_time,'correlation time');
-    fcn_AVAR_checkInputsToFunctions(sampling_interval,'positive');
+    try
+        fcn_AVAR_checkInputsToFunctions(data_t,'time vector');
+    catch ME
+        assert(strcmp(ME.message,...
+            'The data_t input must be a N x 1 vector of non-decreasing non-negative numbers'));
+        fprintf(1, '%s\n\n', ME.message)
+        return;
+    end
+    % Check the compatibility between 'data_x' and 'data_t' input
+    try
+        if numel(data_x)~=numel(data_t)
+            error('The %s and %s input must be of same length', inputname(1), inputname(2));
+        end
+    catch ME
+        assert(strcmp(ME.message,...
+            'The data_x and data_t input must be of same length'));
+        fprintf(1, '%s\n\n', ME.message)
+        return;
+    end
+    try
+        fcn_AVAR_checkInputsToFunctions(list_of_correlation_time,'correlation time');
+    catch ME
+        assert(strcmp(ME.message,...
+            'The list_of_correlation_time input must be a M x 1 vector of increasing positive numbers'));
+        fprintf(1, '%s\n\n', ME.message)
+        return;
+    end
+    try
+        fcn_AVAR_checkInputsToFunctions(sampling_interval,'positive');
+    catch ME
+        assert(strcmp(ME.message,...
+            'The sampling_interval input must be a positive number'));
+        fprintf(1, '%s\n\n', ME.message)
+        return;
+    end
     if ~isnan(min_time)
-        fcn_AVAR_checkInputsToFunctions(min_time,'non negative');
+        try
+            fcn_AVAR_checkInputsToFunctions(min_time,'non negative');
+        catch ME
+            assert(strcmp(ME.message,...
+                'The min_time input must be a non-negative number'));
+            fprintf(1, '%s\n\n', ME.message)
+            return;
+        end
     end
     if ~isnan(max_time)
-        fcn_AVAR_checkInputsToFunctions(max_time,'positive');
+        try
+            fcn_AVAR_checkInputsToFunctions(max_time,'positive');
+        catch ME
+            assert(strcmp(ME.message,...
+                'The max_time input must be a positive number'));
+            fprintf(1, '%s\n\n', ME.message)
+            return;
+        end
     end
 end
 

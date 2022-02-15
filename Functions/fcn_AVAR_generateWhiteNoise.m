@@ -56,9 +56,30 @@ if flag_check_inputs
     end
     
     % Check input type and domain
-    fcn_AVAR_checkInputsToFunctions(power_spectral_density,'positive');
-    fcn_AVAR_checkInputsToFunctions(sampling_frequency,'positive');
-    fcn_AVAR_checkInputsToFunctions(number_of_time_steps,'positive integer');
+    try
+        fcn_AVAR_checkInputsToFunctions(power_spectral_density,'positive');
+    catch ME
+        assert(strcmp(ME.message,...
+            'The power_spectral_density input must be a positive number'));
+        fprintf(1, '%s\n\n', ME.message)
+        return;
+    end
+    try
+        fcn_AVAR_checkInputsToFunctions(sampling_frequency,'positive');
+    catch ME
+        assert(strcmp(ME.message,...
+            'The sampling_frequency input must be a positive number'));
+        fprintf(1, '%s\n\n', ME.message)
+        return;
+    end
+    try
+        fcn_AVAR_checkInputsToFunctions(number_of_time_steps,'positive integer');
+    catch ME
+        assert(strcmp(ME.message,...
+            'The number_of_time_steps input must be a positive integer'));
+        fprintf(1, '%s\n\n', ME.message)
+        return;
+    end
 end
 
 if 4 == nargin

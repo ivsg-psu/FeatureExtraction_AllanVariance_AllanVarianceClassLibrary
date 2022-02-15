@@ -60,8 +60,22 @@ if flag_check_inputs
     end
     
     % Check the input type and domain
-    fcn_AVAR_checkInputsToFunctions(data,'favar data');
-    fcn_AVAR_checkInputsToFunctions(list_of_correlation_intervals,'favar interval');
+    try
+        fcn_AVAR_checkInputsToFunctions(data,'favar data');
+    catch ME
+        assert(strcmp(ME.message,...
+            'The data input must be a N x 1 vector of real numbers, where N is of the form 2^p+1 (p >= 2)'));
+        fprintf(1, '%s\n\n', ME.message)
+        return;
+    end
+    try
+        fcn_AVAR_checkInputsToFunctions(list_of_correlation_intervals,'favar interval');
+    catch ME
+        assert(strcmp(ME.message,...
+            'The list_of_correlation_intervals input must be a M x 1 vector of increasing numbers of form 2^p (p >= 1)'));
+        fprintf(1, '%s\n\n', ME.message)
+        return;
+    end
 end
 
 if 3 == nargin

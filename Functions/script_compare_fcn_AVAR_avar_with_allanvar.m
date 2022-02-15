@@ -11,6 +11,9 @@ clear all %#ok<CLALL>
 close all
 clc
 
+%% Add path to dependencies
+addpath('../Utilities')
+
 %% Intialization
 rng('default') % set random seeds
 
@@ -35,7 +38,7 @@ p = floor(log2(number_of_time_steps));
 list_of_correlation_intervals = 2.^(1:(p-2))'; % list of correlation intervals
 list_of_correlation_time      = list_of_correlation_intervals/sampling_frequency; % list of correlation time
 
-%% Allan variance: Compare Normal and MATLAB algorithm
+%% Allan variance: Compare Classical and MATLAB algorithm
 custom_avar = fcn_AVAR_avar(noise_signal, list_of_correlation_intervals); % calculate allan variance uisng Custom Function
 matlab_avar = allanvar(noise_signal, list_of_correlation_intervals); % calculate allan variance using Inbuilt Function
 

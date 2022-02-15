@@ -65,10 +65,38 @@ if flag_check_inputs
     end
     
     % Check input type and domain
-    fcn_AVAR_checkInputsToFunctions(flicker_noise_coefficient,'positive');
-    fcn_AVAR_checkInputsToFunctions(flicker_frequency,'positive');
-    fcn_AVAR_checkInputsToFunctions(sampling_frequency,'positive');
-    fcn_AVAR_checkInputsToFunctions(number_of_time_steps,'positive integer');
+    try
+        fcn_AVAR_checkInputsToFunctions(flicker_noise_coefficient,'positive');
+    catch ME
+        assert(strcmp(ME.message,...
+            'The flicker_noise_coefficient input must be a positive number'));
+        fprintf(1, '%s\n\n', ME.message)
+        return;
+    end
+    try
+        fcn_AVAR_checkInputsToFunctions(flicker_frequency,'positive');
+    catch ME
+        assert(strcmp(ME.message,...
+            'The flicker_frequency input must be a positive number'));
+        fprintf(1, '%s\n\n', ME.message)
+        return;
+    end
+    try
+        fcn_AVAR_checkInputsToFunctions(sampling_frequency,'positive');
+    catch ME
+        assert(strcmp(ME.message,...
+            'The sampling_frequency input must be a positive number'));
+        fprintf(1, '%s\n\n', ME.message)
+        return;
+    end
+    try
+        fcn_AVAR_checkInputsToFunctions(number_of_time_steps,'positive integer');
+    catch ME
+        assert(strcmp(ME.message,...
+            'The number_of_time_steps input must be a positive integer'));
+        fprintf(1, '%s\n\n', ME.message)
+        return;
+    end
 end
 
 if 5 == nargin
@@ -137,19 +165,39 @@ bias_instability = cumsum([0; flicker_noise(1:number_of_time_steps-1)]...
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 if flag_do_debug
     time_vector = sampling_interval*(0:(number_of_time_steps-1))';
+    mag_lb = min(bias_instability);
+    mag_ub = max(bias_instability);
+    mag_range = mag_ub-mag_lb;
     
     figure(fig_num)
+    clf
     subplot(2,1,1)
-    plot(time_vector,bias_instability)
+    plot(time_vector,bias_instability,'b','Linewidth',1.2)
     grid on
-    ylabel('Measurement')
-    title('Flicker Noise')
+    ylabel('Measurement $[Unit]$','Interpreter','latex','FontSize',11)
+    % Get handle to current axes.
+    ax = gca;
+    % Set x and y font sizes.
+    ax.XAxis.FontSize = 11;
+    ax.YAxis.FontSize = 11;
+    xlim([time_vector(1) time_vector(end)])
+    ylim([mag_lb-0.1*mag_range mag_ub+0.1*mag_range])
     
+    mag_lb = min(flicker_noise);
+    mag_ub = max(flicker_noise);
+    mag_range = mag_ub-mag_lb;
     subplot(2,1,2)
-    plot(time_vector,flicker_noise)
+    plot(time_vector,flicker_noise,'b','Linewidth',1.2)
     grid on
-    xlabel('Time [s]')
-    ylabel('Measurement Rate')
+    ylabel('Measurement Rate $[Unit/s]$','Interpreter','latex','FontSize',11)
+    xlabel('Time $[s]$','Interpreter','latex','FontSize',11)
+    % Get handle to current axes.
+    ax = gca;
+    % Set x and y font sizes.
+    ax.XAxis.FontSize = 11;
+    ax.YAxis.FontSize = 11;
+    xlim([time_vector(1) time_vector(end)])
+    ylim([mag_lb-0.1*mag_range mag_ub+0.1*mag_range])
     
     fprintf(1, 'ENDING function: %s, in file: %s\n\n', st(1).name, st(1).file);
 end

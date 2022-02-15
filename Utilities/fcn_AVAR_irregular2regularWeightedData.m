@@ -64,18 +64,53 @@ if flag_check_inputs
     end
     
     % Check the input type and domain
-    fcn_AVAR_checkInputsToFunctions(dependent_variable,'avar data');
-    fcn_AVAR_checkInputsToFunctions(independent_variable,'time vector');
+    try
+        fcn_AVAR_checkInputsToFunctions(dependent_variable,'avar data');
+    catch ME
+        assert(strcmp(ME.message,...
+            'The dependent_variable input must be a N x 1 vector of real numbers'));
+        fprintf(1, '%s\n\n', ME.message)
+        return;
+    end
+    try
+        fcn_AVAR_checkInputsToFunctions(independent_variable,'time vector');
+    catch ME
+        assert(strcmp(ME.message,...
+            'The independent_variable input must be a N x 1 vector of non-decreasing non-negative numbers'));
+        fprintf(1, '%s\n\n', ME.message)
+        return;
+    end
     % Check the compatibility between 'dependent_variable' and 'independent_variable'
     if numel(dependent_variable)~=numel(independent_variable)
         error('The %s and %s input must be of same length', inputname(1), inputname(2));
     end
-    fcn_AVAR_checkInputsToFunctions(decimation,'positive');
+    try
+        fcn_AVAR_checkInputsToFunctions(decimation,'positive');
+    catch ME
+        assert(strcmp(ME.message,...
+            'The decimation input must be a positive number'));
+        fprintf(1, '%s\n\n', ME.message)
+        return;
+    end
     if ~isnan(min_independent_variable)
-        fcn_AVAR_checkInputsToFunctions(min_independent_variable,'non negative');
+        try
+            fcn_AVAR_checkInputsToFunctions(min_independent_variable,'non negative');
+        catch ME
+            assert(strcmp(ME.message,...
+                'The min_independent_variable input must be a non-negative number'));
+            fprintf(1, '%s\n\n', ME.message)
+            return;
+        end
     end
     if ~isnan(max_independent_variable)
-        fcn_AVAR_checkInputsToFunctions(max_independent_variable,'positive');
+        try
+            fcn_AVAR_checkInputsToFunctions(max_independent_variable,'positive');
+        catch ME
+            assert(strcmp(ME.message,...
+                'The max_independent_variable input must be a positive number'));
+            fprintf(1, '%s\n\n', ME.message)
+            return;
+        end
     end
 end
 

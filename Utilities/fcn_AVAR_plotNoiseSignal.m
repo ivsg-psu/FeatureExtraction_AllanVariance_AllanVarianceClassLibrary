@@ -41,8 +41,22 @@ if flag_check_inputs
     end
     
     % Check input type and domain
-    fcn_AVAR_checkInputsToFunctions(noise_signal,'avar data');
-    fcn_AVAR_checkInputsToFunctions(time,'time vector');
+    try
+        fcn_AVAR_checkInputsToFunctions(noise_signal,'avar data');
+    catch ME
+        assert(strcmp(ME.message,...
+            'The noise_signal input must be a N x 1 vector of real numbers'));
+        fprintf(1, '%s\n\n', ME.message)
+        return;
+    end
+    try
+        fcn_AVAR_checkInputsToFunctions(time,'time vector');
+    catch ME
+        assert(strcmp(ME.message,...
+            'The time input must be a N x 1 vector of non-decreasing non-negative numbers'));
+        fprintf(1, '%s\n\n', ME.message)
+        return;
+    end
 end
 
 if 3 == nargin

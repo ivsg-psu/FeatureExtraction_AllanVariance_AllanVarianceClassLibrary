@@ -14,6 +14,9 @@ clc
 %% Intialization
 rng('default') % set random seeds
 
+%% Add path to dependencies
+addpath('../Utilities')
+
 %% Define constants and parameters
 random_walk_coefficient = 0.025; % random walk coefficient [unit/sqrt(s)]
 power_spectral_density  = 0.0025; % PSD of white noise [unit^2 s]

@@ -9,6 +9,9 @@ clear all %#ok<CLALL>
 close all
 clc
 
+%% Add path to dependencies
+addpath('../Utilities')
+
 %% Intialization
 number_of_time_steps = 2^20+1;
 p = floor(log2(number_of_time_steps-1));

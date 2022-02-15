@@ -52,11 +52,46 @@ if flag_check_inputs
     end
     
     % Check input type and domain
-    fcn_AVAR_checkInputsToFunctions(name_method1,'string');
-    fcn_AVAR_checkInputsToFunctions(avar_method1,'avar');
-    fcn_AVAR_checkInputsToFunctions(name_method2,'string');
-    fcn_AVAR_checkInputsToFunctions(avar_method2,'avar');
-    fcn_AVAR_checkInputsToFunctions(list_of_correlation_time,'correlation time');
+    try
+        fcn_AVAR_checkInputsToFunctions(name_method1,'string');
+    catch ME
+        assert(strcmp(ME.message,...
+            'The name_method1 input must be string'));
+        fprintf(1, '%s\n\n', ME.message)
+        return;
+    end
+    try
+        fcn_AVAR_checkInputsToFunctions(avar_method1,'avar');
+    catch ME
+        assert(strcmp(ME.message,...
+            'The avar_method1 input must be a M x 1 vector of non-negative numbers'));
+        fprintf(1, '%s\n\n', ME.message)
+        return;
+    end
+    try
+        fcn_AVAR_checkInputsToFunctions(name_method2,'string');
+    catch ME
+        assert(strcmp(ME.message,...
+            'The name_method2 input must be string'));
+        fprintf(1, '%s\n\n', ME.message)
+        return;
+    end
+    try
+        fcn_AVAR_checkInputsToFunctions(avar_method2,'avar');
+    catch ME
+        assert(strcmp(ME.message,...
+            'The avar_method2 input must be a M x 1 vector of non-negative numbers'));
+        fprintf(1, '%s\n\n', ME.message)
+        return;
+    end
+    try
+        fcn_AVAR_checkInputsToFunctions(list_of_correlation_time,'correlation time');
+    catch ME
+        assert(strcmp(ME.message,...
+            'The list_of_correlation_time input must be a M x 1 vector of increasing positive numbers'));
+        fprintf(1, '%s\n\n', ME.message)
+        return;
+    end
     if numel(list_of_correlation_time)~=numel(avar_method1) || ...
             numel(list_of_correlation_time)~=numel(avar_method2)
         error('The %s, %s, and %s inputs must be of same length', ...

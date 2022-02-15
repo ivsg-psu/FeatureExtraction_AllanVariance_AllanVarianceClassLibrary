@@ -63,8 +63,22 @@ if flag_check_inputs
     end
     
     % Check input type and domain
-    fcn_AVAR_checkInputsToFunctions(allan_variance,'avar data');
-    fcn_AVAR_checkInputsToFunctions(list_of_correlation_intervals,'avar interval');
+    try
+        fcn_AVAR_checkInputsToFunctions(allan_variance,'avar');
+    catch ME
+        assert(strcmp(ME.message,...
+            'The allan_variance input must be a M x 1 vector of non-negative numbers'));
+        fprintf(1, '%s\n\n', ME.message)
+        return;
+    end
+    try
+        fcn_AVAR_checkInputsToFunctions(list_of_correlation_intervals,'avar interval');
+    catch ME
+        assert(strcmp(ME.message,...
+            'The list_of_correlation_intervals input must be a M x 1 vector of increasing positive integers'));
+        fprintf(1, '%s\n\n', ME.message)
+        return;
+    end
     if numel(allan_variance)~=numel(list_of_correlation_intervals)
         error('%s and %s input must be of same length', inputname(1), inputname(2));
     end

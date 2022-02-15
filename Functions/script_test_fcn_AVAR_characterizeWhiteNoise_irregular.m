@@ -11,6 +11,9 @@ clear all %#ok<CLALL>
 close all
 clc
 
+%% Add path to dependencies
+addpath('../Utilities');
+
 %% Intialization
 rng('default') % set random seeds
 

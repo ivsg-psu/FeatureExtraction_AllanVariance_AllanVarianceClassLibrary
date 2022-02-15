@@ -55,8 +55,22 @@ if flag_check_inputs
     end
     
     % Check input type and domain
-    fcn_AVAR_checkInputsToFunctions(random_walk_coefficient,'positive');
-    fcn_AVAR_checkInputsToFunctions(list_of_correlation_time,'correlation time');
+    try
+        fcn_AVAR_checkInputsToFunctions(random_walk_coefficient,'positive');
+    catch ME
+        assert(strcmp(ME.message,...
+            'The random_walk_coefficient input must be a positive number'));
+        fprintf(1, '%s\n\n', ME.message)
+        return;
+    end
+    try
+        fcn_AVAR_checkInputsToFunctions(list_of_correlation_time,'correlation time');
+    catch ME
+        assert(strcmp(ME.message,...
+            'The list_of_correlation_time input must be a M x 1 vector of increasing positive numbers'));
+        fprintf(1, '%s\n\n', ME.message)
+        return;
+    end
 end
 
 if 3 == nargin
