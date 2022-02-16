@@ -30,7 +30,7 @@ function allan_variance = fcn_AVAR_avar(data,list_of_correlation_intervals,...
 %
 % This function was written on 2021_05_14 by Satya Prasad
 % Questions or comments? szm888@psu.edu
-%
+% Updated: 2022/02/15
 
 flag_do_debug = 0; % Flag to plot the results for debugging
 flag_check_inputs = 1; % Flag to perform input checking
@@ -137,7 +137,7 @@ if flag_do_debug
     set(gca,'XScale','log')
     set(gca,'YScale','log')
     ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',13)
-    xlabel('Correlation Interval [No Units]','Interpreter','latex','FontSize',13)
+    xlabel('Correlation Interval [Number of Samples]','Interpreter','latex','FontSize',13)
     title(figure_title,'Interpreter','latex','FontSize',13)
     % Get handle to current axes.
     ax = gca;

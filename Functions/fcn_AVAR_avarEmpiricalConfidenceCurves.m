@@ -42,6 +42,7 @@ function [allan_variance,lower_confidence_curve,upper_confidence_curve] = ...
 %
 % This function was written on 2022_02_08 by Satya Prasad
 % Questions or comments? szm888@psu.edu
+% Updated: 2022/02/15
 %% ToDO
 % Add DOF for rate random walk and rate ramp
 
@@ -204,7 +205,7 @@ if flag_do_debug
     set(gca,'XScale','log')
     set(gca,'YScale','log')
     ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',13)
-    xlabel('Correlation Interval [No Units]','Interpreter','latex','FontSize',13)
+    xlabel('Correlation Interval [Number of Samples]','Interpreter','latex','FontSize',13)
     legend('Estimated AVAR','Lower Bound','Upper Bound','Interpreter','latex','FontSize',13)
     % Get handle to current axes.
     ax = gca;

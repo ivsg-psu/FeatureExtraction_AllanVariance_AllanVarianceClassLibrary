@@ -37,7 +37,7 @@ function allan_variance = fcn_AVAR_avarI(data_x,data_t,...
 %   See the script:
 %       script_test_fcn_AVAR_avarI.m and 
 %       script_compare_fcn_AVAR_avarI_with_fcn_AVAR_avar.m for a full test suite.
-%
+% Updated: 2022/02/15
 
 flag_do_debug = 0; % Flag to plot the results for debugging
 flag_check_inputs = 1; % Flag to perform input checking
@@ -79,17 +79,6 @@ if flag_check_inputs
     catch ME
         assert(strcmp(ME.message,...
             'The data_t input must be a N x 1 vector of non-decreasing non-negative numbers'));
-        fprintf(1, '%s\n\n', ME.message)
-        return;
-    end
-    % Check the compatibility between 'data_x' and 'data_t' input
-    try
-        if numel(data_x)~=numel(data_t)
-            error('The %s and %s input must be of same length', inputname(1), inputname(2));
-        end
-    catch ME
-        assert(strcmp(ME.message,...
-            'The data_x and data_t input must be of same length'));
         fprintf(1, '%s\n\n', ME.message)
         return;
     end

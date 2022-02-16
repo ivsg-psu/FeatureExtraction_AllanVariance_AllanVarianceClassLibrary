@@ -34,7 +34,7 @@ function optimal_interval = fcn_AVAR_optimalCorrelationIntervalUsingAVAR(...
 %
 % This function was written on 2021_05_15 by Satya Prasad
 % Questions or comments? szm888@psu.edu
-%
+% Updated: 2022/02/15
 
 flag_do_debug = 0; % Flag to plot the results for debugging
 flag_check_inputs = 1; % Flag to perform input checking
@@ -78,9 +78,6 @@ if flag_check_inputs
             'The list_of_correlation_intervals input must be a M x 1 vector of increasing positive integers'));
         fprintf(1, '%s\n\n', ME.message)
         return;
-    end
-    if numel(allan_variance)~=numel(list_of_correlation_intervals)
-        error('%s and %s input must be of same length', inputname(1), inputname(2));
     end
 end
 
@@ -148,7 +145,7 @@ if flag_do_debug
     set(gca,'XScale','log')
     set(gca,'YScale','log')
     ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',13)
-    xlabel('Correlation Interval [No Units]','Interpreter','latex','FontSize',13)
+    xlabel('Correlation Interval [Number of Samples]','Interpreter','latex','FontSize',13)
     legend('AVAR Curve', 'Optimal Interval','Interpreter','latex','FontSize',13)
     % Get handle to current axes.
     ax = gca;

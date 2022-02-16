@@ -1,6 +1,6 @@
 %% Purpose:
 % The purpose of the script is to generate plots that are part of the
-% introductory presentation '2022_02_15_AVARlibrary.pptx'
+% introductory presentation '2022_02_16_AVARlibrary.pptx'
 
 %% Prepare workspace
 clear all %#ok<CLALL>
@@ -148,8 +148,10 @@ matlab_avar = allanvar(noise_signal, list_of_correlation_intervals); % calculate
 fcn_AVAR_plotCompareAvar2('Custom',custom_avar,'Inbuilt',matlab_avar,...
                           list_of_correlation_time,10); % Plot for AVAR
 
-fcn_AVAR_avar(white_noise, list_of_correlation_intervals, 11);
-fcn_AVAR_avar(random_walk, list_of_correlation_intervals, 12);
+wn_avar = fcn_AVAR_avar(white_noise, list_of_correlation_intervals);
+fcn_AVAR_plotAVAR(wn_avar,list_of_correlation_time,11)
+rw_avar = fcn_AVAR_avar(random_walk, list_of_correlation_intervals);
+fcn_AVAR_plotAVAR(rw_avar,list_of_correlation_time,12)
 
 %% Compare algorithm to estimate AVAR of irregularly sampled data and 
 % Classical algorithm to estimate AVAR of regularly sampled data using 
@@ -279,10 +281,11 @@ fcn_AVAR_plotCompareAvar('Calculated',avar_calculated,'Estimated',avar_estimated
 power_spectral_density = 0.0025; % PSD of white noise [unit^2 s]
 sampling_frequency     = 20; % [Hz]
 
-% Correlation Interval is '2'
-correlation_interval = 2;
+% Correlation Interval is '256'
+correlation_interval = 256;
 estimated_avar_vec = [];
-for number_of_time_steps = 5:200:5000
+for p = 9:2:19
+    number_of_time_steps = 2^p+1;
     rng('default') % set random seeds
     White_Noise = fcn_AVAR_generateWhiteNoise(power_spectral_density, ...
         sampling_frequency, number_of_time_steps); % generate white noise
@@ -297,14 +300,13 @@ figure(18)
 clf
 subplot(2,1,1)
 hold on
-plot(5:200:5000,estimated_avar_vec,'r','Linewidth',1.2)
+plot((2.^(9:2:19)+1)./correlation_interval,estimated_avar_vec,'r','Linewidth',1.2)
 yline(calculated_avar,'b','Linewidth',1.2);
 grid on
 set(gca,'XScale','log')
 set(gca,'YScale','log')
 ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',11)
-title('$m = 2$','Interpreter','latex','FontSize',13)
-% xlabel('Datalength ','Interpreter','latex','FontSize',11)
+title('$m = 256$','Interpreter','latex','FontSize',13)
 legend('Estimated AVAR','Calculated AVAR',...
     'Interpreter','latex','FontSize',11)
 % Get handle to current axes.
@@ -312,13 +314,13 @@ ax = gca;
 % Set x and y font sizes.
 ax.XAxis.FontSize = 11;
 ax.YAxis.FontSize = 11;
-xlim([2 10000])
-ylim([1e-2 1e-1])
+ylim([1e-5 1e-3])
 
-% Correlation Interval is '32'
-correlation_interval = 32;
+% Correlation Interval is '1024'
+correlation_interval = 1024;
 estimated_avar_vec = [];
-for number_of_time_steps = 65:200:10000
+for p = 11:2:21
+    number_of_time_steps = 2^p+1;
     rng('default') % set random seeds
     White_Noise = fcn_AVAR_generateWhiteNoise(power_spectral_density, ...
         sampling_frequency, number_of_time_steps); % generate white noise
@@ -331,14 +333,14 @@ calculated_avar = fcn_AVAR_avarWhiteNoise(power_spectral_density, ...
                   correlation_interval/sampling_frequency);
 subplot(2,1,2)
 hold on
-plot(65:200:10000,estimated_avar_vec,'r','Linewidth',1.2)
+plot((2.^(11:2:21)+1)./correlation_interval,estimated_avar_vec,'r','Linewidth',1.2)
 yline(calculated_avar,'b','Linewidth',1.2);
 grid on
 set(gca,'XScale','log')
 set(gca,'YScale','log')
 ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',11)
-title('$m = 32$','Interpreter','latex','FontSize',13)
-xlabel('Datalength ','Interpreter','latex','FontSize',11)
+title('$m = 1024$','Interpreter','latex','FontSize',13)
+xlabel('Ratio of Samples ','Interpreter','latex','FontSize',11)
 legend('Estimated AVAR','Calculated AVAR',...
     'Interpreter','latex','FontSize',11)
 % Get handle to current axes.
@@ -346,8 +348,7 @@ ax = gca;
 % Set x and y font sizes.
 ax.XAxis.FontSize = 11;
 ax.YAxis.FontSize = 11;
-xlim([2 10000])
-ylim([1e-3 1e-2])
+ylim([1e-5 1e-3])
 
 %% Plot to check the affect of upsampling factor on AVAR of irregularly 
 % sampled white noise
@@ -496,7 +497,7 @@ number_of_time_steps    = 20000;
 % Allan variance: Rate of Random Walk
 p = floor(log2(number_of_time_steps));
 list_of_correlation_intervals = 2.^(1:(p-2))'; % A vector of correlation intervals
-list_of_correlation_time = list_of_correlation_intervals/sampling_frequency; % A vector of correlation time
+list_of_correlation_time      = list_of_correlation_intervals/sampling_frequency; % A vector of correlation time
 
 avar = fcn_AVAR_avar(rate_of_random_walk, list_of_correlation_intervals); % calculate allan variance
 
@@ -520,7 +521,7 @@ number_of_time_steps         = 20000;
 % Allan variance: Rate Random Walk
 p = floor(log2(number_of_time_steps));
 list_of_correlation_intervals = 2.^(1:(p-1))'; % A vector of correlation intervals
-list_of_correlation_time = list_of_correlation_intervals/sampling_frequency; % A vector of correlation time
+list_of_correlation_time      = list_of_correlation_intervals/sampling_frequency; % A vector of correlation time
 
 avar = fcn_AVAR_avar(rate_random_walk, list_of_correlation_intervals); % calculate allan variance
 
@@ -536,7 +537,6 @@ fprintf('Estimated noise coefficient is %d\n', est_rate_random_walk_coefficient)
 rng('default') % set random seeds
 rate_ramp_noise_coefficient = 1e-08; % [unit/s^2]
 sampling_frequency          = 20; % [Hz]
-sampling_interval           = 1/sampling_frequency; % [seconds]
 number_of_time_steps        = 20000;
 
 % Noise generation: Rate Ramp
@@ -547,7 +547,7 @@ number_of_time_steps        = 20000;
 % Allan variance: Rate Ramp
 p = floor(log2(number_of_time_steps));
 list_of_correlation_intervals = 2.^(1:(p-1))'; % A vector of correlation intervals
-list_of_correlation_time = list_of_correlation_intervals/sampling_frequency; % A vector of correlation time
+list_of_correlation_time      = list_of_correlation_intervals/sampling_frequency; % A vector of correlation time
 
 avar = fcn_AVAR_avar(rate_ramp, list_of_correlation_intervals); % calculate allan variance
 
@@ -573,7 +573,7 @@ number_of_time_steps      = 20000;
 % Allan variance: Flicker
 p = floor(log2(number_of_time_steps));
 list_of_correlation_intervals = 2.^(1:(p-1))'; % A vector of correlation intervals
-list_of_correlation_time = list_of_correlation_intervals/sampling_frequency; % A vector of correlation time
+list_of_correlation_time      = list_of_correlation_intervals/sampling_frequency; % A vector of correlation time
 
 avar = fcn_AVAR_avar(flicker_noise, list_of_correlation_intervals); % calculate allan variance
 
@@ -592,8 +592,6 @@ sampling_frequency      = 20; % [Hz]
 number_of_time_steps    = 16385;
 
 % Noise generation: Random Walk+White Noise
-time_vector = (1/sampling_frequency)*(0:(number_of_time_steps-1))';
-
 random_walk = fcn_AVAR_generateRandomWalk(random_walk_coefficient, ....
     sampling_frequency, number_of_time_steps); % generate random walk
 white_noise = fcn_AVAR_generateWhiteNoise(power_spectral_density, ...
@@ -815,25 +813,20 @@ fcn_AVAR_plotNoiseSignal(noise_signal,time_vector,27);
 fcn_AVAR_plotAVAR(calculated_avar_wn+calculated_avar_rw,list_of_correlation_time,28);
 
 % Estimate moving average of the data
+mat_moving_average = NaN(numel(noise_signal),numel(list_of_correlation_intervals));
 mean_square_error = NaN(size(list_of_correlation_intervals));
 for i = 1:numel(list_of_correlation_intervals)
-    moving_average = NaN(size(random_walk));
-    for j = 1:list_of_correlation_intervals(i):size(random_walk,1)
-        if j+list_of_correlation_intervals(i)-1 <= size(random_walk,1)
-            moving_average(j:j+list_of_correlation_intervals(i)-1) = ...
-                mean(noise_signal(j:j+list_of_correlation_intervals(i)-1));
-        else
-            moving_average(j:end) = mean(noise_signal(j:end));
-        end
-    end
+    window_length  = list_of_correlation_intervals(i);
+    moving_average = fcn_AVAR_movingAverage(noise_signal, window_length);
+    mat_moving_average(:,i) = moving_average;
     mean_square_error(i) = mean((moving_average-random_walk).^2);
     
-    if 64 == list_of_correlation_intervals(i)
+    if optimal_interval == list_of_correlation_intervals(i)
         mag_lb = min(noise_signal);
         mag_ub = max(noise_signal);
         mag_range = mag_ub-mag_lb;
-
-        figure(29)
+        
+        figure(290)
         clf
         plot(time_vector,noise_signal,'b.')
         hold on
@@ -852,16 +845,34 @@ for i = 1:numel(list_of_correlation_intervals)
         ylim([mag_lb-0.1*mag_range mag_ub+0.1*mag_range])
     end
 end
+figure(291)
+clf
+plot(time_vector,mat_moving_average(:,2),'b')
+hold on
+plot(time_vector,mat_moving_average(:,6),'r','Linewidth',1.2)
+plot(time_vector,mat_moving_average(:,10),'g','Linewidth',1.2)
+grid on
+ylabel('Measurement $[Unit]$','Interpreter','latex','FontSize',13)
+xlabel('Time $[s]$','Interpreter','latex','FontSize',13)
+legend('m = 4','m = 64 (Optimal)','m = 1024','Interpreter','latex','FontSize',13)
+% Get handle to current axes.
+ax = gca;
+% Set x and y font sizes.
+ax.XAxis.FontSize = 13;
+ax.YAxis.FontSize = 13;
+xlim([time_vector(1) time_vector(end)])
+ylim([mag_lb-0.1*mag_range mag_ub+0.1*mag_range])
+
 figure(30)
 clf
 hold on
-plot(list_of_correlation_intervals/sampling_frequency,mean_square_error,'b','Linewidth',1.2)
-xline(optimal_interval/sampling_frequency,'r','Linewidth',1.2);
+plot(list_of_correlation_intervals,mean_square_error,'b','Linewidth',1.2)
+xline(optimal_interval,'r','Linewidth',1.2);
 grid on
 set(gca,'XScale','log')
 set(gca,'YScale','log')
 ylabel('Mean Square Error $[Unit^2]$','Interpreter','latex','FontSize',13)
-xlabel('Correlation Time $[s]$','Interpreter','latex','FontSize',13)
+xlabel('Correlation Interval [Number of Samples]','Interpreter','latex','FontSize',13)
 legend('MSE', 'Optimal Interval','Interpreter','latex','FontSize',13)
 % Get handle to current axes.
 ax = gca;
@@ -887,5 +898,96 @@ ax.XAxis.FontSize = 13;
 ax.YAxis.FontSize = 13;
 
 %% Dynamic allan variance
+rng('default') % set random seeds
+random_walk_coefficient = 0.025; % [unit/sqrt(s)]
+power_spectral_density  = 0.0025; % PSD of white noise [unit^2 s]
+sampling_frequency      = 20; % [Hz]
+number_of_time_steps    = 65537;
+horizon_size            = 32769; % (2^p + 1) form
+
+time_vector = (0:number_of_time_steps-1)'/sampling_frequency;
+% Noise generation: Random Walk + White Noise
+random_walk = fcn_AVAR_generateRandomWalk(random_walk_coefficient, ....
+    sampling_frequency, number_of_time_steps); % generate random walk
+white_noise = fcn_AVAR_generateWhiteNoise(power_spectral_density, ...
+    sampling_frequency, number_of_time_steps); % generate white noise
+noise_signal = random_walk+white_noise; % random walk plus white noise
+
+% Calculation of possible correlation intervals
+p = floor(log2(horizon_size));
+list_of_correlation_intervals = 2.^(1:(p-2))'; % A vector of correlation intervals
+list_of_correlation_time = list_of_correlation_intervals/sampling_frequency; % A vector of correlation time
+
+% Dynamic Allan variance: D-FAVAR
+matrix_dfavar = zeros(number_of_time_steps-horizon_size+1, numel(list_of_correlation_intervals));
+for i = horizon_size:number_of_time_steps
+    if i == horizon_size
+        clear fcn_AVAR_dFavar;
+        data = noise_signal(1:horizon_size);
+    else
+        data = noise_signal(i-horizon_size:i);
+    end
+    dfavar = fcn_AVAR_dFavar(data, list_of_correlation_intervals); % calculate allan variance
+    matrix_dfavar(i-horizon_size+1,:) = dfavar';
+end
+
+% Plots
+fcn_AVAR_plotNoiseSignal(noise_signal,time_vector,32);
+fcn_AVAR_plotDAVAR(matrix_dfavar,list_of_correlation_time,...
+    (horizon_size:number_of_time_steps),33);
 
 %% Dynamica allan variance of irregularly sampled data
+rng('default') % set random seeds
+random_walk_coefficient = 0.025; % [unit/sqrt(s)]
+power_spectral_density  = 0.0025; % PSD of white noise [unit^2 s]
+sampling_frequency      = 20; % [Hz]
+sampling_interval       = 1/sampling_frequency;
+upsampling_factor       = 25;
+ireg_time_vector        = NaN;
+number_of_time_steps    = 32769;
+horizon_size            = 16385;
+
+% Noise generation: Random Walk
+time_vector = (1/sampling_frequency)*(0:(number_of_time_steps-1));
+
+[ireg_random_walk, ireg_time_vector] = ...
+    fcn_AVAR_generateIrregularRandomWalk(random_walk_coefficient, ...
+    sampling_frequency, number_of_time_steps, ...
+    upsampling_factor, ireg_time_vector); % generate random walk
+ireg_white_noise = fcn_AVAR_generateIrregularWhiteNoise(power_spectral_density, ...
+    sampling_frequency, number_of_time_steps, ...
+    upsampling_factor, ireg_time_vector); % generate white noise
+ireg_noise_signal = ireg_random_walk+ireg_white_noise; % random walk plus white noise (irregularly sampled)
+
+% Calculation of possible correlation intervals
+p = floor(log2(horizon_size));
+list_of_correlation_intervals = 2.^(1:(p-1))'; % A vector of correlation interval(s)
+list_of_correlation_time = list_of_correlation_intervals/sampling_frequency; % A vector of correlation time(s)
+
+% Data Preprocessing into Intervals
+min_time = time_vector(1);
+max_time = time_vector(end);
+[input_data, input_weights] = ...
+    fcn_AVAR_irregular2regularWeightedData(ireg_noise_signal, ...
+    ireg_time_vector, sampling_interval, min_time, max_time);
+
+% Dynamic Allan variance of irregularly sampled data
+matrix_dfavar = zeros(number_of_time_steps-horizon_size+1, numel(list_of_correlation_intervals));
+for i = horizon_size:number_of_time_steps
+    if i == horizon_size
+        clear fcn_AVAR_dFavarI;
+        data    = input_data(1:horizon_size);
+        weights = input_weights(1:horizon_size);
+    else
+        data    = input_data(i-horizon_size:i);
+        weights = input_weights(i-horizon_size:i);
+    end
+    
+    % D-FAVAR-I
+    dfavar = fcn_AVAR_dFavarI(data, weights, list_of_correlation_intervals); % calculate allan variance
+    matrix_dfavar(i-horizon_size+1,:) = dfavar';
+end
+
+% Plots
+fcn_AVAR_plotDAVAR(matrix_dfavar,list_of_correlation_time,...
+    (horizon_size:number_of_time_steps),34);

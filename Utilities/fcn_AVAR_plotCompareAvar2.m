@@ -29,7 +29,7 @@ function fcn_AVAR_plotCompareAvar2(name_method1,avar_method1,name_method2,...
 %
 % This function was written on 2021_05_26 by Satya Prasad
 % Questions or comments? szm888@psu.edu
-%
+% Updated: 2022/02/15
 
 flag_check_inputs = 1; % Flag to perform input checking
 
@@ -91,11 +91,6 @@ if flag_check_inputs
             'The list_of_correlation_time input must be a M x 1 vector of increasing positive numbers'));
         fprintf(1, '%s\n\n', ME.message)
         return;
-    end
-    if numel(list_of_correlation_time)~=numel(avar_method1) || ...
-            numel(list_of_correlation_time)~=numel(avar_method2)
-        error('The %s, %s, and %s inputs must be of same length', ...
-              inputname(2), inputname(4), inputname(5));
     end
 end
 

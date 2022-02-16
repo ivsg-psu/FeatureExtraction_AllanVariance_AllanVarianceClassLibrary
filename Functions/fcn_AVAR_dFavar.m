@@ -28,7 +28,7 @@ function dynamic_allan_variance = fcn_AVAR_dFavar(data,...
 %
 % This function was written on 2021_05_15 by Satya Prasad
 % Questions or comments? szm888@psu.edu
-%
+% Updated: 2022/02/15
 
 persistent allan_variance
 flag_do_debug = 0; % Flag to plot the results for debugging
@@ -59,8 +59,22 @@ if flag_check_inputs
     
     if ~isempty(allan_variance)
         % Check the input type and domain
-        fcn_AVAR_checkInputsToFunctions(data,'dfavar data');
-        fcn_AVAR_checkInputsToFunctions(list_of_correlation_intervals,'favar interval');
+        try
+            fcn_AVAR_checkInputsToFunctions(data,'dfavar data');
+        catch ME
+            assert(strcmp(ME.message,...
+                'The data input must be a N x 1 vector of real numbers, where N is of the form 2^p+2 (p >= 2)'));
+            fprintf(1, '%s\n\n', ME.message)
+            return;
+        end
+        try
+            fcn_AVAR_checkInputsToFunctions(list_of_correlation_intervals,'favar interval');
+        catch ME
+            assert(strcmp(ME.message,...
+                'The list_of_correlation_intervals input must be a M x 1 vector of increasing numbers of form 2^p (p >= 1)'));
+            fprintf(1, '%s\n\n', ME.message)
+            return;
+        end
     end
 end
 

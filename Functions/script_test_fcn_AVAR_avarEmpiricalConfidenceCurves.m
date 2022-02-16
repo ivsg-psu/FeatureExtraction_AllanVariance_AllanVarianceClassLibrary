@@ -3,7 +3,7 @@
 %
 % This script was written on 2022_02_07 by Satya Prasad
 % Questions or comments? szm888@psu.edu
-%
+% Updated: 2022/02/15
 
 %% Prepare workspace
 clear all %#ok<CLALL>
@@ -63,12 +63,11 @@ fcn_AVAR_avarEmpiricalConfidenceCurves(random_walk, list_of_correlation_interval
 flicker_noise_coefficient = 0.0224; % [unit/s]
 flicker_frequency         = 0.01; % [Hz]
 sampling_frequency        = 20; % [Hz]
-confidence_coefficient = 0.95;
-noise_type             = 'fn';
+confidence_coefficient    = 0.95;
+noise_type                = 'fn';
 
 [~,flicker_noise] = fcn_AVAR_generateFlicker(flicker_noise_coefficient, flicker_frequency, ...
     sampling_frequency, number_of_time_steps);
 flicker_noise = flicker_noise(number_of_time_steps-2^p:number_of_time_steps);
 fcn_AVAR_avarEmpiricalConfidenceCurves(flicker_noise, list_of_correlation_intervals, ...
                                        confidence_coefficient, noise_type, 12349);
-

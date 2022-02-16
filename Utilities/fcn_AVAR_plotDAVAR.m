@@ -1,10 +1,10 @@
-function fcn_plotDAVAR(davar, list_of_correlation_time, time_steps, varargin)
-%% fcn_plotDAVAR
+function fcn_AVAR_plotDAVAR(davar, list_of_correlation_time, time_steps, varargin)
+%% fcn_AVAR_plotDAVAR
 %   This function plots dynamic allan variance
 %
 % FORMAT:
 %
-%   fcn_plotDAVAR(davar, list_of_correlation_time, time_steps, varargin)
+%   fcn_AVAR_plotDAVAR(davar, list_of_correlation_time, time_steps, varargin)
 %
 % INPUTS:
 %
@@ -18,7 +18,7 @@ function fcn_plotDAVAR(davar, list_of_correlation_time, time_steps, varargin)
 %
 %   A plot of DAVAR curve.
 %
-% This function was written on 2021_05_17 by Satya Prasad
+% This function was written on 2022_02_15 by Satya Prasad
 % Questions or comments? szm888@psu.edu
 %
 
@@ -62,12 +62,17 @@ end
 [correlation_time_grid,time_step_grid] = meshgrid(list_of_correlation_time,...
                                          time_steps); % generate grid of correlation time and time-step
 figure(fig_num)
-surf(correlation_time_grid,time_step_grid,davar)
+waterfall(correlation_time_grid,time_step_grid,davar)
 set(gca,'XScale','log')
 set(gca,'ZScale','log')
 set(gca,'Xdir','reverse','Ydir','reverse')
-xlabel('Correlation Time [s]')
-ylabel('Time Step')
-zlabel('DAVAR')
+xlabel('Correlation Time [s]','Interpreter','latex','FontSize',13)
+ylabel('Time Step','Interpreter','latex','FontSize',13)
+zlabel('DAVAR $[Unit^2]$','Interpreter','latex','FontSize',13)
+% Get handle to current axes.
+ax = gca;
+% Set x and y font sizes.
+ax.XAxis.FontSize = 13;
+ax.YAxis.FontSize = 13;
 
 end

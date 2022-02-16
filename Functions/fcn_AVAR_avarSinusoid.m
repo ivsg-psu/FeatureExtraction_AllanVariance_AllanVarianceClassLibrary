@@ -25,7 +25,7 @@ function avar_sinusoid = fcn_AVAR_avarSinusoid(amplitude,angular_freq,...
 %
 % This function was written on 2021_11_26 by Satya Prasad
 % Questions or comments? szm888@psu.edu
-%
+% Updated: 2022/02/15
 
 flag_do_debug = 0; % Flag to plot the results for debugging
 flag_check_inputs = 1; % Flag to perform input checking

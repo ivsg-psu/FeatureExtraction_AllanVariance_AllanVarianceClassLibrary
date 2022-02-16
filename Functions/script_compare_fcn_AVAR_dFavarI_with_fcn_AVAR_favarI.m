@@ -4,7 +4,7 @@
 %
 % This script was written on 2021_05_15 by Satya Prasad
 % Questions or comments? szm888@psu.edu
-%
+% Updated: 2022/02/15
 
 %% Prepare workspace
 clear all %#ok<CLALL>
@@ -54,6 +54,7 @@ matrix_dfavar = zeros(number_of_time_steps-horizon_size+1, numel(list_of_correla
 matrix_favar  = zeros(number_of_time_steps-horizon_size+1, numel(list_of_correlation_intervals));
 for i = horizon_size:number_of_time_steps
     if i == horizon_size
+        clear fcn_AVAR_dFavarI;
         data    = input_data(1:horizon_size);
         weights = input_weights(1:horizon_size);
     else
@@ -78,35 +79,15 @@ for i = horizon_size:number_of_time_steps
 end
 
 %% Plots
-[tau_grid, time_step_grid] = meshgrid(list_of_correlation_time, (horizon_size:number_of_time_steps)); % generate grid of time and station
-figure(12345)
-clf
-subplot(1,2,1)
-surf(tau_grid, time_step_grid, matrix_dfavar)
-set(gca,'XScale','log')
-set(gca,'ZScale','log')
-set(gca,'Ydir','reverse')
-xlabel('Time Step')
-ylabel('Correlation Time [s]')
-zlabel('DAVAR')
-title('D-FAVAR-I')
-
-subplot(1,2,2)
-surf(tau_grid, time_step_grid, matrix_favar)
-set(gca,'XScale','log')
-set(gca,'ZScale','log')
-set(gca,'Ydir','reverse')
-xlabel('Time Step')
-ylabel('Correlation Time [s]')
-zlabel('DAVAR')
-title('FAVAR-I')
+fcn_AVAR_plotCompareDAVAR('D-FAVAR-I',matrix_dfavar,'FAVAR-I',matrix_favar,...
+    list_of_correlation_time,(horizon_size:number_of_time_steps),12345);
 
 figure(12346)
 clf
-plot(list_of_correlation_time, mean(abs(matrix_dfavar-matrix_favar)))
+plot(list_of_correlation_time, mean(abs(matrix_dfavar-matrix_favar)),...
+    'b','Linewidth',1.2)
 grid on
 set(gca,'XScale','log')
 set(gca,'YScale','log')
-xlabel('Correlation Time [s]')
-ylabel('Mean Absolute Error')
-title('D-FAVAR-I - FAVAR-I')
+xlabel('Correlation Time $[s]$','Interpreter','latex','FontSize',13)
+ylabel('Mean Absolute Error $[Unit^2]$','Interpreter','latex','FontSize',13)

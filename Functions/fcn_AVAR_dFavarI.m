@@ -30,7 +30,7 @@ function dynamic_allan_variance = fcn_AVAR_dFavarI(data,weights,...
 %
 % This function was written on 2021_05_15 by Satya Prasad
 % Questions or comments? szm888@psu.edu
-%
+% Updated: 2022/02/15
 
 persistent allan_variance total_weights
 flag_do_debug = 0; % Flag to plot the results for debugging

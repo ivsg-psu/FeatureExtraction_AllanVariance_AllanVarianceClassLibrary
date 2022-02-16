@@ -36,7 +36,7 @@ function [allan_variance,total_weights] = fcn_AVAR_favarI(data,weights,...
 %
 % This function was written on 2021_05_15 by Satya Prasad
 % Questions or comments? szm888@psu.edu
-%
+% Updated: 2022/02/15
 
 flag_do_debug = 0; % Flag to plot the results for debugging
 flag_check_inputs = 1; % Flag to perform input checking
@@ -80,10 +80,6 @@ if flag_check_inputs
             'The weights input must be a N x 1 vector of non-negative numbers, where N is of the form 2^p+1 (p >= 2)'));
         fprintf(1, '%s\n\n', ME.message)
         return;
-    end
-    % Check the compatibility between 'data' and 'weights' input
-    if numel(data)~=numel(weights)
-        error('The %s and %s input must be of same length', inputname(1), inputname(2));
     end
     try
         fcn_AVAR_checkInputsToFunctions(list_of_correlation_intervals,'favar interval');
@@ -175,7 +171,7 @@ if flag_do_debug
     set(gca,'XScale','log')
     set(gca,'YScale','log')
     ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',13)
-    xlabel('Correlation Interval [No Units]','Interpreter','latex','FontSize',13)
+    xlabel('Correlation Interval [Number of Samples]','Interpreter','latex','FontSize',13)
     title(figure_title)
     
     fprintf(1, 'ENDING function: %s, in file: %s\n\n', st(1).name, st(1).file);

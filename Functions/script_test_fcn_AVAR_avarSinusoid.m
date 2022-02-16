@@ -3,6 +3,7 @@
 %
 % This script was written on 2021_11_26 by Satya Prasad
 % Questions or comments? szm888@psu.edu
+% Updated: 2022/02/15
 
 %% Prepare workspace
 clear all %#ok<CLALL>

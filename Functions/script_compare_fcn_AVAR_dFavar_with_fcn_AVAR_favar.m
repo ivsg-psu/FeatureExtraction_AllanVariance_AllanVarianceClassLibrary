@@ -4,12 +4,15 @@
 %
 % This script was written on 2021_05_15 by Satya Prasad
 % Questions or comments? szm888@psu.edu
-%
+% Updated: 2022/02/15
 
 %% Prepare workspace
 clear all %#ok<CLALL>
 close all
 clc
+
+%% Add path to dependencies
+addpath('../Utilities')
 
 %% Intialization
 rng('default') % set random seeds
@@ -58,33 +61,15 @@ for i = horizon_size:number_of_time_steps
 end
 
 %% Plots
-[tau_grid, time_step_grid] = meshgrid(list_of_correlation_time, (horizon_size:number_of_time_steps)); % generate grid of time and station
-figure(12345)
-subplot(1,2,1)
-surf(tau_grid, time_step_grid, matrix_dfavar)
-set(gca,'XScale','log')
-set(gca,'ZScale','log')
-set(gca,'Ydir','reverse')
-xlabel('Time Step')
-ylabel('Correlation Time [s]')
-zlabel('DAVAR')
-title('D-FAVAR')
-
-subplot(1,2,2)
-surf(tau_grid, time_step_grid, matrix_davar)
-set(gca,'XScale','log')
-set(gca,'ZScale','log')
-set(gca,'Ydir','reverse')
-xlabel('Time Step')
-ylabel('Correlation Time [s]')
-zlabel('DAVAR')
-title('FAVAR')
+fcn_AVAR_plotCompareDAVAR('D-FAVAR',matrix_dfavar,'FAVAR',matrix_davar,...
+    list_of_correlation_time,(horizon_size:number_of_time_steps),12345);
 
 figure(12346)
-plot(list_of_correlation_time, mean(abs(matrix_dfavar-matrix_davar)))
+clf
+plot(list_of_correlation_time, mean(abs(matrix_dfavar-matrix_davar)),...
+    'b','Linewidth',1.2)
 grid on
 set(gca,'XScale','log')
 set(gca,'YScale','log')
-xlabel('Correlation Time [s]')
-ylabel('Mean Absolute Error')
-title('DFAVAR - FAVAR')
+xlabel('Correlation Time $[s]$','Interpreter','latex','FontSize',13)
+ylabel('Mean Absolute Error $[Unit^2]$','Interpreter','latex','FontSize',13)
