@@ -82,12 +82,16 @@ if flag_check_inputs
     end
 end
 
+% Does the user want to make a plot at the end?
 if 4 == nargin
-    fig_num = varargin{1};
-    flag_do_debug = 1;
-elseif 1 == flag_do_debug
-    fig = figure;
-    fig_num = fig.Number;
+    fig_num = varargin{end};
+    flag_do_plot = 1;
+else
+    if flag_do_debug
+        fig = figure;
+        fig_for_debug = fig.Number;
+        flag_do_plot = 1;
+    end
 end
 
 %% Generate White Noise
@@ -120,7 +124,7 @@ white_noise = normrnd(mean_white_noise,sqrt(variance_white_noise),...
 %                            __/ |
 %                           |___/ 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-if flag_do_debug
+if flag_do_plot
     time_vector = (1/sampling_frequency)*(0:(number_of_time_steps-1))';
     mag_lb = min(white_noise);
     mag_ub = max(white_noise);
@@ -132,6 +136,7 @@ if flag_do_debug
     grid on
     ylabel('Measurement $[Unit]$','Interpreter','latex','FontSize',13)
     xlabel('Time $[s]$','Interpreter','latex','FontSize',13)
+    
     % Get handle to current axes.
     ax = gca;
     % Set x and y font sizes.
@@ -139,8 +144,10 @@ if flag_do_debug
     ax.YAxis.FontSize = 13;
     xlim([time_vector(1) time_vector(end)])
     ylim([mag_lb-0.1*mag_range mag_ub+0.1*mag_range])
-    
-    fprintf(1, 'ENDING function: %s, in file: %s\n\n', st(1).name, st(1).file);
+end
+
+if flag_do_debug
+    fprintf(1,'ENDING function: %s, in file: %s\n\n',st(1).name,st(1).file);
 end
 
 end
