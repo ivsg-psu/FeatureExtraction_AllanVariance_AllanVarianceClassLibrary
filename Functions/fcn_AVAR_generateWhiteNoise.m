@@ -30,10 +30,11 @@ function white_noise = fcn_AVAR_generateWhiteNoise(power_spectral_density,...
 % Updated: 2022/02/15
 
 flag_do_debug = 0; % Flag to plot the results for debugging
+flag_do_plot  = 0; % Flag to plot the results
 flag_check_inputs = 1; % Flag to perform input checking
 
-st = dbstack; %#ok<*UNRCH>
 if flag_do_debug
+    st = dbstack; %#ok<*UNRCH>
     fprintf(1, 'STARTING function: %s, in file: %s\n', st(1).name, st(1).file);
 end
 

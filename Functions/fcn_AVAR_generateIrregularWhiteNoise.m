@@ -46,10 +46,11 @@ function [ireg_white_noise,ireg_time_vector,reg_white_noise] = ...
 % Updated: 2022/02/15
 
 flag_do_debug = 0; % Flag to plot the results for debugging
+flag_do_plot  = 0; % Flag to plot the results
 flag_check_inputs = 1; % Flag to perform input checking
 
-st = dbstack; %#ok<*UNRCH>
 if flag_do_debug
+    st = dbstack; %#ok<*UNRCH>
     fprintf(1, 'STARTING function: %s, in file: %s\n', st(1).name, st(1).file);
 end
 
@@ -116,12 +117,16 @@ if flag_check_inputs
     end
 end
 
+% Does the user want to make a plot at the end?
 if 6 == nargin
-    fig_num = varargin{1};
-    flag_do_debug = 1;
-elseif 1 == flag_do_debug
-    fig = figure;
-    fig_num = fig.Number;
+    fig_num = varargin{end};
+    flag_do_plot = 1;
+else
+    if flag_do_debug
+        fig = figure;
+        fig_for_debug = fig.Number;
+        flag_do_plot = 1;
+    end
 end
 
 %% Generate irregularly sampled White Noise
@@ -174,7 +179,7 @@ reg_white_noise = white_noise(1:upsampling_factor:actual_number_of_time_steps);
 %                            __/ |
 %                           |___/ 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-if flag_do_debug
+if flag_do_plot
     mag_lb = min(ireg_white_noise);
     mag_ub = max(ireg_white_noise);
     mag_range = mag_ub-mag_lb;
@@ -193,6 +198,9 @@ if flag_do_debug
     xlim([ireg_time_vector(1) ireg_time_vector(end)])
     ylim([mag_lb-0.1*mag_range mag_ub+0.1*mag_range])
     
+end
+
+if flag_do_debug
     fprintf(1, 'ENDING function: %s, in file: %s\n\n', st(1).name, st(1).file);
 end
 

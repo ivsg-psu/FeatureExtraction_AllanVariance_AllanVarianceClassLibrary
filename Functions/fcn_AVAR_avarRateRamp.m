@@ -29,10 +29,11 @@ function avar_rate_ramp = fcn_AVAR_avarRateRamp(rate_ramp_noise_coefficient,...
 % Updated: 2022/02/15
 
 flag_do_debug = 0; % Flag to plot the results for debugging
+flag_do_plot  = 0; % Flag to plot the results
 flag_check_inputs = 1; % Flag to perform input checking
 
-st = dbstack; %#ok<*UNRCH>
 if flag_do_debug
+    st = dbstack; %#ok<*UNRCH>
     fprintf(1, 'STARTING function: %s, in file: %s\n', st(1).name, st(1).file);
 end
 
@@ -73,12 +74,16 @@ if flag_check_inputs
     end
 end
 
+% Does the user want to make a plot at the end?
 if 3 == nargin
-    fig_num = varargin{1};
-    flag_do_debug = 1;
-elseif 1 == flag_do_debug
-    fig = figure;
-    fig_num = fig.Number;
+    fig_num = varargin{end};
+    flag_do_plot = 1;
+else
+    if flag_do_debug
+        fig = figure;
+        fig_for_debug = fig.Number;
+        flag_do_plot = 1;
+    end
 end
 
 %% Calculate AVAR of Rate Ramp
@@ -104,7 +109,7 @@ avar_rate_ramp = (rate_ramp_noise_coefficient^2/2)*(list_of_correlation_time.^2)
 %                            __/ |
 %                           |___/ 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-if flag_do_debug
+if flag_do_plot
     figure(fig_num)
     clf
     plot(list_of_correlation_time,avar_rate_ramp,'b','Linewidth',1.2)
@@ -119,6 +124,9 @@ if flag_do_debug
     ax.XAxis.FontSize = 13;
     ax.YAxis.FontSize = 13;
     
+end
+
+if flag_do_debug
     fprintf(1, 'ENDING function: %s, in file: %s\n\n', st(1).name, st(1).file);
 end
 

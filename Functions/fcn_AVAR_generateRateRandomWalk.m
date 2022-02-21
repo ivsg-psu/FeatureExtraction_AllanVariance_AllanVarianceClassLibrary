@@ -36,10 +36,11 @@ function [bias_instability,random_walk] = fcn_AVAR_generateRateRandomWalk(...
 % Updated: 2022/02/15
 
 flag_do_debug = 0; % Flag to plot the results for debugging
+flag_do_plot  = 0; % Flag to plot the results
 flag_check_inputs = 1; % Flag to perform input checking
 
-st = dbstack; %#ok<*UNRCH>
 if flag_do_debug
+    st = dbstack; %#ok<*UNRCH>
     fprintf(1, 'STARTING function: %s, in file: %s\n', st(1).name, st(1).file);
 end
 
@@ -88,12 +89,16 @@ if flag_check_inputs
     end
 end
 
+% Does the user want to make a plot at the end?
 if 4 == nargin
-    fig_num = varargin{1};
-    flag_do_debug = 1;
-elseif 1 == flag_do_debug
-    fig = figure;
-    fig_num = fig.Number;
+    fig_num = varargin{end};
+    flag_do_plot = 1;
+else
+    if flag_do_debug
+        fig = figure;
+        fig_for_debug = fig.Number;
+        flag_do_plot = 1;
+    end
 end
 
 %% Generate Rate Random Walk
@@ -134,7 +139,7 @@ bias_instability = cumsum([0; random_walk(1:number_of_time_steps-1)]...
 %                            __/ |
 %                           |___/ 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-if flag_do_debug
+if flag_do_plot
     time_vector = sampling_interval*(0:(number_of_time_steps-1))';
     mag_lb = min(bias_instability);
     mag_ub = max(bias_instability);
@@ -170,6 +175,9 @@ if flag_do_debug
     xlim([time_vector(1) time_vector(end)])
     ylim([mag_lb-0.1*mag_range mag_ub+0.1*mag_range])
     
+end
+
+if flag_do_debug
     fprintf(1, 'ENDING function: %s, in file: %s\n\n', st(1).name, st(1).file);
 end
 

@@ -31,7 +31,7 @@ function dynamic_allan_variance = fcn_AVAR_dFavar(data,...
 % Updated: 2022/02/15
 
 persistent allan_variance
-flag_do_debug = 0; % Flag to plot the results for debugging
+flag_do_debug = 0; % Flag for debugging
 flag_check_inputs = 1; % Flag to perform input checking
 
 if flag_do_debug
