@@ -62,10 +62,11 @@ if flag_check_inputs
     
     % Check the input type and domain
     try
-        fcn_AVAR_checkInputsToFunctions(data,'favar data');
+        fcn_AVAR_checkInputsToFunctions(data,'favar dataT');
     catch ME
+        fprintf(1, '%s\n\n', ME.message)
         assert(strcmp(ME.message,...
-            'The data input must be a N x 1 vector of real numbers, where N is of the form 2^p+1 (p >= 2)'));
+            'The data input must be a N x 1 vector of real numbers, where N >= 5'));
         fprintf(1, '%s\n\n', ME.message)
         return;
     end
@@ -91,6 +92,12 @@ else
     end
 end
 
+p = floor(log2(numel(data)-1));
+if 2^p+1 ~= numel(data)
+    data = data(1:2^p+1);
+    list_of_correlation_intervals = 2.^(1:p-2)';
+    warning('Data is trimmed to the nearest power of 2 before estimating AVAR using FAVAR.')
+end
 %% Calculate Allan Variance using FAVAR
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   __  __       _       

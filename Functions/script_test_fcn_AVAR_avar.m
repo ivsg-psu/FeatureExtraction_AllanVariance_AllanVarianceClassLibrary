@@ -15,7 +15,7 @@ rng('default') % set random seeds
 
 number_of_time_steps = 16385;
 p = floor(log2(number_of_time_steps));
-list_of_correlation_intervals = 2.^(1:(p-1))'; % list of correlation intervals
+list_of_correlation_intervals = 2.^(1:(p-2))'; % list of correlation intervals
 
 %% Example 1: White Noise
 power_spectral_density = 0.0025; % PSD of white noise [unit^2 s]
@@ -58,7 +58,18 @@ sampling_frequency        = 20; % [Hz]
     sampling_frequency, number_of_time_steps); % generate flicker
 fcn_AVAR_avar(flicker_noise, list_of_correlation_intervals, 12349);
 
-%% Example 6: Error in input 'data'
+%% Example 6: Mean Reverting Random Walk
+time_constant   = 1;
+diffusion_coeff = 0.3;
+drift_coeff     = 0;
+sampling_frequency   = 100; % [Hz]
+number_of_time_steps = 10000;
+
+mean_reverting_rw = fcn_AVAR_generateMeanRevertingRW(time_constant,...
+    diffusion_coeff,drift_coeff,sampling_frequency,number_of_time_steps); % generate mean returning random walk
+fcn_AVAR_avar(mean_reverting_rw,list_of_correlation_intervals,12350);
+
+%% Example 7: Error in input 'data'
 power_spectral_density = 0.0025; % PSD of white noise [unit^2 s]
 sampling_frequency     = 20; % [Hz]
 
@@ -67,7 +78,7 @@ white_noise = fcn_AVAR_generateWhiteNoise(power_spectral_density, ...
 data = [white_noise, white_noise];
 fcn_AVAR_avar(data, list_of_correlation_intervals);
 
-%% Example 7: Error in 'list_of_correlations_intervals'
+%% Example 8: Error in 'list_of_correlations_intervals'
 power_spectral_density = 0.0025; % PSD of white noise [unit^2 s]
 sampling_frequency     = 20; % [Hz]
 

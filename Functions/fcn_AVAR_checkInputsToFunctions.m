@@ -214,6 +214,15 @@ if strcmpi(variable_type_string,'favar data')
     end
 end
 
+%% Data for calculating AVAR using FAVAR algorithm with Trimming Possible
+if strcmpi(variable_type_string,'favar dataT')
+    % Check if the input type is 'favar dataT'
+    if ~isnumeric(variable) || ~isreal(variable) || 1~=size(variable,2) || ...
+            5>size(variable,1)
+        error('The %s input must be a N x 1 vector of real numbers, where N >= 5', variable_name);
+    end
+end
+
 %% Data for calculating k-dimensional AVAR using FAVAR algorithm
 if strcmpi(variable_type_string,'mfavar data')
     % Check if the input type is 'mfavar data'
@@ -226,6 +235,15 @@ if strcmpi(variable_type_string,'mfavar data')
 end
 
 %% Weights for calculating AVAR using FAVAR algorithm
+if strcmpi(variable_type_string,'favar weightsT')
+    % Check if the input type is 'favar weightsT'
+    if any(~isnumeric(variable)) || any(~isreal(variable)) || ...
+            1~=size(variable,2) || 5>size(variable,1) || any(0>variable)
+        error('The %s input must be a N x 1 vector of non-negative numbers, where N >= 5', variable_name);
+    end
+end
+
+%% Weights for calculating AVAR using FAVAR algorithm with Trimming possible
 if strcmpi(variable_type_string,'favar weights')
     % Check if the input type is 'favar weights'
     number_of_datapoints = size(variable,1);
