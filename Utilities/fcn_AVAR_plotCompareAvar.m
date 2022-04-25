@@ -114,7 +114,7 @@ figure(fig_num)
 clf
 plot(list_of_correlation_time,avar_method1,'b','Linewidth',1.2)
 hold on
-plot(list_of_correlation_time,avar_method2,'r--','Linewidth',1.2)
+plot(list_of_correlation_time,avar_method2,'r','Linewidth',1.2)
 grid on
 set(gca,'XScale','log')
 set(gca,'YScale','log')

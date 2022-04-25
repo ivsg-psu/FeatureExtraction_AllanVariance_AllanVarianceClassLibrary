@@ -118,14 +118,14 @@ sampling_frequency = 1/sampling_interval;
 output_time   = sampling_interval*(0:output_signal_length-1)';
 output_signal = zeros(output_signal_length,1);
 if any(ismember(noise_type,'wn'))
-    output_signal = output_signal+...
-        fcn_AVAR_generateWhiteNoise(noise_coefficients{1},...
+    white_noise   = fcn_AVAR_generateWhiteNoise(noise_coefficients{1},...
         sampling_frequency,output_signal_length); % generate white noise
+    output_signal = output_signal+white_noise;
 end
 if any(ismember(noise_type,'rw'))
-    output_signal = output_signal+...
-        fcn_AVAR_generateRandomWalk(noise_coefficients{2},...
+    random_walk   = fcn_AVAR_generateRandomWalk(noise_coefficients{2},...
         sampling_frequency,output_signal_length); % generate random walk
+    output_signal = output_signal+random_walk; 
 end
 if any(ismember(noise_type,'fn'))
     flicker_frequency = sampling_frequency/1000; % Assumption
@@ -157,17 +157,17 @@ if flag_do_debug
                   output_list_of_correlation_intervals);
     figure()
     clf
-    plot(input_list_of_correlation_intervals,input_avar,'b',...
+    plot(sampling_interval*input_list_of_correlation_intervals,input_avar,'b',...
          'Linewidth',1.2)
     hold on
-    plot(output_list_of_correlation_intervals,output_avar,'r',...
+    plot(sampling_interval*output_list_of_correlation_intervals,output_avar,'r',...
          'Linewidth',1.2)
     grid on
     set(gca,'YScale','log')
     set(gca,'XScale','log')
-    legend('Input','Output','Interpreter','latex','FontSize',13)
+    legend('Sample','Generated','Interpreter','latex','FontSize',13)
     ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',13)
-    xlabel('Correlation Interval [Number of Samples]','Interpreter','latex','FontSize',13)
+    xlabel('Correlation Time $[s]$','Interpreter','latex','FontSize',13)
     % Get handle to current axes.
     ax = gca;
     % Set x and y font sizes.
