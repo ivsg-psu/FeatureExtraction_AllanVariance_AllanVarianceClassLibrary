@@ -211,33 +211,3 @@ avar_output = fcn_AVAR_favar(output_signal(1:2^p+1),list_of_correlation_interval
 fcn_AVAR_plotCompareAvarWithBounds('Sample',avar_sample,...
          lower_confidence_curve,upper_confidence_curve,'Generated',...
          avar_output,list_of_correlation_time)
-
-%% e.g.7: True: Unknown; Expected: Random Walk
-load('P1moment_2019-05-17_ar.mat');
-sampling_frequency   = 500; % [Hz]
-number_of_time_steps = size(P1moment.fl,1);
-output_signal_length = number_of_time_steps;
-
-input_signal = P1moment.fl;
-input_time   = (0:number_of_time_steps-1)'/sampling_frequency;
-noise_type   = {'rw'};
-
-% Generate a new signal from the input signal
-[output_signal,output_time,noise_coefficients] = ...
-    fcn_AVAR_generateSignalFromSample(input_signal,input_time,...
-    output_signal_length,noise_type);
-
-figure()
-clf
-plot(input_time,input_signal,'b')
-hold on
-plot(output_time,output_signal,'r')
-grid on
-legend('Sample','Generated','Location','best','Interpreter','latex','FontSize',13)
-ylabel('Signal $[Unit]$','Interpreter','latex','FontSize',13)
-xlabel('Time $[s]$','Interpreter','latex','FontSize',13)
-% Get handle to current axes.
-ax = gca;
-% Set x and y font sizes.
-ax.XAxis.FontSize = 13;
-ax.YAxis.FontSize = 13;

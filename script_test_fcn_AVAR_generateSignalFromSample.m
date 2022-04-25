@@ -137,3 +137,33 @@ noise_type   = {'wn','rw'};
 [output_signal,output_time,noise_coefficients] = ...
     fcn_AVAR_generateSignalFromSample(input_signal,input_time,...
     output_signal_length,noise_type);
+
+%% e.g.7: True: Unknown; Expected: Random Walk
+load('P1moment_2019-05-17_ar.mat');
+sampling_frequency   = 500; % [Hz]
+number_of_time_steps = size(P1moment.fl,1);
+output_signal_length = number_of_time_steps;
+
+input_signal = P1moment.fl;
+input_time   = (0:number_of_time_steps-1)'/sampling_frequency;
+noise_type   = {'rw'};
+
+% Generate a new signal from the input signal
+[output_signal,output_time,noise_coefficients] = ...
+    fcn_AVAR_generateSignalFromSample(input_signal,input_time,...
+    output_signal_length,noise_type);
+
+figure()
+clf
+plot(input_time,input_signal,'b')
+hold on
+plot(output_time,output_signal,'r')
+grid on
+legend('Sample','Generated','Location','best','Interpreter','latex','FontSize',13)
+ylabel('Signal $[Unit]$','Interpreter','latex','FontSize',13)
+xlabel('Time $[s]$','Interpreter','latex','FontSize',13)
+% Get handle to current axes.
+ax = gca;
+% Set x and y font sizes.
+ax.XAxis.FontSize = 13;
+ax.YAxis.FontSize = 13;
