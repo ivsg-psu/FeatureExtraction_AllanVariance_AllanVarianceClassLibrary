@@ -67,10 +67,13 @@ indices_of_irregularly_sampled_data = sort(randperm(numel(time_up),numel(time)))
 
 figure(06)
 clf
-plot([time; time],[-1 1],'b','Linewidth',1.2)
+h1 = plot([time; time],[-1 1],'b','Linewidth',1.2); %#ok<NASGU>
 hold on
-plot(time_up,0,'g.','Markersize',13)
+h2 = plot(time_up,0,'g.','Markersize',13); %#ok<NASGU>
 grid on
+% legend([h1(1),h2(1)],...
+%     'Desired Frequency','Upsampled Frequency',...
+%     'Interpreter','latex','FontSize',13,'NumColumns',2)
 ylabel('Data','Interpreter','latex','FontSize',13)
 xlabel('Time [s]','Interpreter','latex','FontSize',13)
 % Get handle to current axes.
@@ -84,11 +87,14 @@ xlim([-0.005 0.255])
 
 figure(07)
 clf
-plot([time; time],[-1 1],'b','Linewidth',1.2)
+h1 = plot([time; time],[-1 1],'b','Linewidth',1.2);
 hold on
-plot(time_up,0,'g.','Markersize',13)
-plot(time_up(indices_of_irregularly_sampled_data),0,'ro','Markersize',13)
+h2 = plot(time_up,0,'g.','Markersize',13);
+h3 = plot(time_up(indices_of_irregularly_sampled_data),0,'ro','Markersize',13);
 grid on
+% legend([h1(1),h2(1),h3(1)],...
+%     'Desired Frequency','Upsampled Frequency','Output Frequency',...
+%     'Interpreter','latex','FontSize',13,'NumColumns',2)
 ylabel('Data','Interpreter','latex','FontSize',13)
 xlabel('Time [s]','Interpreter','latex','FontSize',13)
 % Get handle to current axes.
@@ -647,13 +653,14 @@ figure(23)
 clf
 subplot(2,1,1)
 hold on
-plot(time_up(indices_of_irregularly_sampled_data),is_data,'g.','Markersize',13);
-plot(time',data,'r*','Markersize',13);
+h1 = plot(time_up(indices_of_irregularly_sampled_data),is_data,'g.','Markersize',13);
+h2 = plot(time',data,'r*','Markersize',13);
 plot([time; time],[-0.5 2.5],'b','Linewidth',1.2);
 grid on
 ylabel('Magnitude $[Unit]$','Interpreter','latex','FontSize',11)
-legend('Irregularly Sampled Data','Regularly Sampled Data',...
+legend([h1(1),h2(1)],'Irregularly Sampled Data','Regularly Sampled Data',...
     'Interpreter','latex','FontSize',11)
+% title('a','Interpreter','latex','FontSize',13)
 % Get handle to current axes.
 ax = gca;
 % Set x and y font sizes.
@@ -664,14 +671,15 @@ ylim([-1 4])
 
 subplot(2,1,2)
 hold on
-plot(time_up(indices_of_irregularly_sampled_data),1,'g.','Markersize',13);
-plot(time',weights,'r*','Markersize',13);
+h1 = plot(time_up(indices_of_irregularly_sampled_data),1,'g.','Markersize',13);
+h2 = plot(time',weights,'r*','Markersize',13);
 plot([time; time],[0 4],'b','Linewidth',1.2);
 grid on
 ylabel('Weights [No Units]','Interpreter','latex','FontSize',11)
 xlabel('Time $[s]$','Interpreter','latex','FontSize',11)
-legend('Irregularly Sampled Data','Regularly Sampled Data',...
+legend([h1(1),h2(1)],'Irregularly Sampled Data','Regularly Sampled Data',...
     'Interpreter','latex','FontSize',11)
+% title('b','Interpreter','latex','FontSize',13)
 % Get handle to current axes.
 ax = gca;
 % Set x and y font sizes.
