@@ -95,7 +95,7 @@ if 4 == nargin
 else
     if flag_do_debug
         fig = figure;
-        fig_for_debug = fig.Number;
+        fig_num = fig.Number;
         flag_do_plot = 1;
     end
 end
