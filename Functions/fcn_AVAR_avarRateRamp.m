@@ -5,22 +5,18 @@ function avar_rate_ramp = fcn_AVAR_avarRateRamp(rate_ramp_noise_coefficient,...
 %   coefficient.
 %
 % FORMAT:
-%
 %   avar_rate_ramp = fcn_AVAR_avarRateRamp(rate_ramp_noise_coefficient,...
 %                    list_of_correlation_time)
 %
 % INPUTS:
-%
 %   rate_ramp_noise_coefficient: Noise coefficient for rate ramp [unit/s^2].
 %   list_of_correlation_time: A M x 1 vector containing list of correlation time(s).
 %   varargin: figure number for debugging.
 %
 % OUTPUTS:
-%
 %   avar_rate_ramp: A M x 1 vector of AVAR of rate ramp.
 %
 % EXAMPLES:
-%
 %   See the script:
 %       script_test_fcn_AVAR_avarRateRamp.m for a full test suite.
 %
@@ -112,18 +108,13 @@ avar_rate_ramp = (rate_ramp_noise_coefficient^2/2)*(list_of_correlation_time.^2)
 if flag_do_plot
     figure(fig_num)
     clf
+    width = 540; height = 400; right = 100; bottom = 400;
+    set(gcf, 'position', [right, bottom, width, height])
     plot(list_of_correlation_time,avar_rate_ramp,'b','Linewidth',1.2)
     grid on
-    set(gca,'YScale','log')
-    set(gca,'XScale','log')
-    ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',13)
-    xlabel('Correlation Time $[s]$','Interpreter','latex','FontSize',13)
-    % Get handle to current axes.
-    ax = gca;
-    % Set x and y font sizes.
-    ax.XAxis.FontSize = 13;
-    ax.YAxis.FontSize = 13;
-    
+    set(gca,'YScale','log','XScale','log','FontSize',13)
+    ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',18)
+    xlabel('Correlation Time $[s]$','Interpreter','latex','FontSize',18)
 end
 
 if flag_do_debug

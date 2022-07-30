@@ -9,21 +9,17 @@ function random_walk_coefficient = fcn_AVAR_characterizeRandomWalk(avar,...
 % Measurement. 116. 10.1016/j.measurement.2017.09.012.
 % 
 % FORMAT:
-%
 %   random_walk_coefficient = fcn_AVAR_characterizeRandomWalk(avar,...
 %                             list_of_correlation_time)
 %
 % INPUTS:
-%
 %   avar: AVAR of the data.
 %   list_of_correlation_time: List of correlation time corresponding to 'avar' [s].
 %
 % OUTPUTS:
-%
 %   random_walk_coefficient: Noise coefficient for random walk [unit/sqrt(s)].
 %
 % EXAMPLES:
-%
 %   See the script:
 %       script_test_fcn_AVAR_characterizeRandomWalk.m for a full test suite.
 %

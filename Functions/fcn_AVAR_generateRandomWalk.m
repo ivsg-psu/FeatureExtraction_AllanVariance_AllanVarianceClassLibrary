@@ -8,25 +8,21 @@ function [random_walk,white_noise] = fcn_AVAR_generateRandomWalk(...
 %   in measurement rate.
 %
 % FORMAT:
-%
 %   [random_walk,white_noise] = fcn_AVAR_generateRandomWalk(...
 %                               random_walk_coefficient,...
 %                               sampling_frequency,number_of_time_steps)
 %
 % INPUTS:
-%
 %   random_walk_coefficient: Noise coefficient for random walk [unit/sqrt(s)].
 %   sampling_frequency: Sampling frequency of the output [Hz].
 %   number_of_time_steps: Desired length of output.
 %   varargin: figure number for debugging.
 %
 % OUTPUTS:
-%
 %   random_walk: A 'number_of_time_steps x 1' vector of random walk.
 %   white_noise: A 'number_of_time_steps x 1' vector of white noise.
 %
 % EXAMPLES:
-%
 %   See the script:
 %       script_test_fcn_AVAR_generateRandomWalk.m for a full test suite.
 %
@@ -71,10 +67,10 @@ if flag_check_inputs
         return;
     end
     try
-        fcn_AVAR_checkInputsToFunctions(sampling_frequency,'positive');
+        fcn_AVAR_checkInputsToFunctions(sampling_frequency,'positive integer');
     catch ME
         assert(strcmp(ME.message,...
-            'The sampling_frequency input must be a positive number'));
+            'The sampling_frequency input must be a positive integer'));
         fprintf(1, '%s\n\n', ME.message)
         return;
     end
@@ -142,18 +138,15 @@ if flag_do_plot
     
     figure(fig_num)
     clf
+    width = 540; height = 400; right = 100; bottom = 400;
+    set(gcf, 'position', [right, bottom, width, height])
     plot(time_vector,random_walk,'b','Linewidth',0.7)
     grid on
-    ylabel('Measurement $[Unit]$','Interpreter','latex','FontSize',13)
-    xlabel('Time $[s]$','Interpreter','latex','FontSize',13)
-    % Get handle to current axes.
-    ax = gca;
-    % Set x and y font sizes.
-    ax.XAxis.FontSize = 13;
-    ax.YAxis.FontSize = 13;
+    set(gca,'FontSize',13)
+    ylabel('Measurement $[Unit]$','Interpreter','latex','FontSize',18)
+    xlabel('Time $[s]$','Interpreter','latex','FontSize',18)
     xlim([time_vector(1) time_vector(end)])
     ylim([mag_lb-0.1*mag_range mag_ub+0.1*mag_range])
-    
 end
 
 if flag_do_debug

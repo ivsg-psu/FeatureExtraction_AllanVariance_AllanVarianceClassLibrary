@@ -8,26 +8,22 @@ function [bias_instability,random_walk] = fcn_AVAR_generateRateRandomWalk(...
 %   bias instability in measurement.
 %
 % FORMAT:
-%
 %   [bias_instability,random_walk] = fcn_AVAR_generateRateRandomWalk(...
 %                                    rate_random_walk_coefficient,...
 %                                    sampling_frequency,...
 %                                    number_of_time_steps)
 %
 % INPUTS:
-%
 %   rate_random_walk_coefficient: Noise coefficient for rate random walk [unit/s^(3/2)].
 %   sampling_frequency: Sampling frequency of the output [Hz].
 %   number_of_time_steps: Desired length of output.
 %   varargin: figure number for debugging.
 %
 % OUTPUTS:
-%
 %   bias_instability: A 'number_of_time_steps x 1' vector of bias instability.
 %   random_walk: A 'number_of_time_steps x 1' vector of random walk.
 %
 % EXAMPLES:
-%
 %   See the script:
 %       script_test_fcn_AVAR_generateRateRandomWalk.m for a full test suite.
 %
@@ -72,10 +68,10 @@ if flag_check_inputs
         return;
     end
     try
-        fcn_AVAR_checkInputsToFunctions(sampling_frequency,'positive');
+        fcn_AVAR_checkInputsToFunctions(sampling_frequency,'positive integer');
     catch ME
         assert(strcmp(ME.message,...
-            'The sampling_frequency input must be a positive number'));
+            'The sampling_frequency input must be a positive integer'));
         fprintf(1, '%s\n\n', ME.message)
         return;
     end
@@ -125,8 +121,7 @@ measurement_acceleration = normrnd(mean_white_noise,...
                                    number_of_time_steps,1);
 random_walk = cumsum([0; measurement_acceleration(1:number_of_time_steps-1)]...
                      *sampling_interval); % random walk
-bias_instability = cumsum([0; random_walk(1:number_of_time_steps-1)]...
-                          *sampling_interval); % bias instability
+bias_instability = cumsum(random_walk*sampling_interval); % bias instability
 
 %% Any debugging?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -147,15 +142,13 @@ if flag_do_plot
     
     figure(fig_num)
     clf
+    width = 540; height = 600; right = 100; bottom = 100;
+    set(gcf, 'position', [right, bottom, width, height])
     subplot(2,1,1)
     plot(time_vector,bias_instability,'b','Linewidth',1.2)
     grid on
-    ylabel('Measurement $[Unit]$','Interpreter','latex','FontSize',11)
-    % Get handle to current axes.
-    ax = gca;
-    % Set x and y font sizes.
-    ax.XAxis.FontSize = 11;
-    ax.YAxis.FontSize = 11;
+    set(gca,'FontSize',13)
+    ylabel('Measurement $[Unit]$','Interpreter','latex','FontSize',18)
     xlim([time_vector(1) time_vector(end)])
     ylim([mag_lb-0.1*mag_range mag_ub+0.1*mag_range])
     
@@ -165,16 +158,11 @@ if flag_do_plot
     subplot(2,1,2)
     plot(time_vector,random_walk,'b','Linewidth',0.7)
     grid on
-    ylabel('Measurement Rate $[Unit/s]$','Interpreter','latex','FontSize',11)
-    xlabel('Time $[s]$','Interpreter','latex','FontSize',11)
-    % Get handle to current axes.
-    ax = gca;
-    % Set x and y font sizes.
-    ax.XAxis.FontSize = 11;
-    ax.YAxis.FontSize = 11;
+    set(gca,'FontSize',13)
+    ylabel('Measurement Rate $[Unit/s]$','Interpreter','latex','FontSize',18)
+    xlabel('Time $[s]$','Interpreter','latex','FontSize',18)
     xlim([time_vector(1) time_vector(end)])
     ylim([mag_lb-0.1*mag_range mag_ub+0.1*mag_range])
-    
 end
 
 if flag_do_debug

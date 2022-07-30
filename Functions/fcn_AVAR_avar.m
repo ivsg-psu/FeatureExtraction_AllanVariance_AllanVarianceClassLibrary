@@ -6,23 +6,19 @@ function allan_variance = fcn_AVAR_avar(data,list_of_correlation_intervals,...
 %   algorithm.
 %
 % FORMAT:
-%
 %   allan_variance = fcn_AVAR_avar(data,list_of_correlation_intervals)
 %
 % INPUTS:
-%
 %   data: A N x 1 vector of data points.
 %   list_of_correlation_intervals: A M x 1 vector containing list of 
 %   correlation intervals.
 %   varargin: figure number for debugging.
 %
 % OUTPUTS:
-%
 %   allan_variance: A M x 1 vector containing allan varaince corresponding 
 %   to the correlation intervals.
 %
 % EXAMPLES:
-%
 %   See the script:
 %       script_test_fcn_AVAR_avar.m and 
 %       script_compare_fcn_AVAR_avar_with_allanvar.m 
@@ -137,19 +133,15 @@ if flag_do_plot
     figure_title = inputname(1);
     figure_title('_' == figure_title) = ' ';
     figure(fig_num)
+    clf
+    width = 540; height = 400; right = 100; bottom = 400;
+    set(gcf, 'position', [right, bottom, width, height])
     plot(list_of_correlation_intervals,allan_variance,'b','Linewidth',1.2)
     grid on
-    set(gca,'XScale','log')
-    set(gca,'YScale','log')
-    ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',13)
-    xlabel('Correlation Interval [Number of Samples]','Interpreter','latex','FontSize',13)
-    title(figure_title,'Interpreter','latex','FontSize',13)
-    % Get handle to current axes.
-    ax = gca;
-    % Set x and y font sizes.
-    ax.XAxis.FontSize = 13;
-    ax.YAxis.FontSize = 13;
-    
+    set(gca,'XScale','log','YScale','log','FontSize',13)
+    ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',18)
+    xlabel('Correlation Interval [Number of Samples]','Interpreter','latex','FontSize',18)
+    title(figure_title,'Interpreter','latex','FontSize',18)    
 end
 
 if flag_do_debug

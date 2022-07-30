@@ -9,21 +9,17 @@ function flicker_noise_coefficient = fcn_AVAR_characterizeFlicker(avar,...
 % Measurement. 116. 10.1016/j.measurement.2017.09.012.
 % 
 % FORMAT:
-%
 %   flicker_noise_coefficient = fcn_AVAR_characterizeRateRamp(avar,...
 %                               list_of_correlation_time)
 %
 % INPUTS:
-%
 %   avar: AVAR of the data.
 %   list_of_correlation_time: List of correlation time corresponding to 'avar' [s].
 %
 % OUTPUTS:
-%
 %   flicker_noise_coefficient: Noise coefficient for flicker.
 %
 % EXAMPLES:
-%
 %   See the script:
 %       script_test_fcn_AVAR_characterizeFlicker.m for a full test suite.
 %

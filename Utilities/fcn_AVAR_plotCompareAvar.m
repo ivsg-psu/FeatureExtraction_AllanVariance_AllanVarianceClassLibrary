@@ -6,12 +6,10 @@ function fcn_AVAR_plotCompareAvar(name_method1,avar_method1,name_method2,...
 %   methods or AVAR of two different noise signals.
 %
 % FORMAT:
-%
 %   fcn_AVAR_plotCompareAvar(name_method1,avar_method1,name_method2,...
 %                            avar_method2,list_of_correlation_time)
 %
 % INPUTS:
-%
 %   name_method1: Name of the signal or Name of the method to compute AVAR.
 %   avar_method1: A M x 1 vector of AVAR evaluated at correlation time in
 %   'list_of_correlation_time'.
@@ -23,7 +21,6 @@ function fcn_AVAR_plotCompareAvar(name_method1,avar_method1,name_method2,...
 %   varargin: figure number.
 %
 % OUTPUTS:
-%
 %   A plot to compare two AVAR curves.
 %
 % This function was written on 2021_05_26 by Satya Prasad
@@ -112,19 +109,15 @@ end
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 figure(fig_num)
 clf
+width = 540; height = 400; right = 100; bottom = 400;
+set(gcf, 'position', [right, bottom, width, height])
 plot(list_of_correlation_time,avar_method1,'b','Linewidth',1.2)
 hold on
-plot(list_of_correlation_time,avar_method2,'r','Linewidth',1.2)
+plot(list_of_correlation_time,avar_method2,'r--','Linewidth',1.2)
 grid on
-set(gca,'XScale','log')
-set(gca,'YScale','log')
-ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',13)
-xlabel('Correlation Time $[s]$','Interpreter','latex','FontSize',13)
+set(gca,'XScale','log','YScale','log','FontSize',13)
+ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',18)
+xlabel('Correlation Time $[s]$','Interpreter','latex','FontSize',18)
 legend(name_method1,name_method2,'Location','best','Interpreter','latex','FontSize',13)
-% Get handle to current axes.
-ax = gca;
-% Set x and y font sizes.
-ax.XAxis.FontSize = 13;
-ax.YAxis.FontSize = 13;
 
 end

@@ -9,7 +9,6 @@ function [bias_instability,flicker_noise] = fcn_AVAR_generateFlicker(...
 %   bias instability in measurement.
 %
 % FORMAT:
-%
 %   [bias_instability,flicker_noise] = fcn_AVAR_generateFlicker(...
 %                                      flicker_noise_coefficient,...
 %                                      flicker_frequency,...
@@ -17,7 +16,6 @@ function [bias_instability,flicker_noise] = fcn_AVAR_generateFlicker(...
 %                                      number_of_time_steps)
 %
 % INPUTS:
-%
 %   flicker_noise_coefficient: Noise coefficient for flicker [unit/s].
 %   flicker_frequency: Flicker frequency [Hz].
 %   sampling_frequency: Sampling frequency of the output [Hz].
@@ -25,12 +23,10 @@ function [bias_instability,flicker_noise] = fcn_AVAR_generateFlicker(...
 %   varargin: figure number for debugging.
 %
 % OUTPUTS:
-%
 %   bias_instability: A 'number_of_time_steps x 1' vector of bias instability.
 %   flicker_noise: A 'number_of_time_steps x 1' vector of flicker noise.
 %
 % EXAMPLES:
-%
 %   See the script:
 %       script_test_fcn_AVAR_generateFlicker.m for a full test suite.
 %
@@ -83,10 +79,10 @@ if flag_check_inputs
         return;
     end
     try
-        fcn_AVAR_checkInputsToFunctions(sampling_frequency,'positive');
+        fcn_AVAR_checkInputsToFunctions(sampling_frequency,'positive integer');
     catch ME
         assert(strcmp(ME.message,...
-            'The sampling_frequency input must be a positive number'));
+            'The sampling_frequency input must be a positive integer'));
         fprintf(1, '%s\n\n', ME.message)
         return;
     end
@@ -135,10 +131,11 @@ variance_white_noise   = power_spectral_density; % variance of white noise
 sampling_interval      = 1/sampling_frequency; % [seconds]
 
 %% Noise generation: Flicker Noise
+% IIR filter coefficients
 a_vector = zeros(number_of_terms,1);
 for k = 1:number_of_terms
     if 1 == k
-        a_vector(k) = (k-1-alpha/2)*(1/k); % a_1
+        a_vector(k) = (k-1-alpha/2)*(1/k); % a_1 with assumption a_0 = 1;
     else
         a_vector(k) = (k-1-alpha/2)*(a_vector(k-1)/k); % a_2, a_3, ....
     end
@@ -176,15 +173,13 @@ if flag_do_plot
     
     figure(fig_num)
     clf
+    width = 540; height = 600; right = 100; bottom = 100;
+    set(gcf, 'position', [right, bottom, width, height])
     subplot(2,1,1)
     plot(time_vector,bias_instability,'b','Linewidth',1.2)
     grid on
-    ylabel('Measurement $[Unit]$','Interpreter','latex','FontSize',11)
-    % Get handle to current axes.
-    ax = gca;
-    % Set x and y font sizes.
-    ax.XAxis.FontSize = 11;
-    ax.YAxis.FontSize = 11;
+    set(gca,'FontSize',13)
+    ylabel('Measurement $[Unit]$','Interpreter','latex','FontSize',18)
     xlim([time_vector(1) time_vector(end)])
     ylim([mag_lb-0.1*mag_range mag_ub+0.1*mag_range])
     
@@ -192,18 +187,13 @@ if flag_do_plot
     mag_ub = max(flicker_noise);
     mag_range = mag_ub-mag_lb;
     subplot(2,1,2)
-    plot(time_vector,flicker_noise,'b','Linewidth',1.2)
+    plot(time_vector,flicker_noise,'b','Linewidth',0.7)
     grid on
-    ylabel('Measurement Rate $[Unit/s]$','Interpreter','latex','FontSize',11)
-    xlabel('Time $[s]$','Interpreter','latex','FontSize',11)
-    % Get handle to current axes.
-    ax = gca;
-    % Set x and y font sizes.
-    ax.XAxis.FontSize = 11;
-    ax.YAxis.FontSize = 11;
+    set(gca,'FontSize',13)
+    ylabel('Measurement Rate $[Unit/s]$','Interpreter','latex','FontSize',18)
+    xlabel('Time $[s]$','Interpreter','latex','FontSize',18)
     xlim([time_vector(1) time_vector(end)])
-    ylim([mag_lb-0.1*mag_range mag_ub+0.1*mag_range])
-    
+    ylim([mag_lb-0.1*mag_range mag_ub+0.1*mag_range]) 
 end
 
 if flag_do_debug

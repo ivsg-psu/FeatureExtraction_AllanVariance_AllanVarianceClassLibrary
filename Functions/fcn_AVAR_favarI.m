@@ -8,11 +8,9 @@ function [allan_variance,total_weights] = fcn_AVAR_favarI(data,weights,...
 %   along correlation intervals.
 %
 % FORMAT:
-%
 %   allan_variance = fcn_AVAR_favarI(data,weights,list_of_correlation_intervals)
 %
 % INPUTS:
-%
 %   data: A Nx1 vector of data points. It contains weighted average of data
 %   in a sampling interval.
 %   weights: A Nx1 vector containing weights for the data.
@@ -22,14 +20,12 @@ function [allan_variance,total_weights] = fcn_AVAR_favarI(data,weights,...
 %   varargin: figure number for debugging.
 %
 % OUTPUTS:
-%
 %   allan_variance: A Mx1 vector containing allan varaince corresponding to 
 %   the correlation intervals.
 %   total_weights: A Mx1 vector containing total weights or the
 %   denominator in the allan variance calculation.
 %
 % EXAMPLES:
-%
 %   See the script:
 %       script_test_fcn_AVAR_favarI and 
 %       script_compare_fcn_AVAR_favarI_with_fcn_AVAR_avarI.m for a full test suite.
@@ -105,7 +101,7 @@ else
 end
 
 p = floor(log2(numel(data)-1));
-if 2^p+1 ~= numel(data)
+if 2^p+1 ~= numel(data) || 2^p+1 ~= numel(weights)
     data = data(1:2^p+1);
     weights = weights(1:2^p+1);
     list_of_correlation_intervals = 2.^(1:p-1)';
@@ -178,14 +174,15 @@ if flag_do_plot
     figure_title = inputname(1);
     figure_title('_' == figure_title) = ' ';
     figure(fig_num)
+    clf
+    width = 540; height = 400; right = 100; bottom = 400;
+    set(gcf, 'position', [right, bottom, width, height])
     plot(list_of_correlation_intervals,allan_variance,'b','Linewidth',1.2)
     grid on
-    set(gca,'XScale','log')
-    set(gca,'YScale','log')
-    ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',13)
-    xlabel('Correlation Interval [Number of Samples]','Interpreter','latex','FontSize',13)
-    title(figure_title)
-    
+    set(gca,'XScale','log','YScale','log','FontSize',13)
+    ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',18)
+    xlabel('Correlation Interval [Number of Samples]','Interpreter','latex','FontSize',18)
+    title(figure_title,'Interpreter','latex','FontSize',18)
 end
 
 if flag_do_debug

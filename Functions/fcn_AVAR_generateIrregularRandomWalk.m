@@ -10,15 +10,14 @@ function [ireg_random_walk,ireg_time_vector,reg_random_walk] = ...
 %   A regularly sampled signal is at a frequency of
 %   'upsampling_factor*sampling_frequency'. Later it is downsampled both
 %   regularly and irregularly to a frequency of 'sampling_frequency'.
-% FORMAT:
 %
+% FORMAT:
 %   [ireg_random_walk,ireg_time_vector,reg_random_walk] = ...
 %       fcn_AVAR_generateIrregularRandomWalk(random_walk_coefficient,...
 %       sampling_frequency,number_of_time_steps,upsampling_factor,...
 %       ireg_time_vector)
 %
 % INPUTS:
-%
 %   random_walk_coefficient: Noise coefficient for random walk [unit/sqrt(s)].
 %   sampling_frequency: Target sampling frequency [Hz].
 %   number_of_time_steps: Desired length of output.
@@ -28,7 +27,6 @@ function [ireg_random_walk,ireg_time_vector,reg_random_walk] = ...
 %   varargin: figure number for debugging.
 %
 % OUTPUTS:
-%
 %   ireg_random_walk: A 'number_of_time_steps x 1' vector of irregularly 
 %   sampled random walk.
 %   ireg_time_vector: A 'number_of_time_steps x 1' vector of time 
@@ -37,7 +35,6 @@ function [ireg_random_walk,ireg_time_vector,reg_random_walk] = ...
 %   sampled random walk.
 %
 % EXAMPLES:
-%
 %   See the script:
 %       script_test_fcn_AVAR_generateIrregularRandomWalk.m for a full test suite.
 %
@@ -82,10 +79,10 @@ if flag_check_inputs
         return;
     end
     try
-        fcn_AVAR_checkInputsToFunctions(sampling_frequency,'positive');
+        fcn_AVAR_checkInputsToFunctions(sampling_frequency,'positive integer');
     catch ME
         assert(strcmp(ME.message,...
-            'The sampling_frequency input must be a positive number'));
+            'The sampling_frequency input must be a positive integer'));
         fprintf(1, '%s\n\n', ME.message)
         return;
     end
@@ -191,15 +188,13 @@ if flag_do_plot
     
     figure(fig_num)
     clf
+    width = 540; height = 400; right = 100; bottom = 400;
+    set(gcf, 'position', [right, bottom, width, height])
     plot(ireg_time_vector,ireg_random_walk,'g','Linewidth',0.7)
     grid on
-    ylabel('Measurement $[Unit]$','Interpreter','latex','FontSize',13)
-    xlabel('Time $[s]$','Interpreter','latex','FontSize',13)
-    % Get handle to current axes.
-    ax = gca;
-    % Set x and y font sizes.
-    ax.XAxis.FontSize = 13;
-    ax.YAxis.FontSize = 13;
+    set(gca,'FontSize',13)
+    ylabel('Measurement $[Unit]$','Interpreter','latex','FontSize',18)
+    xlabel('Time $[s]$','Interpreter','latex','FontSize',18)
     xlim([ireg_time_vector(1) ireg_time_vector(end)])
     ylim([mag_lb-0.1*mag_range mag_ub+0.1*mag_range])
     

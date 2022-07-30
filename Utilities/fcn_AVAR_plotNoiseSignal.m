@@ -3,17 +3,14 @@ function fcn_AVAR_plotNoiseSignal(noise_signal,time,varargin)
 %   This function plots noise signal
 %
 % FORMAT:
-%
 %   fcn_AVAR_plotNoiseSignal(noise_signal,time)
 %
 % INPUTS:
-%
 %   noise_signal: A N x 1 vector of data points.
 %   time: A N x 1 vector of time stamps corresponding to 'noise_signal'.
 %   varargin: figure number.
 %
 % OUTPUTS:
-%
 %   A plot of noise signal.
 %
 % This function was written on 2021_05_17 by Satya Prasad
@@ -82,15 +79,13 @@ mag_range = mag_ub-mag_lb;
 
 figure(fig_num)
 clf
+width = 540; height = 400; right = 100; bottom = 400;
+set(gcf, 'position', [right, bottom, width, height])
 plot(time,noise_signal,'b')
 grid on
-ylabel('Measurement $[Unit]$','Interpreter','latex','FontSize',13)
-xlabel('Time $[s]$','Interpreter','latex','FontSize',13)
-% Get handle to current axes.
-ax = gca;
-% Set x and y font sizes.
-ax.XAxis.FontSize = 13;
-ax.YAxis.FontSize = 13;
+set(gca,'FontSize',13)
+ylabel('Measurement $[Unit]$','Interpreter','latex','FontSize',18)
+xlabel('Time $[s]$','Interpreter','latex','FontSize',18)
 xlim([time(1) time(end)])
 ylim([mag_lb-0.1*mag_range mag_ub+0.1*mag_range])
 

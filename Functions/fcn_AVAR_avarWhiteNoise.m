@@ -5,22 +5,18 @@ function avar_white_noise = fcn_AVAR_avarWhiteNoise(power_spectral_density,...
 %   density.
 %
 % FORMAT:
-%
 %   avar_white_noise = fcn_AVAR_avarWhiteNoise(power_spectral_density,...
 %                      list_of_correlation_time)
 %
 % INPUTS:
-%
 %   power_spectral_density: Power spectral density of white noise [unit^2 s].
 %   list_of_correlation_time: A M x 1 vector containing list of correlation time(s).
 %   varargin: figure number for debugging.
 %
 % OUTPUTS:
-%
 %   avar_white_noise: A M x 1 vector of AVAR of white noise.
 %
 % EXAMPLES:
-%
 %   See the script:
 %       script_test_fcn_AVAR_avarWhiteNoise.m for a full test suite.
 %
@@ -112,18 +108,13 @@ avar_white_noise = power_spectral_density./list_of_correlation_time;
 if flag_do_plot
     figure(fig_num)
     clf
+    width = 540; height = 400; right = 100; bottom = 400;
+    set(gcf, 'position', [right, bottom, width, height])
     plot(list_of_correlation_time,avar_white_noise,'b','Linewidth',1.2)
     grid on
-    set(gca,'XScale','log')
-    set(gca,'YScale','log')
-    ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',13)
-    xlabel('Correlation Time $[s]$','Interpreter','latex','FontSize',13)
-    % Get handle to current axes.
-    ax = gca;
-    % Set x and y font sizes.
-    ax.XAxis.FontSize = 13;
-    ax.YAxis.FontSize = 13;
-    
+    set(gca,'XScale','log','YScale','log','FontSize',13)
+    ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',18)
+    xlabel('Correlation Time $[s]$','Interpreter','latex','FontSize',18)
 end
 
 if flag_do_debug

@@ -4,21 +4,17 @@ function power_spectral_density = fcn_AVAR_characterizeWhiteNoise(avar,...
 %   This function characterizes white noise from AVAR of the data.
 %
 % FORMAT:
-%
 %   power_spectral_density = fcn_AVAR_characterizeRandomWalk(avar,...
 %                            list_of_correlation_time)
 %
 % INPUTS:
-%
 %   avar: AVAR of the data.
 %   list_of_correlation_time: List of correlation time corresponding to 'avar' [s].
 %
 % OUTPUTS:
-%
 %   power_spectral_density: Power spectral density of white noise [unit^2 s].
 %
 % EXAMPLES:
-%
 %   See the script:
 %       script_test_fcn_AVAR_characterizeWhiteNoise.m for a full test suite.
 %
