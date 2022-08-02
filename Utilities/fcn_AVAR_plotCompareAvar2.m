@@ -110,7 +110,7 @@ end
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 figure(fig_num)
 clf
-width = 540; height = 550; right = 100; bottom = -100;
+width = 540; height = 600; right = 100; bottom = 100;
 set(gcf, 'position', [right, bottom, width, height])
 subplot(2,1,1)
 plot(list_of_correlation_time,avar_method1,'r.','Markersize',13)
@@ -118,14 +118,14 @@ hold on
 plot(list_of_correlation_time,avar_method2,'bo','Markersize',13)
 grid on
 set(gca,'XScale','log','YScale','log','FontSize',13)
-ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',13)
+ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',18)
 legend(name_method1,name_method2,'Location','best','Interpreter','latex','FontSize',13)
 
 subplot(2,1,2)
 plot(list_of_correlation_time,abs(avar_method1-avar_method2),'r','Linewidth',1.2)
 grid on
 set(gca,'XScale','log','FontSize',13)
-ylabel('Absolute Error $[Unit^2]$','Interpreter','latex','FontSize',13)
+ylabel('Absolute Error $[Unit^2]$','Interpreter','latex','FontSize',18)
 xlabel('Correlation Time $[s]$','Interpreter','latex','FontSize',18)
 
 end

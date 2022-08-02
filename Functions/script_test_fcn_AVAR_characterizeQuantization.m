@@ -11,7 +11,7 @@ close all
 clc
 
 %% Add path to dependencies
-addpath('../Utilities');
+addpath('../Utilities')
 
 %% Intialization
 rng('default') % set random seeds

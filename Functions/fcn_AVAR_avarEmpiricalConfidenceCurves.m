@@ -139,55 +139,14 @@ end
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % number of data points in the INPUT data
 number_of_datapoints            = numel(data);
-% number of correlation intervals
-number_of_correlation_intervals = numel(list_of_correlation_intervals);
 
-vector_of_means = data(1:number_of_datapoints-1); % intialize vector of means with the data
-length_of_vector_of_means = numel(vector_of_means); % length of vector_of_means
+% Estimate allan variance
+allan_variance = fcn_AVAR_favar(data,list_of_correlation_intervals);
 
-% initialize variable to store allan variance
-allan_variance = nan(number_of_correlation_intervals, 1);
-for i = 1:number_of_correlation_intervals  % loop over the list of correlation_intervals
-    correlation_interval = list_of_correlation_intervals(i); % correlation_interval
-    
-    % Recurring step
-    vector_of_means = 0.5*(vector_of_means(1:(length_of_vector_of_means-correlation_interval/2))+...
-                           vector_of_means((1+correlation_interval/2):length_of_vector_of_means));
-    length_of_vector_of_means = numel(vector_of_means); % length of vector_of_means
-    
-    vector_of_means_front = vector_of_means((1+correlation_interval):length_of_vector_of_means);
-    vector_of_means_back  = vector_of_means(1:(length_of_vector_of_means-correlation_interval));
-    
-    allan_variance_sum = sum((vector_of_means_front-vector_of_means_back).^2);
-    
-    % write Allan Variance to the output
-    allan_variance(i) = 0.5*allan_variance_sum/...
-                        (number_of_datapoints-2*correlation_interval);
-end % END: For loop over correlation_intervals
+% calculate degrees of freedom of the estimator using empirical equation
+dof_empirical = fcn_AVAR_empiricalDOFofAVARofNoise(list_of_correlation_intervals,...
+                number_of_datapoints,noise_type);
 
-if strcmp(noise_type,'wn')
-    % calculate degrees of freedom of the estimator using empirical equation
-    % (white noise)
-    dof_empirical = (3*(number_of_datapoints-1)./(2*list_of_correlation_intervals)-...
-                     2*(number_of_datapoints-2)/number_of_datapoints).*...
-                    (4*list_of_correlation_intervals.^2)./(4*list_of_correlation_intervals.^2+5);
-elseif strcmp(noise_type,'rw')
-    % calculate degrees of freedom of the estimator using empirial equation
-    % (random walk)
-    dof_empirical = ((number_of_datapoints-2)./list_of_correlation_intervals).*...
-                    (((number_of_datapoints-1)^2-...
-                      3*list_of_correlation_intervals*(number_of_datapoints-1)+...
-                      4*list_of_correlation_intervals.^2)/...
-                     (number_of_datapoints-3)^2);
-elseif strcmp(noise_type,'fn')
-    % calculate degrees of freedom of the estimator using empirial equation
-    % (flicker noise)
-    dof_empirical = (5*number_of_datapoints^2)./...
-                    (4*list_of_correlation_intervals.*...
-                     (number_of_datapoints+3*list_of_correlation_intervals));
-    dof_empirical(1==list_of_correlation_intervals) = ...
-        2*(number_of_datapoints-2)/(2.3*number_of_datapoints-4.9);
-end
 chi1_squared = icdf('Chisquare',0.5*(1-confidence_coefficient),dof_empirical);
 chi2_squared = icdf('Chisquare',0.5*(1+confidence_coefficient),dof_empirical);
 
@@ -209,22 +168,17 @@ upper_confidence_curve = (dof_empirical.*allan_variance)./chi1_squared;
 if flag_do_plot
     figure(fig_num)
     clf
+    width = 540; height = 400; right = 100; bottom = 400;
+    set(gcf, 'position', [right, bottom, width, height])
     plot(list_of_correlation_intervals,allan_variance,'r','Linewidth',1.2)
     hold on
     plot(list_of_correlation_intervals,lower_confidence_curve,'g--','Linewidth',1.2)
-    plot(list_of_correlation_intervals,upper_confidence_curve,'g-.','Linewidth',1.2)
+    plot(list_of_correlation_intervals,upper_confidence_curve,'c-.','Linewidth',1.2)
     grid on
-    set(gca,'XScale','log')
-    set(gca,'YScale','log')
-    ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',13)
-    xlabel('Correlation Interval [Number of Samples]','Interpreter','latex','FontSize',13)
+    set(gca,'XScale','log','YScale','log','FontSize',13)
+    ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',18)
+    xlabel('Correlation Interval [Number of Samples]','Interpreter','latex','FontSize',17)
     legend('Estimated AVAR','Lower Bound','Upper Bound','Interpreter','latex','FontSize',13)
-    % Get handle to current axes.
-    ax = gca;
-    % Set x and y font sizes.
-    ax.XAxis.FontSize = 13;
-    ax.YAxis.FontSize = 13;
-    
 end
 
 if flag_do_debug

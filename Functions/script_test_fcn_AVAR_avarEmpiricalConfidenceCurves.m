@@ -41,25 +41,7 @@ random_walk = random_walk(number_of_time_steps-2^p:number_of_time_steps);
 fcn_AVAR_avarEmpiricalConfidenceCurves(random_walk, list_of_correlation_intervals, ...
                                        confidence_coefficient, noise_type, 12346);
 
-%% Example 3: Rate Random Walk
-% rate_random_walk_coefficient = 0.0001; % [unit/s^(3/2)]
-% sampling_frequency           = 20; % [Hz]
-% 
-% [~,rate_random_walk] = fcn_AVAR_generateRateRandomWalk(rate_random_walk_coefficient, ...
-%     sampling_frequency, number_of_time_steps);
-% rate_random_walk = rate_random_walk(number_of_time_steps-2^p:number_of_time_steps);
-% fcn_AVAR_favar(rate_random_walk, list_of_correlation_intervals, 12347);
-% 
-% %% Example 4: Rate Ramp
-% rate_ramp_noise_coefficient = 1e-08; % [unit/s^2]
-% sampling_frequency          = 20; % [Hz]
-% 
-% [~,rate_ramp] = fcn_AVAR_generateRateRamp(rate_ramp_noise_coefficient, ...
-%     sampling_frequency, number_of_time_steps);
-% rate_ramp = rate_ramp(number_of_time_steps-2^p:number_of_time_steps);
-% fcn_AVAR_favar(rate_ramp, list_of_correlation_intervals, 12348);
-
-%% Example 5: Flicker
+%% Example 3: Flicker
 flicker_noise_coefficient = 0.0224; % [unit/s]
 flicker_frequency         = 0.01; % [Hz]
 sampling_frequency        = 20; % [Hz]

@@ -73,7 +73,7 @@ max_independent_variable = (number_of_time_steps-1)/sampling_frequency;
     ireg_time_vector, 1/sampling_frequency, min_independent_variable, ...
     max_independent_variable);
 data = [data; 1];
-fcn_AVAR_favarI(data, weights, list_of_correlation_intervals, 12345); % calculate allan variance of irregularly sampled data using FAVAR
+fcn_AVAR_favarI(data, weights, list_of_correlation_intervals, 12347); % calculate allan variance of irregularly sampled data using FAVAR
 
 %% Example 4: Error in 'weights'
 power_spectral_density = 0.0025; % PSD of white noise [unit^2 s]
@@ -92,7 +92,7 @@ max_independent_variable = (number_of_time_steps-1)/sampling_frequency;
     ireg_time_vector, 1/sampling_frequency, min_independent_variable, ...
     max_independent_variable);
 weights = [weights; 1];
-fcn_AVAR_favarI(data, weights, list_of_correlation_intervals, 12345); % calculate allan variance of irregularly sampled data using FAVAR
+fcn_AVAR_favarI(data, weights, list_of_correlation_intervals, 12348); % calculate allan variance of irregularly sampled data using FAVAR
 
 %% Example 5: Error in 'list_of_correlation_intervals'
 power_spectral_density = 0.0025; % PSD of white noise [unit^2 s]
@@ -111,4 +111,4 @@ max_independent_variable = (number_of_time_steps-1)/sampling_frequency;
     ireg_time_vector, 1/sampling_frequency, min_independent_variable, ...
     max_independent_variable);
 list_of_correlation_intervals = [list_of_correlation_intervals; 100];
-fcn_AVAR_favarI(data, weights, list_of_correlation_intervals, 12345); % calculate allan variance of irregularly sampled data using FAVAR
+fcn_AVAR_favarI(data, weights, list_of_correlation_intervals, 12349); % calculate allan variance of irregularly sampled data using FAVAR
