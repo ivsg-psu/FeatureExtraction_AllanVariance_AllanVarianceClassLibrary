@@ -38,7 +38,7 @@ ireg_noise_signal = ireg_random_walk+ireg_white_noise; % random walk plus white 
 
 %% Calculation of possible correlation intervals
 p = floor(log2(horizon_size));
-list_of_correlation_intervals = 2.^(1:(p-1))'; % A vector of correlation interval(s)
+list_of_correlation_intervals = 2.^(0:(p-1))'; % A vector of correlation interval(s)
 list_of_correlation_time = list_of_correlation_intervals/sampling_frequency; % A vector of correlation time(s)
 
 %% Data Preprocessing into Intervals

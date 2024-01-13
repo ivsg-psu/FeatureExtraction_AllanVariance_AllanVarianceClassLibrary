@@ -93,36 +93,30 @@ if isempty(allan_variance)
     allan_variance = fcn_AVAR_favar(data, list_of_correlation_intervals); % Calculate allan variance
 else
     % Recurring Step
-    number_of_datapoints            = numel(data); % number of data points in the INPUT data
+    number_of_datapoints = numel(data); % number of data points in the INPUT data
     % number of correlation intervals
     number_of_correlation_intervals = numel(list_of_correlation_intervals);
     
-    vector_of_means = 0.5*(data(1:number_of_datapoints-2)+...
-                           data(2:number_of_datapoints-1));
-    length_of_vector_of_means = numel(vector_of_means);
-    
-    odd_vector_of_means  = vector_of_means(1:2:end);
-    even_vector_of_means = vector_of_means(length_of_vector_of_means:-2:2);
     for i = 1:number_of_correlation_intervals % loop over the list of correlation_intervals
         correlation_interval = list_of_correlation_intervals(i); % correlation_interval
         
-        if 2 == correlation_interval
-            add_mean_front = even_vector_of_means(1);
-            add_mean_back  = even_vector_of_means(2);
-            sub_mean_back  = odd_vector_of_means(1);
-            sub_mean_front = odd_vector_of_means(2);
+        if 1 == correlation_interval
+            sub_mean_back  = data(1);
+            sub_mean_front = data(2);
+            add_mean_front = data(end-1);
+            add_mean_back  = data(end-2);
         else
-            add_mean_front = 0.5*(add_mean_front+add_mean_back);
-            add_mean_back  = mean(even_vector_of_means(1+correlation_interval/2:correlation_interval));
             sub_mean_back  = 0.5*(sub_mean_front+sub_mean_back);
-            sub_mean_front = mean(odd_vector_of_means(1+correlation_interval/2:correlation_interval));
+            sub_mean_front = mean(data(1+correlation_interval:2*correlation_interval));
+            add_mean_front = 0.5*(add_mean_front+add_mean_back);
+            add_mean_back  = mean(data(end-2*correlation_interval:end-correlation_interval-1));
         end
         change_in_allan_variance = 0.5*((add_mean_front-add_mean_back)^2 - ...
                                         (sub_mean_front-sub_mean_back)^2)/ ...
                                         (number_of_datapoints-2*correlation_interval-1);
         
         allan_variance(i) = allan_variance(i)+change_in_allan_variance;
-    end % END: For loop over correlation_intervals
+    end % END: For loop over correlation_intervals  
 end
 dynamic_allan_variance = allan_variance;
 

@@ -36,7 +36,7 @@ noise_signal = random_walk+white_noise; % random walk plus white noise
 
 %% Calculation of possible correlation intervals
 p = floor(log2(horizon_size));
-list_of_correlation_intervals = 2.^(1:(p-2))'; % A vector of correlation intervals
+list_of_correlation_intervals = 2.^(0:(p-2))'; % A vector of correlation intervals
 list_of_correlation_time = list_of_correlation_intervals/sampling_frequency; % A vector of correlation time
 
 %% Dynamic Allan variance: D-FAVAR
@@ -69,7 +69,6 @@ clf
 plot(list_of_correlation_time, mean(abs(matrix_dfavar-matrix_davar)),...
     'b','Linewidth',1.2)
 grid on
-set(gca,'XScale','log')
-set(gca,'YScale','log')
+set(gca,'XScale','log','YScale','log')
 xlabel('Correlation Time $[s]$','Interpreter','latex','FontSize',13)
 ylabel('Mean Absolute Error $[Unit^2]$','Interpreter','latex','FontSize',13)

@@ -87,58 +87,25 @@ if isempty(allan_variance)
         list_of_correlation_intervals); % Calculate allan variance
 else
     % Recurring Step
-    number_of_datapoints            = numel(data); % number of data points in the INPUT data
     number_of_correlation_intervals = numel(list_of_correlation_intervals); % number of correlation intervals
     
-    vector_of_weights = weights(1:number_of_datapoints-2)+weights(2:number_of_datapoints-1);
-    temp_vector_of_weights = vector_of_weights; % store weights in a temporary variable to avoid division by zero
-    temp_vector_of_weights(0==vector_of_weights) = 1; % replace zero weights with one to avoid division by zero
-    
-    vector_of_sums = weights(1:number_of_datapoints-2).*data(1:number_of_datapoints-2)+...
-                     weights(2:number_of_datapoints-1).*data(2:number_of_datapoints-1);
-    
-    vector_of_means = vector_of_sums./temp_vector_of_weights;
-    length_of_vector_of_means = numel(vector_of_means);
-    
-    odd_vector_of_weights  = vector_of_weights(1:2:end);
-    odd_vector_of_means    = vector_of_means(1:2:end);
-    even_vector_of_weights = vector_of_weights(length_of_vector_of_means:-2:2);
-    even_vector_of_means   = vector_of_means(length_of_vector_of_means:-2:2);
     for i = 1:number_of_correlation_intervals
         % loop over the list of correlation_intervals
         correlation_interval = list_of_correlation_intervals(i); % correlation_interval
         
-        if 2 == correlation_interval
-            add_weight_front = even_vector_of_weights(1);
-            add_mean_front   = even_vector_of_means(1);
+        if 1 == correlation_interval
+            sub_weight_back = weights(1);
+            sub_mean_back   = data(1);
             
-            add_weight_back = even_vector_of_weights(2);
-            add_mean_back   = even_vector_of_means(2);
+            sub_weight_front = weights(2);
+            sub_mean_front   = data(2);
             
-            sub_weight_back = odd_vector_of_weights(1);
-            sub_mean_back   = odd_vector_of_means(1);
+            add_weight_front = weights(end-1);
+            add_mean_front   = data(end-1);
             
-            sub_weight_front = odd_vector_of_weights(2);
-            sub_mean_front   = odd_vector_of_means(2);
-            
+            add_weight_back = weights(end-2);
+            add_mean_back   = data(end-2);
         else
-            add_sum_front    = add_weight_front*add_mean_front+add_weight_back*add_mean_back;
-            add_weight_front = add_weight_front+add_weight_back;
-            if 0 ~= add_weight_front
-                add_mean_front = add_sum_front/add_weight_front;
-            else
-                add_mean_front = 0;
-            end
-            
-            add_sum_back    = sum(even_vector_of_weights(1+correlation_interval/2:correlation_interval).* ...
-                                  even_vector_of_means(1+correlation_interval/2:correlation_interval));
-            add_weight_back = sum(even_vector_of_weights(1+correlation_interval/2:correlation_interval));
-            if 0 ~= add_weight_back
-                add_mean_back = add_sum_back/add_weight_back;
-            else
-                add_mean_back = 0;
-            end
-            
             sub_sum_back    = sub_weight_front*sub_mean_front+sub_weight_back*sub_mean_back;
             sub_weight_back = sub_weight_front+sub_weight_back;
             if 0 ~= sub_weight_back
@@ -147,15 +114,31 @@ else
                 sub_mean_back = 0;
             end
             
-            sub_sum_front    = sum(odd_vector_of_weights(1+correlation_interval/2:correlation_interval).* ...
-                                   odd_vector_of_means(1+correlation_interval/2:correlation_interval));
-            sub_weight_front = sum(odd_vector_of_weights(1+correlation_interval/2:correlation_interval));
+            sub_sum_front    = sum(weights(1+correlation_interval:2*correlation_interval).* ...
+                                   data(1+correlation_interval:2*correlation_interval));
+            sub_weight_front = sum(weights(1+correlation_interval:2*correlation_interval));
             if 0 ~= sub_weight_front
                 sub_mean_front = sub_sum_front/sub_weight_front;
             else
                 sub_mean_front = 0;
             end
             
+            add_sum_front    = add_weight_front*add_mean_front+add_weight_back*add_mean_back;
+            add_weight_front = add_weight_front+add_weight_back;
+            if 0 ~= add_weight_front
+                add_mean_front = add_sum_front/add_weight_front;
+            else
+                add_mean_front = 0;
+            end
+            
+            add_sum_back    = sum(weights(end-2*correlation_interval:end-correlation_interval-1).* ...
+                                  data(end-2*correlation_interval:end-correlation_interval-1));
+            add_weight_back = sum(weights(end-2*correlation_interval:end-correlation_interval-1));
+            if 0 ~= add_weight_back
+                add_mean_back = add_sum_back/add_weight_back;
+            else
+                add_mean_back = 0;
+            end
         end
         total_weight = total_weights(i)-...
                        sub_weight_front*sub_weight_back+...
