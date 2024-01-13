@@ -30,7 +30,7 @@ number_of_time_steps = 20000;
 
 %% Allan variance: Rate Ramp
 p = floor(log2(number_of_time_steps));
-list_of_correlation_intervals = 2.^(1:(p-1))'; % A vector of correlation intervals
+list_of_correlation_intervals = 2.^(0:(p-1))'; % A vector of correlation intervals
 list_of_correlation_time = list_of_correlation_intervals/sampling_frequency; % A vector of correlation time
 
 avar = fcn_AVAR_avar(rate_ramp, list_of_correlation_intervals); % calculate allan variance

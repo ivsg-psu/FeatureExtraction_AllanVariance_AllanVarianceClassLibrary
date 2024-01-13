@@ -68,10 +68,10 @@ if flag_check_inputs
         return;
     end
     try
-        fcn_AVAR_checkInputsToFunctions(sampling_frequency,'positive integer');
+        fcn_AVAR_checkInputsToFunctions(sampling_frequency,'positive');
     catch ME
         assert(strcmp(ME.message,...
-            'The sampling_frequency input must be a positive integer'));
+            'The sampling_frequency input must be a positive number'));
         fprintf(1, '%s\n\n', ME.message)
         return;
     end
@@ -116,11 +116,9 @@ sampling_interval      = 1/sampling_frequency; % [seconds]
 %% Noise generation: Rate Random Walk
 mean_white_noise = 0; % default value
 % vector of measurement acceleration
-measurement_acceleration = normrnd(mean_white_noise,...
-                                   sqrt(variance_white_noise),...
-                                   number_of_time_steps,1);
-random_walk = cumsum([0; measurement_acceleration(1:number_of_time_steps-1)]...
-                     *sampling_interval); % random walk
+white_noise = normrnd(mean_white_noise,sqrt(variance_white_noise),...
+                      number_of_time_steps,1);
+random_walk = cumsum(white_noise*sampling_interval); % random walk
 bias_instability = cumsum(random_walk*sampling_interval); % bias instability
 
 %% Any debugging?

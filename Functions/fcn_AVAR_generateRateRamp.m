@@ -68,10 +68,10 @@ if flag_check_inputs
         return;
     end
     try
-        fcn_AVAR_checkInputsToFunctions(sampling_frequency,'positive integer');
+        fcn_AVAR_checkInputsToFunctions(sampling_frequency,'positive');
     catch ME
         assert(strcmp(ME.message,...
-            'The sampling_frequency input must be a positive integer'));
+            'The sampling_frequency input must be a positive number'));
         fprintf(1, '%s\n\n', ME.message)
         return;
     end

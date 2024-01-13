@@ -19,7 +19,7 @@ rng('default') % set random seeds
 number_of_time_steps = 16385;
 p = floor(log2(number_of_time_steps));
 number_of_time_steps = 2^p+1;
-list_of_correlation_intervals = 2.^(1:(p-1))'; % list of correlation intervals
+list_of_correlation_intervals = 2.^(0:(p-1))'; % list of correlation intervals
 
 %% Example 1: Regularly Sampled Random Walk
 random_walk_coefficient = 0.025; % [unit/sqrt(s)]

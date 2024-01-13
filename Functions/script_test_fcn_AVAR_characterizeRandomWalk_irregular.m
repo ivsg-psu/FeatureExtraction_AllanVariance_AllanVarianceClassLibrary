@@ -34,7 +34,7 @@ number_of_time_steps = 20000;
 
 %% Allan variance: Rate of Random Walk
 p = floor(log2(number_of_time_steps));
-list_of_correlation_intervals = 2.^(1:(p-1))'; % A vector of correlation intervals
+list_of_correlation_intervals = 2.^(0:(p-1))'; % A vector of correlation intervals
 list_of_correlation_time      = list_of_correlation_intervals/sampling_frequency;
 
 data_x = ireg_random_walk;

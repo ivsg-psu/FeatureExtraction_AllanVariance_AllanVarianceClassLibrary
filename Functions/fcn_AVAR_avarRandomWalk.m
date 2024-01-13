@@ -108,7 +108,7 @@ avar_random_walk = (random_walk_coefficient^2/3)*list_of_correlation_time;
 if flag_do_plot
     figure(fig_num)
     clf
-    width = 540; height = 400; right = 100; bottom = 400;
+    width = 540; height = 400; right = 100; bottom = 200;
     set(gcf, 'position', [right, bottom, width, height])
     plot(list_of_correlation_time,avar_random_walk,'b','Linewidth',1.2)
     grid on

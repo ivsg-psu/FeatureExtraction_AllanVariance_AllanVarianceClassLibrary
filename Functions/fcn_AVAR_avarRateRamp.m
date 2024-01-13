@@ -108,7 +108,7 @@ avar_rate_ramp = (rate_ramp_noise_coefficient^2/2)*(list_of_correlation_time.^2)
 if flag_do_plot
     figure(fig_num)
     clf
-    width = 540; height = 400; right = 100; bottom = 400;
+    width = 540; height = 400; right = 100; bottom = 200;
     set(gcf, 'position', [right, bottom, width, height])
     plot(list_of_correlation_time,avar_rate_ramp,'b','Linewidth',1.2)
     grid on

@@ -27,7 +27,7 @@ white_noise = fcn_AVAR_generateWhiteNoise(power_spectral_density, ...
 
 %% Allan variance: White Noise
 p = floor(log2(number_of_time_steps));
-list_of_correlation_intervals = 2.^(1:(p-2))'; % A vector of correlation intervals
+list_of_correlation_intervals = 2.^(0:(p-2))'; % A vector of correlation intervals
 list_of_correlation_time      = list_of_correlation_intervals/sampling_frequency; % A vector of correlation time
 
 avar = fcn_AVAR_avar(white_noise, list_of_correlation_intervals); % calculate allan variance

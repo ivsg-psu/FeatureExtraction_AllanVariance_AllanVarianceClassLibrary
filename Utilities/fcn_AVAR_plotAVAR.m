@@ -79,7 +79,7 @@ end
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 figure(fig_num)
 clf
-width = 540; height = 400; right = 100; bottom = 400;
+width = 540; height = 400; right = 100; bottom = 200;
 set(gcf, 'position', [right, bottom, width, height])
 plot(list_of_correlation_time,avar,'b','Linewidth',1.2)
 grid on
