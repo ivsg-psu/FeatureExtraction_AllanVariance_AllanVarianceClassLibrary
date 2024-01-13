@@ -70,7 +70,7 @@ if flag_check_inputs
         fcn_AVAR_checkInputsToFunctions(list_of_correlation_intervals,'favar interval');
     catch ME
         assert(strcmp(ME.message,...
-            'The list_of_correlation_intervals input must be a M x 1 vector of increasing numbers of form 2^p (p >= 1)'));
+            'The list_of_correlation_intervals input must be a M x 1 vector of increasing numbers of form 2^p (p >= 0)'));
         fprintf(1, '%s\n\n', ME.message)
         return;
     end
@@ -91,7 +91,7 @@ end
 p = floor(log2(numel(data)-1));
 if 2^p+1 ~= numel(data)
     data = data(1:2^p+1);
-    list_of_correlation_intervals = 2.^(1:p-2)';
+    list_of_correlation_intervals = 2.^(0:p-2)';
     warning('Data is trimmed to the nearest power of 2 before estimating AVAR using FAVAR.')
 end
 %% Calculate Allan Variance using FAVAR
@@ -105,7 +105,7 @@ end
 % 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % number of data points in the INPUT data
-number_of_datapoints            = numel(data);
+number_of_datapoints = numel(data);
 % number of correlation intervals
 number_of_correlation_intervals = numel(list_of_correlation_intervals);
 
@@ -118,10 +118,11 @@ for i = 1:number_of_correlation_intervals  % loop over the list of correlation_i
     correlation_interval = list_of_correlation_intervals(i); % correlation_interval
     
     % Recurring step
-    vector_of_means = 0.5*(vector_of_means(1:(length_of_vector_of_means-correlation_interval/2))+...
-                           vector_of_means((1+correlation_interval/2):length_of_vector_of_means));
-    length_of_vector_of_means = numel(vector_of_means); % length of vector_of_means
-    
+    if 1~=correlation_interval
+        vector_of_means = 0.5*(vector_of_means(1:(length_of_vector_of_means-correlation_interval/2))+...
+                               vector_of_means((1+correlation_interval/2):length_of_vector_of_means));
+        length_of_vector_of_means = numel(vector_of_means); % length of vector_of_means
+    end
     vector_of_means_front = vector_of_means((1+correlation_interval):length_of_vector_of_means);
     vector_of_means_back  = vector_of_means(1:(length_of_vector_of_means-correlation_interval));
     
@@ -148,7 +149,7 @@ if flag_do_plot
     figure_title('_' == figure_title) = ' ';
     figure(fig_num)
     clf
-    width = 540; height = 400; right = 100; bottom = 400;
+    width = 540; height = 400; right = 100; bottom = 200;
     set(gcf, 'position', [right, bottom, width, height])
     plot(list_of_correlation_intervals,allan_variance,'b','Linewidth',1.2)
     grid on

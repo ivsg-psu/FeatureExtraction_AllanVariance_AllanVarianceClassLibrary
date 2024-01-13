@@ -1,6 +1,6 @@
 function allan_variance = fcn_AVAR_avar(data,list_of_correlation_intervals,...
                           varargin)
-% fcn_AVAR_avar
+%% fcn_AVAR_avar
 %   This function computes allan variance of regularly sampled data over 
 %   correlation interval in 'list_of_correlation_intervals'. It uses normal 
 %   algorithm.
@@ -15,7 +15,7 @@ function allan_variance = fcn_AVAR_avar(data,list_of_correlation_intervals,...
 %   varargin: figure number for debugging.
 %
 % OUTPUTS:
-%   allan_variance: A M x 1 vector containing allan varaince corresponding 
+%   allan_variance: A M x 1 vector containing allan variance corresponding 
 %   to the correlation intervals.
 %
 % EXAMPLES:
@@ -134,7 +134,7 @@ if flag_do_plot
     figure_title('_' == figure_title) = ' ';
     figure(fig_num)
     clf
-    width = 540; height = 400; right = 100; bottom = 400;
+    width = 540; height = 400; right = 100; bottom = 200;
     set(gcf, 'position', [right, bottom, width, height])
     plot(list_of_correlation_intervals,allan_variance,'b','Linewidth',1.2)
     grid on

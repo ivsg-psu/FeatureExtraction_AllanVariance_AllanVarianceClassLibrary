@@ -35,7 +35,7 @@ noise_signal = random_walk+white_noise; % random walk plus white noise
 
 %% Calculation of possible correlation intervals
 p = floor(log2(number_of_time_steps));
-list_of_correlation_intervals = 2.^(1:(p-2))'; % list of correlation intervals
+list_of_correlation_intervals = 2.^(0:(p-2))'; % list of correlation intervals
 list_of_correlation_time      = list_of_correlation_intervals/sampling_frequency; % list of correlation time
 
 %% Allan variance: Compare Classical and MATLAB algorithm
