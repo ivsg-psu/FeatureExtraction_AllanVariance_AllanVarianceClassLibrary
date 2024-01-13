@@ -10,7 +10,6 @@ function optimal_interval = fcn_AVAR_optimalCorrelationIntervalUsingAVAR(...
 %   minimized.
 %
 % FORMAT:
-%
 %   optimal_interval = fcn_AVAR_optimalCorrelationIntervalUsingAVAR(...
 %                      allan_variance,list_of_correlation_intervals)
 %
@@ -22,12 +21,10 @@ function optimal_interval = fcn_AVAR_optimalCorrelationIntervalUsingAVAR(...
 %   varargin: figure number for debugging.
 %
 % OUTPUTS:
-%
 %   optimal_interval: An optimal interval/window length at which allan
 %   variance is minimized.
 %
 % EXAMPLES:
-%
 %   See the script:
 %       script_test_fcn_AVAR_optimalCorrelationIntervalUsingAVAR.m 
 %       for a full test suite.
@@ -108,16 +105,12 @@ end
 % increasing, the sign of derivative of AVAR curve is same as the sign of 
 % change in allan variance
 change_in_avar = diff(allan_variance);
-length_of_change_in_avar = numel(change_in_avar);
 
 % If there is a minimum/truss in AVAR curve, the sign of derivatives will
 % change across the minimum implies the product of successive derivatives
 % will have non-positive sign.
-product_of_succesive_derivatives = ...
-    change_in_avar(1:length_of_change_in_avar-1).*...
-    change_in_avar(2:length_of_change_in_avar); 
-list_of_optimal_intervals = list_of_correlation_intervals(...
-    [false; (0>=product_of_succesive_derivatives)]);
+target_indices = (0>change_in_avar(1:end-1)) & (0<change_in_avar(2:end));
+list_of_optimal_intervals = list_of_correlation_intervals([false; target_indices]);
 
 % Optimal interval will be the minimum interval where the sign of 
 % derivative of the AVAR curve changes
@@ -143,21 +136,16 @@ end
 if flag_do_plot
     figure(fig_num)
     clf
+    width = 540; height = 400; right = 100; bottom = 200;
+    set(gcf, 'position', [right, bottom, width, height])
     hold on
     plot(list_of_correlation_intervals,allan_variance,'b','Linewidth',1.2)
     xline(optimal_interval,'r','Linewidth',1.2);
     grid on
-    set(gca,'XScale','log')
-    set(gca,'YScale','log')
-    ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',13)
-    xlabel('Correlation Interval [Number of Samples]','Interpreter','latex','FontSize',13)
-    legend('AVAR Curve', 'Optimal Interval','Interpreter','latex','FontSize',13)
-    % Get handle to current axes.
-    ax = gca;
-    % Set x and y font sizes.
-    ax.XAxis.FontSize = 13;
-    ax.YAxis.FontSize = 13;
-    
+    set(gca,'XScale','log','YScale','log','FontSize',13)
+    ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',18)
+    xlabel('Correlation Interval [Number of Samples]','Interpreter','latex','FontSize',17)
+    legend('AVAR Curve', 'Optimal Interval','Interpreter','latex','FontSize',13)    
 end
 
 if flag_do_debug

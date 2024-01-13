@@ -15,13 +15,13 @@ clc
 rng('default') % set random seeds
 
 %% Define constants and parameters
-random_walk_coefficient = 0.025; % [unit/sqrt(s)]
-power_spectral_density  = 0.0025; % PSD of white noise [unit^2 s]
+random_walk_coefficient = 0.05; % [unit/sqrt(s)]
+power_spectral_density  = 100*0.0025; % PSD of white noise [unit^2 s]
 sampling_frequency      = 20; % [Hz]
 upsampling_factor       = 25;
 ireg_time_vector        = NaN;
 
-number_of_time_steps = 65537;
+number_of_time_steps = 2^18+1;
 
 %% Noise generation: Random Walk+White Noise
 time_vector = (1/sampling_frequency)*(0:(number_of_time_steps-1))';
@@ -70,12 +70,27 @@ fcn_AVAR_optimalCorrelationIntervalUsingAVAR(reg_avar, ...
 reg_favar = fcn_AVAR_favar(reg_noise_signal, list_of_correlation_intervals); % calculate allan variance uisng FAVAR algorithm
 fcn_AVAR_optimalCorrelationIntervalUsingAVAR(reg_favar, ...
                    list_of_correlation_intervals, 12348);
+figure(01)
+clf
+width = 540; height = 400; right = 100; bottom = 100;
+set(gcf, 'position', [right, bottom, width, height])
+hold on
+grid on
+plot(list_of_correlation_intervals,sqrt(reg_favar),'m','Linewidth',1.2)
+set(gca,'xtick',[1e0 1e2 1e4 1e6],'XScale','log','YScale','log','FontSize',13)
+ylabel('Allan Deviation $[Unit]$','Interpreter','latex','FontSize',18)
+xlabel('Correlation Interval $[Number \: of \: Samples]$','Interpreter','latex','FontSize',18)
+ylim([1e-1 1e1])
+ax1 = gca;
+axes('Position',get(ax1,'Position'),'XAxisLocation','top',...
+     'xLim',ax1.XLim/sampling_frequency,'XScale','log','ytick',[],...
+     'xtick',[1e-1 1e1 1e3],'Color','none','Fontsize',13,'Box','off');
 
 %% Allan Variance: FAVAR Random Walk
 reg_favar = fcn_AVAR_favar(reg_random_walk, list_of_correlation_intervals); % calculate allan variance uisng FAVAR algorithm
 fcn_AVAR_optimalCorrelationIntervalUsingAVAR(reg_favar, ...
                    list_of_correlation_intervals, 12349);
-               
+
 %% Allan Variance: FAVAR White Noise
 reg_favar = fcn_AVAR_favar(reg_white_noise, list_of_correlation_intervals); % calculate allan variance uisng FAVAR algorithm
 fcn_AVAR_optimalCorrelationIntervalUsingAVAR(reg_favar, ...

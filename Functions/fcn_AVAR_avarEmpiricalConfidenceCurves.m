@@ -138,7 +138,7 @@ end
 % 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % number of data points in the INPUT data
-number_of_datapoints            = numel(data);
+number_of_datapoints = numel(data);
 
 % Estimate allan variance
 allan_variance = fcn_AVAR_favar(data,list_of_correlation_intervals);
@@ -168,12 +168,12 @@ upper_confidence_curve = (dof_empirical.*allan_variance)./chi1_squared;
 if flag_do_plot
     figure(fig_num)
     clf
-    width = 540; height = 400; right = 100; bottom = 400;
+    width = 540; height = 400; right = 100; bottom = 200;
     set(gcf, 'position', [right, bottom, width, height])
-    plot(list_of_correlation_intervals,allan_variance,'r','Linewidth',1.2)
+    plot(list_of_correlation_intervals,allan_variance,'b','Linewidth',1.2)
     hold on
-    plot(list_of_correlation_intervals,lower_confidence_curve,'g--','Linewidth',1.2)
-    plot(list_of_correlation_intervals,upper_confidence_curve,'c-.','Linewidth',1.2)
+    plot(list_of_correlation_intervals,lower_confidence_curve,'b--','Linewidth',1.2)
+    plot(list_of_correlation_intervals,upper_confidence_curve,'b-.','Linewidth',1.2)
     grid on
     set(gca,'XScale','log','YScale','log','FontSize',13)
     ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',18)

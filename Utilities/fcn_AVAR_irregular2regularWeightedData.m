@@ -7,14 +7,12 @@ function [output_data, output_weights] = ...
 %   weighted data.
 %
 % FORMAT:
-%
 %   [output_data, output_weights] = ...
 %       fcn_AVAR_irregular2regularWeightedData(dependent_variable, ...
 %       independent_variable, decimation, min_independent_variable, ...
 %       max_independent_variable)
 %
 % INPUTS:
-%
 %   dependent_variable: A Nx1 vector of dependent data points.
 %   For example: white noise
 %   independent_variable: A Nx1 vector of independent data points.
@@ -29,7 +27,6 @@ function [output_data, output_weights] = ...
 %   max_independent_variable = max(independent_variable);
 %
 % OUTPUTS:
-%
 %   output_data: A Px1 vector of averaged data. Usually P=N.
 %   output_weights: A Px1 vector of weights.
 %
