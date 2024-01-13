@@ -79,10 +79,10 @@ if flag_check_inputs
         return;
     end
     try
-        fcn_AVAR_checkInputsToFunctions(sampling_frequency,'positive integer');
+        fcn_AVAR_checkInputsToFunctions(sampling_frequency,'positive');
     catch ME
         assert(strcmp(ME.message,...
-            'The sampling_frequency input must be a positive integer'));
+            'The sampling_frequency input must be a positive number'));
         fprintf(1, '%s\n\n', ME.message)
         return;
     end
@@ -150,10 +150,9 @@ sampling_interval    = 1/actual_frequency; % [seconds]
 %% Noise generation: Random Walk
 mean_white_noise = 0; % default value
 % white noise in measurement rate
-measurement_rate = normrnd(mean_white_noise,sqrt(variance_white_noise),...
+white_noise = normrnd(mean_white_noise,sqrt(variance_white_noise),...
                            actual_number_of_time_steps,1);
-random_walk = cumsum([0; measurement_rate(1:actual_number_of_time_steps-1)]...
-                     *sampling_interval); % random walk
+random_walk = cumsum(white_noise*sampling_interval); % random walk
 
 if isnan(ireg_time_vector)
     indices_of_irregularly_sampled_data = ...
@@ -168,7 +167,7 @@ end
 % irregularly sampled random walk
 ireg_random_walk = random_walk(indices_of_irregularly_sampled_data);
 % regularly sampled random walk
-reg_random_walk = random_walk(1:upsampling_factor:actual_number_of_time_steps);
+reg_random_walk  = random_walk(1:upsampling_factor:actual_number_of_time_steps);
 
 %% Any debugging?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -188,7 +187,7 @@ if flag_do_plot
     
     figure(fig_num)
     clf
-    width = 540; height = 400; right = 100; bottom = 400;
+    width = 540; height = 400; right = 100; bottom = 200;
     set(gcf, 'position', [right, bottom, width, height])
     plot(ireg_time_vector,ireg_random_walk,'g','Linewidth',0.7)
     grid on

@@ -79,10 +79,10 @@ if flag_check_inputs
         return;
     end
     try
-        fcn_AVAR_checkInputsToFunctions(sampling_frequency,'positive integer');
+        fcn_AVAR_checkInputsToFunctions(sampling_frequency,'positive');
     catch ME
         assert(strcmp(ME.message,...
-            'The sampling_frequency input must be a positive integer'));
+            'The sampling_frequency input must be a positive number'));
         fprintf(1, '%s\n\n', ME.message)
         return;
     end
@@ -163,7 +163,7 @@ end
 % irregularly sampled white noise
 ireg_white_noise = white_noise(indices_of_irregularly_sampled_data);
 % regularly sampled white noise
-reg_white_noise = white_noise(1:upsampling_factor:actual_number_of_time_steps);
+reg_white_noise  = white_noise(1:upsampling_factor:actual_number_of_time_steps);
 
 %% Any debugging?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -183,7 +183,7 @@ if flag_do_plot
     
     figure(fig_num)
     clf
-    width = 540; height = 400; right = 100; bottom = 400;
+    width = 540; height = 400; right = 100; bottom = 200;
     set(gcf, 'position', [right, bottom, width, height])
     plot(ireg_time_vector,ireg_white_noise,'g')
     grid on

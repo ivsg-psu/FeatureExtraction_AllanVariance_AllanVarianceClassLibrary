@@ -62,10 +62,10 @@ if flag_check_inputs
         return;
     end
     try
-        fcn_AVAR_checkInputsToFunctions(sampling_frequency,'positive integer');
+        fcn_AVAR_checkInputsToFunctions(sampling_frequency,'positive');
     catch ME
         assert(strcmp(ME.message,...
-            'The sampling_frequency input must be a positive integer'));
+            'The sampling_frequency input must be a positive number'));
         fprintf(1, '%s\n\n', ME.message)
         return;
     end
@@ -129,7 +129,7 @@ if flag_do_plot
     
     figure(fig_num)
     clf
-    width = 540; height = 400; right = 100; bottom = 400;
+    width = 540; height = 400; right = 100; bottom = 200;
     set(gcf, 'position', [right, bottom, width, height])
     plot(time_vector,white_noise,'b')
     grid on
