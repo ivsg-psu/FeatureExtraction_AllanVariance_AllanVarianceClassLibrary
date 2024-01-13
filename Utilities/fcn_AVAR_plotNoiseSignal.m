@@ -79,7 +79,7 @@ mag_range = mag_ub-mag_lb;
 
 figure(fig_num)
 clf
-width = 540; height = 400; right = 100; bottom = 400;
+width = 540; height = 400; right = 100; bottom = 200;
 set(gcf, 'position', [right, bottom, width, height])
 plot(time,noise_signal,'b')
 grid on

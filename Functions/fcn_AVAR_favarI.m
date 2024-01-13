@@ -82,7 +82,7 @@ if flag_check_inputs
         fcn_AVAR_checkInputsToFunctions(list_of_correlation_intervals,'favar interval');
     catch ME
         assert(strcmp(ME.message,...
-            'The list_of_correlation_intervals input must be a M x 1 vector of increasing numbers of form 2^p (p >= 1)'));
+            'The list_of_correlation_intervals input must be a M x 1 vector of increasing numbers of form 2^p (p >= 0)'));
         fprintf(1, '%s\n\n', ME.message)
         return;
     end
@@ -100,11 +100,11 @@ else
     end
 end
 
-p = floor(log2(numel(data)-1));
+p = min(floor(log2(numel(data)-1)), floor(log2(numel(weights)-1)));
 if 2^p+1 ~= numel(data) || 2^p+1 ~= numel(weights)
     data = data(1:2^p+1);
     weights = weights(1:2^p+1);
-    list_of_correlation_intervals = 2.^(1:p-1)';
+    list_of_correlation_intervals = 2.^(0:p-2)';
     warning('Data and weights are trimmed to the nearest power of 2 before estimating AVAR using FAVAR.')
 end
 %% Calculate Allan Variance of irregularly sampled data using FAVAR
@@ -118,7 +118,7 @@ end
 % 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % number of data points in the INPUT data
-number_of_datapoints            = numel(data);
+number_of_datapoints = numel(data);
 % number of correlation intervals
 number_of_correlation_intervals = numel(list_of_correlation_intervals);
 
@@ -134,17 +134,19 @@ total_weights  = nan(number_of_correlation_intervals,1);
 for i = 1:number_of_correlation_intervals % loop over the list of correlation_intervals
     correlation_interval = list_of_correlation_intervals(i); % correlation_interval
     
-    vector_of_sums    = vector_of_weights(1:(length_of_vector_of_means-correlation_interval/2)).* ...
-                        vector_of_means(1:(length_of_vector_of_means-correlation_interval/2))+...
-                        vector_of_weights((1+correlation_interval/2):length_of_vector_of_means).* ...
-                        vector_of_means((1+correlation_interval/2):length_of_vector_of_means);
-    vector_of_weights = vector_of_weights(1:(length_of_vector_of_means-correlation_interval/2)) + ...
-                        vector_of_weights((1+correlation_interval/2):length_of_vector_of_means);
-    temp_vector_of_weights = vector_of_weights;
-    % zeros are replaced with one in the temporary varaible to avoid division by zero
-    temp_vector_of_weights(0==vector_of_weights) = 1;
-    vector_of_means   = vector_of_sums./temp_vector_of_weights; % Recurring step
-    length_of_vector_of_means = numel(vector_of_means); % length of vector_of_means
+    if 1~=correlation_interval
+        vector_of_sums    = vector_of_weights(1:(length_of_vector_of_means-correlation_interval/2)).* ...
+                            vector_of_means(1:(length_of_vector_of_means-correlation_interval/2))+...
+                            vector_of_weights((1+correlation_interval/2):length_of_vector_of_means).* ...
+                            vector_of_means((1+correlation_interval/2):length_of_vector_of_means);
+        vector_of_weights = vector_of_weights(1:(length_of_vector_of_means-correlation_interval/2)) + ...
+                            vector_of_weights((1+correlation_interval/2):length_of_vector_of_means);
+        temp_vector_of_weights = vector_of_weights;
+        % zeros are replaced with one in the temporary varaible to avoid division by zero
+        temp_vector_of_weights(0==vector_of_weights) = 1;
+        vector_of_means   = vector_of_sums./temp_vector_of_weights; % Recurring step
+        length_of_vector_of_means = numel(vector_of_means); % length of vector_of_means
+    end
     
     vector_of_weights_front = vector_of_weights((1+correlation_interval):length_of_vector_of_means);
     vector_of_means_front   = vector_of_means((1+correlation_interval):length_of_vector_of_means);
@@ -175,7 +177,7 @@ if flag_do_plot
     figure_title('_' == figure_title) = ' ';
     figure(fig_num)
     clf
-    width = 540; height = 400; right = 100; bottom = 400;
+    width = 540; height = 400; right = 100; bottom = 200;
     set(gcf, 'position', [right, bottom, width, height])
     plot(list_of_correlation_intervals,allan_variance,'b','Linewidth',1.2)
     grid on

@@ -40,7 +40,7 @@ ireg_noise_signal = ireg_random_walk+ireg_white_noise; % random walk plus white 
 
 %% Calculation of possible correlation intervals
 p = floor(log2(number_of_time_steps));
-list_of_correlation_intervals = 2.^(1:(p-1))'; % list of correlation intervals
+list_of_correlation_intervals = 2.^(0:(p-1))'; % list of correlation intervals
 list_of_correlation_time = list_of_correlation_intervals/sampling_frequency; % list of correlation time
 
 %% Allan variance: Compare AVAR-I with FAVAR-I

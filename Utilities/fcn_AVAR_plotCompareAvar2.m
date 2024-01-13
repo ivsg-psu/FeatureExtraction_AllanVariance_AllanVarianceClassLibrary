@@ -115,7 +115,7 @@ set(gcf, 'position', [right, bottom, width, height])
 subplot(2,1,1)
 plot(list_of_correlation_time,avar_method1,'r.','Markersize',13)
 hold on
-plot(list_of_correlation_time,avar_method2,'bo','Markersize',13)
+plot(list_of_correlation_time,avar_method2,'bo','Markersize',10)
 grid on
 set(gca,'XScale','log','YScale','log','FontSize',13)
 ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',18)

@@ -207,7 +207,7 @@ if flag_do_plot
     figure_title('_' == figure_title) = ' ';
     figure(fig_num)
     clf
-    width = 540; height = 400; right = 100; bottom = 400;
+    width = 540; height = 400; right = 100; bottom = 200;
     set(gcf, 'position', [right, bottom, width, height])
     plot(list_of_correlation_time,allan_variance,'b','Linewidth',1.2)
     grid on
