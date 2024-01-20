@@ -112,7 +112,7 @@ xline(sampling_interval*(avar_change_index-1),'r--','Linewidth',2);
 legend('Squared Error Curve','Actual Change Point','Detected Change Point',...
        'Interpreter','latex','FontSize',13,'Location','best')
 set(gca,'Position',axis_position,'Fontsize',13)
-ylabel('Squared Error $[Unit^4]$','Interpreter','latex','FontSize',18)
+ylabel('Squared AVAR Error $[Unit^4]$','Interpreter','latex','FontSize',18)
 xlabel('Change Point $[s]$','Interpreter','latex','FontSize',18)
 title('(c)','Interpreter','latex','FontSize',18)
 xlim([sampling_interval*(list_of_change_points(1)-1), ...
@@ -133,7 +133,7 @@ xline(sampling_interval*(avar_change_index-1),'r--','Linewidth',2);
 legend('Squared Error Curve','Actual Change Point','Detected Change Point',...
        'Interpreter','latex','FontSize',13,'Location','best')
 set(gca,'Position',axis_position,'Fontsize',13)
-ylabel('Squared Error $[Unit^4]$','Interpreter','latex','FontSize',18)
+ylabel('Squared AVAR Error $[Unit^4]$','Interpreter','latex','FontSize',18)
 xlabel('Change Point $[s]$','Interpreter','latex','FontSize',18)
 title('(a)','Interpreter','latex','FontSize',18)
 xlim([sampling_interval*(list_of_change_points(1)-1), ...

@@ -42,18 +42,31 @@ figure(01)
 clf
 width = 1501.8+12.5; height = 448; right = 100; bottom = 100;
 set(gcf, 'position', [right, bottom, width, height])
-subplot(1,3,1)
+subplot(2,3,1)
+axis_position = [85/width, 390/height, 415.6/width, 50/height];
+hold on
+grid on
+tempIndices = (lb_ratio_of_metric<1) & (1<ub_ratio_of_metric);
+tempVAR = list_of_correlation_intervals;
+tempVAR(tempIndices)  = 1;
+tempVAR(~tempIndices) = NaN;
+plot(list_of_correlation_intervals,tempVAR,'Color',[0.4660 0.6740 0.1880],'Linewidth',2.4)
+set(gca,'Position',axis_position,'yticklabel',[],'xtick',[1e0 1e2 1e4],'xticklabel',[],...
+    'XScale','log','FontSize',13)
+
+subplot(2,3,4)
 axis_position = [85/width, 70.515/height, 415.6/width, 307.32/height];
 hold on
 grid on
-plot(list_of_correlation_intervals,ratio_of_metric,'g','Linewidth',1.2)
-plot(list_of_correlation_intervals,lb_ratio_of_metric,'g--','Linewidth',1)
-plot(list_of_correlation_intervals,ub_ratio_of_metric,'g-.','Linewidth',1)
-yline(1,'k','Linewidth',1.2);
-legend_cell = cell(3,1);
-legend_cell{1} = 'I vs II: Ratio of AVAR';
-legend_cell{2} = ['I vs II: ' num2str(100*confidence_coefficient) '$\%$ LB'];
-legend_cell{3} = ['I vs II: ' num2str(100*confidence_coefficient) '$\%$ UB'];
+yline(1,'k','Linewidth',2);
+plot(list_of_correlation_intervals,ratio_of_metric,'Color',[0.4660 0.6740 0.1880],'Linewidth',1.2)
+plot(list_of_correlation_intervals,lb_ratio_of_metric,'--','Color',[0.4660 0.6740 0.1880],'Linewidth',1)
+plot(list_of_correlation_intervals,ub_ratio_of_metric,'-.','Color',[0.4660 0.6740 0.1880],'Linewidth',1)
+legend_cell = cell(4,1);
+legend_cell{1} = 'Reference';
+legend_cell{2} = 'I vs II: Ratio of AVAR';
+legend_cell{3} = ['I vs II: ' num2str(100*confidence_coefficient) '$\%$ LB'];
+legend_cell{4} = ['I vs II: ' num2str(100*confidence_coefficient) '$\%$ UB'];
 legend(legend_cell,'Location','best','Interpreter','latex','FontSize',13)
 set(gca,'Position',axis_position,'xtick',[1e0 1e2 1e4],'XScale','log',...
     'YScale','log','FontSize',13)
@@ -61,11 +74,6 @@ ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','Fontsize',18)
 xlabel('Correlation Interval $[Number \: of \: Samples]$','Interpreter','latex','FontSize',18)
 ylim([10^-1.5 10^1.2])
 ax1 = gca;
-axes('Position',axis_position,'XAxisLocation','top',...
-     'xLim',ax1.XLim*sampling_interval,'XScale','log','ytick',[],...
-     'xtick',[1e-1 1e1 1e3],'Color','none','Fontsize',13,'Box','off');
-ax2 = gca;
-xlabel(ax2,'Correlation Time $[s]$','Interpreter','latex','FontSize',18)
 title('(a)','Interpreter','latex','FontSize',18)
 
 %% Case-II: White noise is changing
@@ -85,29 +93,36 @@ test_signal_two = white_noise_two+random_walk_two;
     confidence_coefficient,'rw');
 
 %%% Plot the results
-subplot(1,3,2)
+subplot(2,3,2)
+axis_position = [(85+75+415.584)/width, 390/height, 415.6/width, 50/height];
+hold on
+grid on
+tempIndices = (lb_ratio_of_metric<1) & (1<ub_ratio_of_metric);
+tempVAR = list_of_correlation_intervals;
+tempVAR(tempIndices)  = 1;
+tempVAR(~tempIndices) = NaN;
+plot(list_of_correlation_intervals,tempVAR,'b','Linewidth',2.4)
+set(gca,'Position',axis_position,'yticklabel',[],'xtick',[1e0 1e2 1e4],'xticklabel',[],...
+    'XScale','log','xLim',ax1.XLim,'FontSize',13)
+
+subplot(2,3,5)
 axis_position = [(85+75+415.584)/width, 70.515/height, 415.6/width, 307.32/height];
 hold on
 grid on
+yline(1,'k','Linewidth',2);
 plot(list_of_correlation_intervals,ratio_of_metric,'b','Linewidth',1.2)
 plot(list_of_correlation_intervals,lb_ratio_of_metric,'b--','Linewidth',1)
 plot(list_of_correlation_intervals,ub_ratio_of_metric,'b-.','Linewidth',1)
-yline(1,'k','Linewidth',1.2);
-legend_cell = cell(3,1);
-legend_cell{1} = 'I vs III: Ratio of AVAR';
-legend_cell{2} = ['I vs III: ' num2str(100*confidence_coefficient) '$\%$ LB'];
-legend_cell{3} = ['I vs III: ' num2str(100*confidence_coefficient) '$\%$ UB'];
+legend_cell = cell(4,1);
+legend_cell{1} = 'Reference';
+legend_cell{2} = 'I vs III: Ratio of AVAR';
+legend_cell{3} = ['I vs III: ' num2str(100*confidence_coefficient) '$\%$ LB'];
+legend_cell{4} = ['I vs III: ' num2str(100*confidence_coefficient) '$\%$ UB'];
 legend(legend_cell,'Location','best','Interpreter','latex','FontSize',13)
 set(gca,'Position',axis_position,'xtick',[1e0 1e2 1e4],'XScale','log',...
     'YScale','log','FontSize',13)
 xlabel('Correlation Interval $[Number \: of \: Samples]$','Interpreter','latex','FontSize',18)
 ylim([10^-1.5 10^1.2])
-ax1 = gca;
-axes('Position',axis_position,'XAxisLocation','top',...
-     'xLim',ax1.XLim*sampling_interval,'XScale','log','ytick',[],...
-     'xtick',[1e-1 1e1 1e3],'Color','none','Fontsize',13,'Box','off');
-ax2 = gca;
-xlabel(ax2,'Correlation Time $[s]$','Interpreter','latex','FontSize',18)
 title('(b)','Interpreter','latex','FontSize',18)
 
 %% Case-III: Random walk is changing
@@ -128,27 +143,34 @@ test_signal_two = white_noise_two+random_walk_two;
     confidence_coefficient,'rw');
 
 %%% Plot the results
-subplot(1,3,3)
+subplot(2,3,3)
+axis_position = [(85+2*(75+415.584))/width, 390/height, 415.6/width, 50/height];
+tempIndices = (lb_ratio_of_metric<1) & (1<ub_ratio_of_metric);
+tempVAR = list_of_correlation_intervals;
+tempVAR(tempIndices)  = 1;
+tempVAR(~tempIndices) = NaN;
+plot(list_of_correlation_intervals,tempVAR,'Color',[0.4940 0.1840 0.5560],'Linewidth',2.4)
+hold on
+grid on
+set(gca,'Position',axis_position,'yticklabel',[],'xtick',[1e0 1e2 1e4],'xticklabel',[],...
+    'XScale','log','xLim',ax1.XLim,'FontSize',13)
+
+subplot(2,3,6)
 axis_position = [(85+2*(75+415.584))/width, 70.515/height, 415.6/width, 307.32/height];
 hold on
 grid on
-plot(list_of_correlation_intervals,ratio_of_metric,'c','Linewidth',1.2)
-plot(list_of_correlation_intervals,lb_ratio_of_metric,'c--','Linewidth',1)
-plot(list_of_correlation_intervals,ub_ratio_of_metric,'c-.','Linewidth',1)
-yline(1,'k','Linewidth',1.2);
-legend_cell = cell(3,1);
-legend_cell{1} = 'I vs IV: Ratio of AVAR';
-legend_cell{2} = ['I vs IV: ' num2str(100*confidence_coefficient) '$\%$ LB'];
-legend_cell{3} = ['I vs IV: ' num2str(100*confidence_coefficient) '$\%$ UB'];
+yline(1,'k','Linewidth',2);
+plot(list_of_correlation_intervals,ratio_of_metric,'Color',[0.4940 0.1840 0.5560],'Linewidth',1.2)
+plot(list_of_correlation_intervals,lb_ratio_of_metric,'--','Color',[0.4940 0.1840 0.5560],'Linewidth',1)
+plot(list_of_correlation_intervals,ub_ratio_of_metric,'-.','Color',[0.4940 0.1840 0.5560],'Linewidth',1)
+legend_cell = cell(4,1);
+legend_cell{1} = 'Reference';
+legend_cell{2} = 'I vs IV: Ratio of AVAR';
+legend_cell{3} = ['I vs IV: ' num2str(100*confidence_coefficient) '$\%$ LB'];
+legend_cell{4} = ['I vs IV: ' num2str(100*confidence_coefficient) '$\%$ UB'];
 legend(legend_cell,'Location','best','Interpreter','latex','FontSize',13)
 set(gca,'Position',axis_position,'xtick',[1e0 1e2 1e4],'XScale','log',...
     'YScale','log','FontSize',13)
 xlabel('Correlation Interval $[Number \: of \: Samples]$','Interpreter','latex','FontSize',18)
 ylim([10^-1.5 10^1.2])
-ax1 = gca;
-axes('Position',axis_position,'XAxisLocation','top',...
-     'xLim',ax1.XLim*sampling_interval,'XScale','log','ytick',[],...
-     'xtick',[1e-1 1e1 1e3],'Color','none','Fontsize',13,'Box','off');
-ax2 = gca;
-xlabel(ax2,'Correlation Time $[s]$','Interpreter','latex','FontSize',18)
 title('(c)','Interpreter','latex','FontSize',18)

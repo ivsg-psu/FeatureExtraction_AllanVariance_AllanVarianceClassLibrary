@@ -45,16 +45,28 @@ figure(01)
 clf
 width = 1501.8+12.5; height = 448; right = 100; bottom = 100;
 set(gcf, 'position', [right, bottom, width, height])
-subplot(1,3,1)
+subplot(2,3,1)
+axis_position = [85/width, 390/height, 415.6/width, 50/height];
+hold on
+grid on
+tempIndices = ~((avar_ub_one<avar_lb_two) | (avar_ub_two<avar_lb_one));
+tempVAR = list_of_correlation_intervals;
+tempVAR(tempIndices)  = 1;
+tempVAR(~tempIndices) = NaN;
+plot(list_of_correlation_intervals,tempVAR,'Color',[0.4660 0.6740 0.1880],'Linewidth',2.4)
+set(gca,'Position',axis_position,'yticklabel',[],'xtick',[1e0 1e2 1e4],'xticklabel',[],...
+    'XScale','log','FontSize',13)
+
+subplot(2,3,4)
 axis_position = [85/width, 70.515/height, 415.6/width, 307.32/height];
 hold on
 grid on
 plot(list_of_correlation_intervals,avar_one,'r','Linewidth',1.2)
 plot(list_of_correlation_intervals,avar_lb_one,'r--','Linewidth',1)
 plot(list_of_correlation_intervals,avar_ub_one,'r-.','Linewidth',1)
-plot(list_of_correlation_intervals,avar_two,'g','Linewidth',1.2)
-plot(list_of_correlation_intervals,avar_lb_two,'g--','Linewidth',1)
-plot(list_of_correlation_intervals,avar_ub_two,'g-.','Linewidth',1)
+plot(list_of_correlation_intervals,avar_two,'Color',[0.4660 0.6740 0.1880],'Linewidth',1.2)
+plot(list_of_correlation_intervals,avar_lb_two,'--','Color',[0.4660 0.6740 0.1880],'Linewidth',1)
+plot(list_of_correlation_intervals,avar_ub_two,'-.','Color',[0.4660 0.6740 0.1880],'Linewidth',1)
 legend_cell = cell(6,1);
 legend_cell{1} = 'I';
 legend_cell{2} = ['I: ' num2str(100*confidence_coefficient) '$\%$ LB'];
@@ -68,11 +80,6 @@ set(gca,'Position',axis_position,'xtick',[1e0 1e2 1e4],'XScale','log',...
 ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','Fontsize',18)
 xlabel('Correlation Interval $[Number \: of \: Samples]$','Interpreter','latex','FontSize',18)
 ax1 = gca;
-axes('Position',axis_position,'XAxisLocation','top',...
-     'xLim',ax1.XLim*sampling_interval,'XScale','log','ytick',[],...
-     'xtick',[1e-1 1e1 1e3],'Color','none','Fontsize',13,'Box','off');
-ax2 = gca;
-xlabel(ax2,'Correlation Time $[s]$','Interpreter','latex','FontSize',18)
 title('(a)','Interpreter','latex','FontSize',18)
 
 %% Case-II: White noise is changing
@@ -94,7 +101,19 @@ test_signal_two = white_noise_two+random_walk_two;
     list_of_correlation_intervals,confidence_coefficient,'rw');
 
 %%% Plot the results
-subplot(1,3,2)
+subplot(2,3,2)
+axis_position = [(85+75+415.584)/width, 390/height, 415.6/width, 50/height];
+hold on
+grid on
+tempIndices = ~((avar_ub_one<avar_lb_two) | (avar_ub_two<avar_lb_one));
+tempVAR = list_of_correlation_intervals;
+tempVAR(tempIndices)  = 1;
+tempVAR(~tempIndices) = NaN;
+plot(list_of_correlation_intervals,tempVAR,'b','Linewidth',2.4)
+set(gca,'Position',axis_position,'yticklabel',[],'xtick',[1e0 1e2 1e4],'xticklabel',[],...
+    'XScale','log','xLim',ax1.XLim,'FontSize',13)
+
+subplot(2,3,5)
 axis_position = [(85+75+415.584)/width, 70.515/height, 415.6/width, 307.32/height];
 hold on
 grid on
@@ -115,12 +134,6 @@ legend(legend_cell,'NumColumns',2,'Location','best','Interpreter','latex','FontS
 set(gca,'Position',axis_position,'xtick',[1e0 1e2 1e4],'XScale','log',...
     'YScale','log','FontSize',13)
 xlabel('Correlation Interval $[Number \: of \: Samples]$','Interpreter','latex','FontSize',18)
-ax1 = gca;
-axes('Position',axis_position,'XAxisLocation','top',...
-     'xLim',ax1.XLim*sampling_interval,'XScale','log','ytick',[],...
-     'xtick',[1e-1 1e1 1e3],'Color','none','Fontsize',13,'Box','off');
-ax2 = gca;
-xlabel(ax2,'Correlation Time $[s]$','Interpreter','latex','FontSize',18)
 title('(b)','Interpreter','latex','FontSize',18)
 
 %% Case-III: Random walk is changing
@@ -143,16 +156,28 @@ test_signal_two = white_noise_two+random_walk_two;
     list_of_correlation_intervals,confidence_coefficient,'rw');
 
 %%% Plot the results
-subplot(1,3,3)
+subplot(2,3,3)
+axis_position = [(85+2*(75+415.584))/width, 390/height, 415.6/width, 50/height];
+tempIndices = ~((avar_ub_one<avar_lb_two) | (avar_ub_two<avar_lb_one));
+tempVAR = list_of_correlation_intervals;
+tempVAR(tempIndices)  = 1;
+tempVAR(~tempIndices) = NaN;
+plot(list_of_correlation_intervals,tempVAR,'Color',[0.4940 0.1840 0.5560],'Linewidth',2.4)
+hold on
+grid on
+set(gca,'Position',axis_position,'yticklabel',[],'xtick',[1e0 1e2 1e4],'xticklabel',[],...
+    'XScale','log','xLim',ax1.XLim,'FontSize',13)
+
+subplot(2,3,6)
 axis_position = [(85+2*(75+415.584))/width, 70.515/height, 415.6/width, 307.32/height];
 hold on
 grid on
 plot(list_of_correlation_intervals,avar_one,'r','Linewidth',1.2)
 plot(list_of_correlation_intervals,avar_lb_one,'r--','Linewidth',1)
 plot(list_of_correlation_intervals,avar_ub_one,'r-.','Linewidth',1)
-plot(list_of_correlation_intervals,avar_two,'c','Linewidth',1.2)
-plot(list_of_correlation_intervals,avar_lb_two,'c--','Linewidth',1)
-plot(list_of_correlation_intervals,avar_ub_two,'c-.','Linewidth',1)
+plot(list_of_correlation_intervals,avar_two,'Color',[0.4940 0.1840 0.5560],'Linewidth',1.2)
+plot(list_of_correlation_intervals,avar_lb_two,'--','Color',[0.4940 0.1840 0.5560],'Linewidth',1)
+plot(list_of_correlation_intervals,avar_ub_two,'-.','Color',[0.4940 0.1840 0.5560],'Linewidth',1)
 legend_cell = cell(6,1);
 legend_cell{1} = 'I';
 legend_cell{2} = ['I: ' num2str(100*confidence_coefficient) '$\%$ LB'];
@@ -164,10 +189,4 @@ legend(legend_cell,'NumColumns',2,'Location','best','Interpreter','latex','FontS
 set(gca,'Position',axis_position,'xtick',[1e0 1e2 1e4],'XScale','log',...
     'YScale','log','FontSize',13)
 xlabel('Correlation Interval $[Number \: of \: Samples]$','Interpreter','latex','FontSize',18)
-ax1 = gca;
-axes('Position',axis_position,'XAxisLocation','top',...
-     'xLim',ax1.XLim*sampling_interval,'XScale','log','ytick',[],...
-     'xtick',[1e-1 1e1 1e3],'Color','none','Fontsize',13,'Box','off');
-ax2 = gca;
-xlabel(ax2,'Correlation Time $[s]$','Interpreter','latex','FontSize',18)
 title('(c)','Interpreter','latex','FontSize',18)
