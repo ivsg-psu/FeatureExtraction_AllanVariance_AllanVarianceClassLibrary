@@ -67,7 +67,7 @@ legend_cell{1} = 'Reference';
 legend_cell{2} = 'I vs II: Ratio of AVAR';
 legend_cell{3} = ['I vs II: ' num2str(100*confidence_coefficient) '$\%$ LB'];
 legend_cell{4} = ['I vs II: ' num2str(100*confidence_coefficient) '$\%$ UB'];
-legend(legend_cell,'Location','best','Interpreter','latex','FontSize',13)
+legend(legend_cell,'Location','south','Interpreter','latex','FontSize',13)
 set(gca,'Position',axis_position,'xtick',[1e0 1e2 1e4],'XScale','log',...
     'YScale','log','FontSize',13)
 ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','Fontsize',18)
@@ -118,7 +118,7 @@ legend_cell{1} = 'Reference';
 legend_cell{2} = 'I vs III: Ratio of AVAR';
 legend_cell{3} = ['I vs III: ' num2str(100*confidence_coefficient) '$\%$ LB'];
 legend_cell{4} = ['I vs III: ' num2str(100*confidence_coefficient) '$\%$ UB'];
-legend(legend_cell,'Location','best','Interpreter','latex','FontSize',13)
+legend(legend_cell,'Location','south','Interpreter','latex','FontSize',13)
 set(gca,'Position',axis_position,'xtick',[1e0 1e2 1e4],'XScale','log',...
     'YScale','log','FontSize',13)
 xlabel('Correlation Interval $[Number \: of \: Samples]$','Interpreter','latex','FontSize',18)
@@ -133,7 +133,7 @@ white_noise_two = fcn_AVAR_generateWhiteNoise(power_spectral_density,...
     sampling_frequency,number_of_time_steps);
 random_walk_one = fcn_AVAR_generateRandomWalk(random_walk_coefficient,...
     sampling_frequency,number_of_time_steps);
-random_walk_two = fcn_AVAR_generateRandomWalk(4*random_walk_coefficient,...
+random_walk_two = fcn_AVAR_generateRandomWalk(1.5*random_walk_coefficient,...
     sampling_frequency,number_of_time_steps);
 test_signal_one = white_noise_one+random_walk_one;
 test_signal_two = white_noise_two+random_walk_two;
@@ -168,7 +168,7 @@ legend_cell{1} = 'Reference';
 legend_cell{2} = 'I vs IV: Ratio of AVAR';
 legend_cell{3} = ['I vs IV: ' num2str(100*confidence_coefficient) '$\%$ LB'];
 legend_cell{4} = ['I vs IV: ' num2str(100*confidence_coefficient) '$\%$ UB'];
-legend(legend_cell,'Location','best','Interpreter','latex','FontSize',13)
+legend(legend_cell,'Location','south','Interpreter','latex','FontSize',13)
 set(gca,'Position',axis_position,'xtick',[1e0 1e2 1e4],'XScale','log',...
     'YScale','log','FontSize',13)
 xlabel('Correlation Interval $[Number \: of \: Samples]$','Interpreter','latex','FontSize',18)
