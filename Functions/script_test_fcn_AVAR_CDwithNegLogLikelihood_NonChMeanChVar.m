@@ -25,8 +25,8 @@ sampling_interval  = 1/sampling_frequency;
 
 %% Generate a signal with constant mean and changing variance
 time_vector          = sampling_interval*(0:data_length-1)';
-variance_first_half  = 0.1;
-variance_second_half = 1.1;
+variance_first_half  = 0.01;
+variance_second_half = 0.1;
 test_signal  = [normrnd(0,sqrt(variance_first_half),[true_change_index-1,1]);...
                 normrnd(0,sqrt(variance_second_half),[data_length-true_change_index+1,1])];
 
@@ -39,12 +39,12 @@ clf
 width = 1080; height = 400; right = 100; bottom = 400;
 set(gcf, 'position', [right, bottom, width, height])
 subplot(1,2,1)
-plot(time_vector(1:true_change_index),test_signal(1:true_change_index),...
-     'b.','Markersize',3)
 hold on
-plot(time_vector(true_change_index+1:data_length),...
-     test_signal(true_change_index+1:data_length),'g.','Markersize',3)
 grid on
+plot(time_vector(1:true_change_index-1),test_signal(1:true_change_index-1),...
+     'b.','Markersize',3)
+plot(time_vector(true_change_index:data_length),...
+     test_signal(true_change_index:data_length),'g.','Markersize',3)
 set(gca,'Fontsize',13)
 legend('First Half','Latter Half','Interpreter','latex','FontSize',13)
 ylabel('Amplitude $[Unit]$','Interpreter','latex','FontSize',18)
@@ -54,14 +54,14 @@ xlim([time_vector(1) time_vector(end)])
 title('(a)','Interpreter','latex','FontSize',18)
 
 subplot(1,2,2)
-pdf_normal  = pdf('Normal',sort(test_signal(1:true_change_index)),...
-                  0,sqrt(variance_first_half));
-pdf_normal2 = pdf('Normal',sort(test_signal(true_change_index+1:data_length)),...
-                  0,sqrt(variance_second_half));
-plot(sort(test_signal(1:true_change_index)),pdf_normal,'b','LineWidth',1.2)
-hold all
-plot(sort(test_signal(true_change_index+1:data_length)),pdf_normal2,'g','LineWidth',1.2)
+hold on
 grid on
+pdf_normal  = pdf('Normal',sort(test_signal(1:true_change_index-1)),...
+                  0,sqrt(variance_first_half));
+pdf_normal2 = pdf('Normal',sort(test_signal(true_change_index:data_length)),...
+                  0,sqrt(variance_second_half));
+plot(sort(test_signal(1:true_change_index-1)),pdf_normal,'b','LineWidth',1.2)
+plot(sort(test_signal(true_change_index:data_length)),pdf_normal2,'g','LineWidth',1.2)
 set(gca,'Fontsize',13)
 legend('First Half','Latter Half','Interpreter','latex','FontSize',13)
 xlabel('Amplitude $[Unit]$','Interpreter','latex','FontSize',18)
@@ -70,7 +70,7 @@ xlim([min_value max_value])
 title('(b)','Interpreter','latex','FontSize',18)
 
 %% Estimate negative log-likelihood
-list_of_change_points = (4:10:16000)';
+list_of_change_points = (3:1:16000)';
 [change_index,vector_NLL] = fcn_AVAR_CDwithNegativeLogLikelihood(...
                             test_signal,list_of_change_points);
 % Plot to show negative log-likelihood

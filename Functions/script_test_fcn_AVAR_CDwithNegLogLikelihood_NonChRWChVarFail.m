@@ -33,7 +33,7 @@ test_signal  = fcn_AVAR_generateRandomWalk(random_walk_coefficient,sampling_freq
                 fcn_AVAR_generateWhiteNoise(psd_second_half,sampling_frequency,data_length-true_change_index+1)];
 
 %% Plots to show that negative log-likelihood is not useful to detect change in variance
-list_of_change_points = (4:10:16000)';
+list_of_change_points = (3:1:16000)';
 [change_index,vector_NLL] = fcn_AVAR_CDwithNegativeLogLikelihood(...
                             test_signal,list_of_change_points);
 % Plot to show negative log-likelihood

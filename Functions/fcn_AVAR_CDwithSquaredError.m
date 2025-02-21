@@ -87,7 +87,7 @@ for i = 1:numel(list_of_change_points)
                             possible_change_point);
     % Estimate squared error
     squared_error(i)      = sum((input_signal-change_point_MA).^2);
-end
+end % NOTE: END FOR loop 'numel(list_of_change_points)'
 % Find the change point as the point at which squared error is minimum
 [~,ind]      = min(squared_error);
 change_point = list_of_change_points(ind);
@@ -107,4 +107,4 @@ if flag_do_debug
     fprintf(1, 'ENDING function: %s, in file: %s\n\n', st(1).name, st(1).file);
 end
 
-end
+end % NOTE: END function 'fcn_AVAR_CDwithSquaredError'

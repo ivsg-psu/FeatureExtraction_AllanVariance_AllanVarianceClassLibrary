@@ -1,6 +1,6 @@
 function fcn_AVAR_plotSignalWithTrueAndDetectedChangePoint(test_signal,...
             time_vector,true_change_index,detected_change_index,varargin)
-% Purpose:
+%% Purpose:
 %   The purpose of this script is to plot 'test_signal' along with
 %   'true_change_index' and 'detected_change_index'
 % 
@@ -22,16 +22,16 @@ figure(fig_num)
 clf
 width = 540; height = 400; right = 100; bottom = 400;
 set(gcf, 'position', [right, bottom, width, height])
-plot(time_vector,test_signal,'b.','Markersize',3)
 hold on
+grid on
+plot(time_vector,test_signal,'b.','Markersize',3)
 xline(sampling_interval*(true_change_index-1),'g','Linewidth',2);
 xline(sampling_interval*(detected_change_index-1),'r--','Linewidth',2);
-grid on
-legend('Signal','True Change Point','Detected Change Point',...
+legend('Signal','Actual Change Point','Detected Change Point',...
        'Interpreter','latex','FontSize',13,'Location','best')
 set(gca,'Fontsize',13)
 ylabel('Amplitude $[Unit]$','Interpreter','latex','FontSize',18)
 xlabel('Time $[s]$','Interpreter','latex','FontSize',18)
 ylim([min_value-range_value max_value+range_value])
 xlim([time_vector(1) time_vector(end)])
-end
+end % NOTE: END function 'fcn_AVAR_plotSignalWithTrueAndDetectedChangePoint'
