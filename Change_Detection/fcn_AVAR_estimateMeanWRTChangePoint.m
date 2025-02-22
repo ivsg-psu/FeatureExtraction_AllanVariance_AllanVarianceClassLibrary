@@ -90,4 +90,4 @@ if flag_do_debug
     fprintf(1, 'ENDING function: %s, in file: %s\n\n', st(1).name, st(1).file);
 end
 
-end
+end % NOTE: END function 'fcn_AVAR_estimateMeanWRTChangePoint'

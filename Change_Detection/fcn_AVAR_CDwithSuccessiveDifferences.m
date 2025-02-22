@@ -78,12 +78,11 @@ end
 %  |_|  |_|\__,_|_|_| |_|
 % 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-diff_vector    = abs(diff(input_signal));
-vector_indices = (1:numel(diff_vector))';
-change_point   = min(vector_indices(diff_vector>threshold))+1;
+diff_vector  = abs(diff(input_signal));
+change_point = find(diff_vector>threshold,1)+1;
 if isempty(change_point)
     change_point = 1;
-end
+end % NOTE: END IF statement 'isempty(change_point)'
 
 %% Any debugging?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -100,4 +99,4 @@ if flag_do_debug
     fprintf(1, 'ENDING function: %s, in file: %s\n\n', st(1).name, st(1).file);
 end
 
-end
+end % NOTE: END function 'fcn_AVAR_CDwithSuccessiveDifferences'

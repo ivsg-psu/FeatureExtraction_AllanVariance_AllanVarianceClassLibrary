@@ -38,10 +38,10 @@ set(gcf, 'position', [right, bottom, width, height])
 subplot(1,2,1)
 hold on
 grid on
-plot(time_vector(1:true_change_index),test_signal(1:true_change_index),...
+plot(time_vector(1:true_change_index-1),test_signal(1:true_change_index-1),...
      'b.','Markersize',4)
-plot(time_vector(true_change_index+1:data_length),...
-     test_signal(true_change_index+1:data_length),'g.','Markersize',4)
+plot(time_vector(true_change_index:data_length),...
+     test_signal(true_change_index:data_length),'g.','Markersize',4)
 set(gca,'Fontsize',13)
 legend('First Half','Latter Half','Interpreter','latex','FontSize',13)
 ylabel('Amplitude $[Unit]$','Interpreter','latex','FontSize',18)
@@ -53,12 +53,12 @@ title('(a)','Interpreter','latex','FontSize',18)
 subplot(1,2,2)
 hold on
 grid on
-pdf_normal  = pdf('Normal',sort(test_signal(1:true_change_index)),...
+pdf_normal  = pdf('Normal',sort(test_signal(1:true_change_index-1)),...
                   0,sqrt(variance_first_half));
-pdf_normal2 = pdf('Normal',sort(test_signal(true_change_index+1:data_length)),...
+pdf_normal2 = pdf('Normal',sort(test_signal(true_change_index:data_length)),...
                   0,sqrt(variance_second_half));
-plot(sort(test_signal(1:true_change_index)),pdf_normal,'b','LineWidth',1.2)
-plot(sort(test_signal(true_change_index+1:data_length)),pdf_normal2,'g','LineWidth',1.2)
+plot(sort(test_signal(1:true_change_index-1)),pdf_normal,'b','LineWidth',1.2)
+plot(sort(test_signal(true_change_index:data_length)),pdf_normal2,'g','LineWidth',1.2)
 set(gca,'Fontsize',13)
 legend('First Half','Latter Half','Interpreter','latex','FontSize',13)
 xlabel('Amplitude $[Unit]$','Interpreter','latex','FontSize',18)
@@ -67,7 +67,7 @@ xlim([min_value max_value])
 title('(b)','Interpreter','latex','FontSize',18)
 
 %% Estimate negative log-likelihood
-list_of_change_points = (3:10:16000)';
+list_of_change_points = (3:1:16000)';
 [change_index,vector_NLL] = fcn_AVAR_CDwithNegativeLogLikelihood(...
                             test_signal,list_of_change_points);
 % Plot to show negative log-likelihood

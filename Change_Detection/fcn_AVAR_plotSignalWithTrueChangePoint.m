@@ -1,6 +1,6 @@
 function fcn_AVAR_plotSignalWithTrueChangePoint(test_signal,time_vector,...
             true_change_index,varargin)
-% Purpose:
+%% Purpose:
 %   The purpose of this script is to plot 'test_signal' along with
 %   'true_change_index'
 % 
@@ -33,4 +33,4 @@ ylabel('Amplitude $[Unit]$','Interpreter','latex','FontSize',18)
 xlabel('Time $[s]$','Interpreter','latex','FontSize',18)
 ylim([min_value-range_value max_value+range_value])
 xlim([time_vector(1) time_vector(end)])
-end
+end % NOTE: END function 'fcn_AVAR_plotSignalWithTrueChangePoint'

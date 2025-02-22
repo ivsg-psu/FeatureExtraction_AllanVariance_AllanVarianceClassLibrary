@@ -28,7 +28,7 @@ test_signal  = [normrnd(0,sqrt(variance_first_half),[true_change_index-1,1]);...
                 normrnd(0,sqrt(variance_second_half),[data_length-true_change_index+1,1])];
 
 %% Plots to show that squared error is not useful to detect change in variance
-list_of_change_points = (3:10:numel(test_signal))';
+list_of_change_points = (1:1:numel(test_signal))';
 [change_index,squared_error] = fcn_AVAR_CDwithSquaredError(...
                                         test_signal,list_of_change_points);
 % Plot of squared error as a function of change point

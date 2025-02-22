@@ -2,7 +2,7 @@ function fcn_AVAR_plotcdMetricWithTrueAndDetectedChangePoint(...
             change_detection_metric,list_of_change_points,...
             true_change_index,detected_change_index,sampling_interval,...
             metric_legend,metric_label,varargin)
-% Purpose:
+%% Purpose:
 %   The purpose of this script is to plot 'change_detection_metric' along 
 %   with 'true_change_index' and 'detected_change_index'
 % 
@@ -33,4 +33,4 @@ ylabel(metric_label,'Interpreter','latex','FontSize',18)
 xlabel('Change Point $[s]$','Interpreter','latex','FontSize',18)
 xlim([sampling_interval*(list_of_change_points(1)-1), ...
      sampling_interval*(list_of_change_points(end)-1)])
-end
+end % NOTE: END function 'fcn_AVAR_plotcdMetricWithTrueAndDetectedChangePoint'
