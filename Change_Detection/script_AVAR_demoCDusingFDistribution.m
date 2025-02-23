@@ -40,7 +40,7 @@ test_signal_two = white_noise_two+random_walk_two;
 %%% Plot the results
 figure(01)
 clf
-width = 1501.8+12.5; height = 448; right = 100; bottom = 100;
+width = 1501.8+12.5; height = 448; right = 10; bottom = 100;
 set(gcf, 'position', [right, bottom, width, height])
 subplot(2,3,1)
 axis_position = [85/width, 390/height, 415.6/width, 50/height];
