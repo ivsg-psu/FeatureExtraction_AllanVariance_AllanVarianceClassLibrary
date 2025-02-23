@@ -25,19 +25,19 @@ horizon_length       = 2^10+1;
 number_of_horizons   = floor(number_of_time_steps/horizon_length);
 
 %% Signal generation: White Noise and random walk
-time_vector     = sampling_interval*(0:number_of_time_steps-1)';
+time_vector = sampling_interval*(0:number_of_time_steps-1)';
 % generate white noise
-white_noise     = fcn_AVAR_generateWhiteNoise(power_spectral_density,...
-                  sampling_frequency,number_of_time_steps);
+white_noise = fcn_AVAR_generateWhiteNoise(power_spectral_density,...
+                sampling_frequency,number_of_time_steps);
 % generate random walk
-random_walk     = fcn_AVAR_generateRandomWalk(random_walk_coefficient,...
-                  sampling_frequency,number_of_time_steps);
+random_walk = fcn_AVAR_generateRandomWalk(random_walk_coefficient,...
+                sampling_frequency,number_of_time_steps);
 % signal with changing variance
-test_signal     = white_noise+random_walk;
+test_signal = white_noise+random_walk;
 
 %% Change detection treating D/AVAR as a multi-dimensional signal of the original
 p = floor(log2(horizon_length-1));
-list_of_correlation_intervals = 2.^(0:(p-3))'; % list of correlation intervals
+list_of_correlation_intervals = 2.^(0:p-3)'; % list of correlation intervals
 [avar_change_index,davar,squared_error,list_of_change_points] = ...
     fcn_AVAR_CDwithAVARSquaredError(test_signal,horizon_length);
 
@@ -62,7 +62,7 @@ max_value   = max(test_signal);
 range_value = 0.2*(max_value-min_value);
 figure(12345)
 clf
-width = 1501.8+42.5; height = 400; right = 100; bottom = 100;
+width = 1501.8+42.5; height = 400; right = 10; bottom = 100;
 set(gcf, 'position', [right, bottom, width, height])
 subplot(1,3,1)
 axis_position = [85/width, 0.1567, 415.6/width, 0.7683];
@@ -71,13 +71,13 @@ grid on
 for horizon_index = 1:number_of_horizons
     temp_signal = test_signal((horizon_index-1)*horizon_length+1:horizon_index*horizon_length);
     temp_time   = time_vector((horizon_index-1)*horizon_length+1:horizon_index*horizon_length);
-    plot(temp_time,temp_signal,'.','color',jet_map(horizon_index,:),'Markersize',3)
-end
+    plot(temp_time,temp_signal,'.','color',jet_map(horizon_index,:),'Markersize',4)
+end % NOTE: END FOR loop 'number_of_horizons'
 if horizon_index*horizon_length<number_of_time_steps
     temp_signal = test_signal(horizon_index*horizon_length+1:end);
     temp_time   = time_vector(horizon_index*horizon_length+1:end);
     plot(temp_time,temp_signal,'.','color',jet_map(horizon_index+1,:),'Markersize',3)
-end
+end % NOTE: END IF statement
 set(gca,'Position',axis_position,'Fontsize',13)
 ylabel('Amplitude $[Unit]$','Interpreter','latex','FontSize',18)
 xlabel('Time $[s]$','Interpreter','latex','FontSize',18)
@@ -89,12 +89,10 @@ axis_position = [(85+85+415.584)/width, 0.1567, 415.6/width, 0.7683];
 subplot(1,3,2)
 hold on
 grid on
-hold on
 for horizon_index = 1:number_of_horizons
     plot(sampling_interval*list_of_correlation_intervals,...
          davar(horizon_index,:)','color',jet_map(horizon_index,:),'Linewidth',1.2)
-end
-grid on
+end % NOTE: END FOR loop 'number_of_horizons'
 set(gca,'Position',axis_position,'XScale','log','YScale','log','FontSize',13)
 ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',18)
 xlabel('Correlation Time $[s]$','Interpreter','latex','FontSize',18)

@@ -88,7 +88,7 @@ length_of_input_signal = numel(input_signal);
 number_of_horizons     = floor(length_of_input_signal/horizon_length);
 
 p = floor(log2(horizon_length-1));
-list_of_correlation_intervals = 2.^(0:(p-3))'; % list of correlation intervals
+list_of_correlation_intervals = 2.^(0:p-3)'; % list of correlation intervals
 
 davar = NaN(number_of_horizons,p-2);
 for horizon_index = 1:number_of_horizons
@@ -105,14 +105,13 @@ for i = 1:number_of_horizons
     % Estimate mean of the input signal about the change point
     change_point_MA       = fcn_AVAR_estimateMeanWRTChangePoint(davar,...
                             possible_change_point);
-    % Estimate squared error
+    % Estimate squared errorf
     squared_error(i)      = sum((davar-change_point_MA).^2,'all');
-end % NOTE: ENDS FOR loop 'i'
+end % NOTE: ENDS FOR loop 'number_of_horizons'
 list_of_change_points  = (list_of_change_points-1)*horizon_length+1;
 % Find the change point as the point at which squared error is minimum
 [~,ind]      = min(squared_error);
 change_point = list_of_change_points(ind);
-% change_point = (change_point-1)*horizon_length+1;
 
 %% Any debugging?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -129,4 +128,4 @@ if flag_do_debug
     fprintf(1, 'ENDING function: %s, in file: %s\n\n', st(1).name, st(1).file);
 end
 
-end
+end % NOTE: END function 'fcn_AVAR_CDwithAVARSquaredError'
