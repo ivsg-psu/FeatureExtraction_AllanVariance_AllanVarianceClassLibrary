@@ -35,7 +35,7 @@ fcn_AVAR_plotSignalWithTrueChangePoint(test_signal,time_vector,...
 
 %% Plot to show how the choice of change point affects the mean
 vector_of_change_points = 2.^[10, 12, 13]+2;
-jet_map = {'r','g','m'};
+jet_map = {'r','g','#FF8800'};
 figure(02)
 clf
 min_value   = min(test_signal);
@@ -62,7 +62,7 @@ xlim([time_vector(1) time_vector(end)])
 
 %% Plot to show how the choice of change point affects the mean
 vector_of_change_points = 2.^[10, 12, 13]+2;
-jet_map    = {'r','g','m'};
+jet_map    = {'r','g','#FF8800'};
 fig_titles = {'(a)','(b)','(c)'};
 figure(03)
 clf

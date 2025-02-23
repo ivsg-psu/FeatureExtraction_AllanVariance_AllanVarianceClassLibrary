@@ -105,9 +105,10 @@ dof_avar_two = fcn_AVAR_empiricalDOFofAVARofNoise(list_of_correlation_intervals,
 % Ratio of metrics
 ratio_of_metric    = avar_one./avar_two;
 % Lower bound on ratio of metrics
-lb_ratio_of_metric = finv(0.5*(1-confidence_coefficient),dof_avar_one,dof_avar_two).*ratio_of_metric;
+% lb_ratio_of_metric = finv(0.5*(1-confidence_coefficient),dof_avar_one,dof_avar_two).*ratio_of_metric;
+lb_ratio_of_metric = ratio_of_metric./finv(0.5*(1+confidence_coefficient),dof_avar_one,dof_avar_two);
 % Upper bound on ratio of metrics
-ub_ratio_of_metric = finv(0.5*(1+confidence_coefficient),dof_avar_one,dof_avar_two).*ratio_of_metric;
+ub_ratio_of_metric = finv(0.5*(1+confidence_coefficient),dof_avar_two,dof_avar_one).*ratio_of_metric;
 
 %% Any debugging?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
