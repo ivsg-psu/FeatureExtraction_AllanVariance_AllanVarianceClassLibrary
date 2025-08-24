@@ -132,7 +132,7 @@ if strcmpi(variable_type_string,'number')
 end
 
 %% Non-Negative Number
-if strcmpi(variable_type_string,'non negative')
+if strcmpi(variable_type_string,'non-negative')
     % Check if the input type is 'non-negative real number'
     if ~isnumeric(variable) || ~isreal(variable) || 1~=numel(variable) ...
             || 0>variable
@@ -179,8 +179,7 @@ end
 %% Data for calculating AVAR using normal algorithm
 if strcmpi(variable_type_string,'avar data')
     % Check if the input type is 'avar data'
-    if any(~isnumeric(variable)) || any(~isreal(variable)) || ...
-            1~=size(variable,2)
+    if ~isnumeric(variable) || ~isreal(variable) || 1~=size(variable,2)
         error('The %s input must be a N x 1 vector of real numbers', variable_name);
     end
 end
@@ -196,9 +195,8 @@ end
 %% List of correlation intervals for calculating AVAR using normal algorithm
 if strcmpi(variable_type_string,'avar interval')
     % Check if the input type is 'avar interval'
-    if any(~isnumeric(variable)) || any(~isreal(variable)) || ...
-            1~=size(variable,2) ||  any(0>=variable) || ...
-            any(floor(variable)~=variable) || any(0>=diff(variable))
+    if ~isnumeric(variable) || ~isreal(variable) || 1~=size(variable,2) || ...
+            any(0>=variable) || any(floor(variable)~=variable) || any(0>=diff(variable))
         error('The %s input must be a M x 1 vector of increasing positive integers', variable_name);
     end
 end
@@ -218,8 +216,8 @@ end
 if strcmpi(variable_type_string,'favar dataT')
     % Check if the input type is 'favar dataT'
     if ~isnumeric(variable) || ~isreal(variable) || 1~=size(variable,2) || ...
-            5>size(variable,1)
-        error('The %s input must be a N x 1 vector of real numbers, where N >= 5', variable_name);
+            3>size(variable,1)
+        error('The %s input must be a N x 1 vector of real numbers, where N >= 3', variable_name);
     end
 end
 
@@ -259,9 +257,9 @@ end
 if strcmpi(variable_type_string,'favar interval')
     % Check if the input type is 'favar interval'
     if ~isnumeric(variable) || ~isreal(variable) || 1~=size(variable,2) || ...
-            any(1>=variable) || any(floor(log2(variable))~=log2(variable)) || ...
+            any(1>variable) || any(floor(log2(variable))~=log2(variable)) || ...
             any(1~=diff(log2(variable)))
-        error('The %s input must be a M x 1 vector of increasing numbers of form 2^p (p >= 1)', variable_name);
+        error('The %s input must be a M x 1 vector of increasing numbers of form 2^p (p >= 0)', variable_name);
     end
 end
 
@@ -303,6 +301,15 @@ if strcmpi(variable_type_string,'probability')
     if ~isnumeric(variable) || ~isreal(variable) || 1~=numel(variable) || ...
             0>variable || 1<variable
         error('The %s input must lie between 0 and 1', variable_name);
+    end
+end
+
+%% Quantization Constant
+if strcmpi(variable_type_string,'quantization constant')
+    % Check if the input type is 'quantization constant'
+    if any(~isnumeric(variable)) || any(~isreal(variable)) || ...
+            1~=numel(variable) || any(1>variable | 2<variable)
+        error('The %s input must be a number in the interval [1,2]', variable_name);
     end
 end
 
