@@ -5,12 +5,10 @@ function fcn_AVAR_plotCompareDAVAR(name_method1, davar_method1, ...
 %   This function plots dynamic allan variance
 %
 % FORMAT:
-%
 %   fcn_AVAR_plotCompareDAVAR(name_method1, davar_method1, name_method2, ...
 %                             davar_method2, list_of_correlation_time, time_steps)
 %
 % INPUTS:
-%
 %   name_method1: Method name
 %   davar_method1: A N x M matrix of dynamicc allan variance corresponding 
 %   to each correlation time in 'correlation_time' and instance in 
@@ -24,39 +22,25 @@ function fcn_AVAR_plotCompareDAVAR(name_method1, davar_method1, ...
 %   varargin: figure number.
 %
 % OUTPUTS:
-%
 %   A plot of DAVAR curve.
 %
-% This function was written on 2022_02_15 by Satya Prasad
-% Questions or comments? szm888@psu.edu
-%
+% Author: Satya Prasad
+% Updated: 2025/09/20
 
-flag_check_inputs = 1; % Flag to perform input checking
-%% Check input arguments
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%   _____                   _       
-%  |_   _|                 | |      
-%    | |  _ __  _ __  _   _| |_ ___ 
-%    | | | '_ \| '_ \| | | | __/ __|
-%   _| |_| | | | |_) | |_| | |_\__ \
-%  |_____|_| |_| .__/ \__,_|\__|___/
-%              | |                  
-%              |_| 
-% See: http://patorjk.com/software/taag/#p=display&f=Big&t=Inputs
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-if flag_check_inputs
-    % Are there the right number of inputs?
-    if 6>nargin || 7<nargin
-        error('Incorrect number of input arguments')
-    end
-end
+MIN_NARGIN = 6;
+MAX_NARGIN = 7;
 
-if 7 == nargin
-    fig_num = varargin{1};
+% Are there the right number of inputs?
+if MIN_NARGIN>nargin || MAX_NARGIN<nargin
+    error('Incorrect number of input arguments')
+end % NOTE: END IF statement 'MIN_NARGIN>nargin || MAX_NARGIN<nargin'
+
+if MAX_NARGIN==nargin
+    fig_num = varargin{end};
 else
     fig = figure;
     fig_num = fig.Number;
-end
+end % NOTE: END IF statement 'MAX_NARGIN==nargin'
 
 %% Plot the noise signal
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -102,4 +86,4 @@ ax = gca;
 ax.XAxis.FontSize = 11;
 ax.YAxis.FontSize = 11;
 
-end
+end % NOTE: END function 'fcn_AVAR_plotCompareDAVAR'
