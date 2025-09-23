@@ -19,7 +19,7 @@ function fcn_AVAR_checkInputsToFunctions(variable,variable_type_string)
 %
 %       'number': A real number.
 %
-%       'non negative': A non-negative number.
+%       'non-negative': A non-negative number.
 %
 %       'positive': A positive number.
 %

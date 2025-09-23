@@ -33,7 +33,7 @@ fcn_AVAR_synthesizeFlicker(flicker_noise_coefficient,flicker_frequency,...
 %% Example 3: Increase 'flicker_frequency'
 flicker_noise_coefficient = 0.0224; % [unit/s]
 flicker_frequency         = 0.02; % [Hz]
-sampling_frequency        = 20; % [Hz]
+sampling_frequency        = 20.3; % [Hz]
 number_of_time_steps      = 1000;
 
 fcn_AVAR_synthesizeFlicker(flicker_noise_coefficient,flicker_frequency,...
@@ -42,7 +42,7 @@ fcn_AVAR_synthesizeFlicker(flicker_noise_coefficient,flicker_frequency,...
 %% Example 4: Increase 'flicker_noise_coefficient'
 flicker_noise_coefficient = 0.0448; % [unit/s]
 flicker_frequency         = 0.01; % [Hz]
-sampling_frequency        = 20; % [Hz]
+sampling_frequency        = 20.3; % [Hz]
 number_of_time_steps      = 1000;
 
 fcn_AVAR_synthesizeFlicker(flicker_noise_coefficient,flicker_frequency,...

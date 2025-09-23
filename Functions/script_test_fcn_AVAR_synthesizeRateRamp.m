@@ -30,7 +30,7 @@ fcn_AVAR_synthesizeRateRamp(rate_ramp_noise_coefficient,sampling_frequency,...
 
 %% Example 3: Increase 'rate_ramp_noise_coefficient'
 rate_ramp_noise_coefficient = 1e-06; % [unit/s^2]
-sampling_frequency          = 20; % [Hz]
+sampling_frequency          = 20.3; % [Hz]
 number_of_time_steps        = 1000;
 
 fcn_AVAR_synthesizeRateRamp(rate_ramp_noise_coefficient,sampling_frequency,...

@@ -38,13 +38,13 @@ if MIN_NARGIN>nargin || MAX_NARGIN<nargin
 end % NOTE: END IF statement 'MIN_NARGIN>nargin || MAX_NARGIN<nargin'
 
 if MAX_NARGIN==nargin && 0<varargin{end}
-    flag_do_debug = 1; % Flag to plot the results for debugging
+    flag_do_debug = 1; % Flag for debugging
     flag_do_plot  = 1; % Flag to plot the results
     flag_check_inputs = 1; % Flag to perform input checking
     
     fig_num = varargin{end};
 else
-    flag_do_debug = 0; % Flag to plot the results for debugging
+    flag_do_debug = 0; % Flag for debugging
     flag_do_plot  = 0; % Flag to plot the results
     flag_check_inputs = 0; % Flag to perform input checking
 end % NOTE: END IF statement 'MAX_NARGIN==nargin && 0<varargin{end}'

@@ -20,7 +20,7 @@ number_of_time_steps    = 1000;
 fcn_AVAR_synthesizeRandomWalk(random_walk_coefficient,sampling_frequency,...
     number_of_time_steps,12345); % synthesize random walk
 
-%% Example 2: Increase 'sampling frequency'
+%% Example 2: Increase 'sampling_frequency'
 random_walk_coefficient = 0.025; % [unit/sqrt(s)]
 sampling_frequency      = 40; % [Hz]
 number_of_time_steps    = 1000;
@@ -28,15 +28,15 @@ number_of_time_steps    = 1000;
 fcn_AVAR_synthesizeRandomWalk(random_walk_coefficient,sampling_frequency,...
     number_of_time_steps,12346); % synthesize random walk
 
-%% Example 3: Increase 'random walk coefficient'
+%% Example 3: Increase 'random_walk_coefficient'
 random_walk_coefficient = 0.05; % [unit/sqrt(s)]
-sampling_frequency      = 20; % [Hz]
+sampling_frequency      = 20.3; % [Hz]
 number_of_time_steps    = 1000;
 
 fcn_AVAR_synthesizeRandomWalk(random_walk_coefficient,sampling_frequency,...
     number_of_time_steps,12347); % synthesize random walk
 
-%% Example 4: Error in 'random walk coefficient'
+%% Example 4: Error in 'random_walk_coefficient'
 random_walk_coefficient = -0.025; % [unit/sqrt(s)]
 sampling_frequency      = 20; % [Hz]
 number_of_time_steps    = 1000;

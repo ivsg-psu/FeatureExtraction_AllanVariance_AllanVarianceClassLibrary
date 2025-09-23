@@ -37,13 +37,13 @@ if MIN_NARGIN>nargin || MAX_NARGIN<nargin
 end % NOTE: END IF statement 'MIN_NARGIN>nargin || MAX_NARGIN<nargin'
 
 if MAX_NARGIN==nargin && 0<varargin{end}
-    flag_do_debug = 1; % Flag to plot the results for debugging
+    flag_do_debug = 1; % Flag for debugging
     flag_do_plot  = 1; % Flag to plot the results
     flag_check_inputs = 1; % Flag to perform input checking
     
     fig_num = varargin{end};
 else
-    flag_do_debug = 0; % Flag to plot the results for debugging
+    flag_do_debug = 0; % Flag for debugging
     flag_do_plot  = 0; % Flag to plot the results
     flag_check_inputs = 0; % Flag to perform input checking
 end % NOTE: END IF statement 'MAX_NARGIN==nargin && 0<varargin{end}'
@@ -119,7 +119,7 @@ end % NOTE: END IF statement 'flag_check_inputs'
 %% Derived parameters
 sampling_interval    = 1/sampling_frequency; % [seconds]
 decay_factor         = exp(-sampling_interval/time_constant);
-variance_white_noise = (diffusion_coeffcient^2*time_constant/2)*...
+variance_white_noise = ((diffusion_coeffcient^2)*time_constant/2)*...
                        (1-decay_factor^2);
 
 %% Noise synthesis: Mean Reverting Random Walk

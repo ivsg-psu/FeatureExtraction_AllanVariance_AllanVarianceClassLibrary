@@ -40,13 +40,13 @@ if MIN_NARGIN>nargin || MAX_NARGIN<nargin
 end % NOTE: END IF statement 'MIN_NARGIN>nargin || MAX_NARGIN<nargin'
 
 if MAX_NARGIN==nargin && 0<varargin{end}
-    flag_do_debug = 1; % Flag to plot the results for debugging
+    flag_do_debug = 1; % Flag for debugging
     flag_do_plot  = 1; % Flag to plot the results
     flag_check_inputs = 1; % Flag to perform input checking
     
     fig_num = varargin{end};
 else
-    flag_do_debug = 0; % Flag to plot the results for debugging
+    flag_do_debug = 0; % Flag for debugging
     flag_do_plot  = 0; % Flag to plot the results
     flag_check_inputs = 0; % Flag to perform input checking
 end % NOTE: END IF statement 'MAX_NARGIN==nargin && 0<varargin{end}'
@@ -133,12 +133,14 @@ end % NOTE: END IF statement 'flag_check_inputs'
 %% Derived parameters
 sampling_interval = 1/sampling_frequency; % [seconds]
 time_vector       = sampling_interval*(0:number_of_time_steps-1)';
+% variance of white noise
+variance_white_noise = power_spectral_density*sampling_frequency;
 
 %% Input signal
-input_signal    = signal_amplitude*sin(2*pi*signal_frequency*time_vector);
-[white_noise,~] = fcn_AVAR_synthesizeWhiteNoise(power_spectral_density,...
-                  sampling_frequency,number_of_time_steps);
-input_signal    = input_signal + white_noise;
+mean_white_noise = 0; % default value
+white_noise  = normrnd(mean_white_noise,sqrt(variance_white_noise),...
+                       number_of_time_steps,1); % white noise
+input_signal = signal_amplitude*sin(2*pi*signal_frequency*time_vector) + white_noise;
 
 %% Determine "q" based on condition of whiteness
 % Model quantization noise as white noise

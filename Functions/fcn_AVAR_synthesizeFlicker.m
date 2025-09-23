@@ -39,13 +39,13 @@ if MIN_NARGIN>nargin || MAX_NARGIN<nargin
 end % NOTE: END IF statement 'MIN_NARGIN>nargin || MAX_NARGIN<nargin'
 
 if MAX_NARGIN==nargin && 0<varargin{end}
-    flag_do_debug = 1; % Flag to plot the results for debugging
+    flag_do_debug = 1; % Flag for debugging
     flag_do_plot  = 1; % Flag to plot the results
     flag_check_inputs = 1; % Flag to perform input checking
     
     fig_num = varargin{end};
 else
-    flag_do_debug = 0; % Flag to plot the results for debugging
+    flag_do_debug = 0; % Flag for debugging
     flag_do_plot  = 0; % Flag to plot the results
     flag_check_inputs = 0; % Flag to perform input checking
 end % NOTE: END IF statement 'MAX_NARGIN==nargin && 0<varargin{end}'
@@ -127,7 +127,7 @@ sampling_interval      = 1/sampling_frequency; % [seconds]
 
 %% Noise synthesis: Flicker Noise
 % IIR filter coefficients
-a_vector = zeros(number_of_terms,1);
+a_vector = zeros(1,number_of_terms);
 for k = 1:number_of_terms
     if 1==k
         a_vector(k) = (k-1-alpha/2)*(1/k); % a_1 with assumption a_0 = 1;
@@ -139,7 +139,7 @@ end % NOTE: END FOR loop 'number_of_terms'
 mean_white_noise = 0; % default value
 white_noise   = normrnd(mean_white_noise,sqrt(variance_white_noise),...
                         number_of_time_steps,1); % white noise
-flicker_noise = filter(1,[1,a_vector'],white_noise); % flicker_noise
+flicker_noise = filter(1,[1,a_vector],white_noise); % flicker_noise
 bias_instability = cumsum(flicker_noise*sampling_interval); % bias instability
 time_vector   = sampling_interval*(0:number_of_time_steps-1)';
 

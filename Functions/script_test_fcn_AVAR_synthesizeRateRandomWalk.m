@@ -30,7 +30,7 @@ fcn_AVAR_synthesizeRateRandomWalk(rate_random_walk_coefficient,sampling_frequenc
 
 %% Example 3: Increase 'rate_random_walk_coefficient'
 rate_random_walk_coefficient = 0.0002; % [unit/s^(3/2)]
-sampling_frequency         = 20; % [Hz]
+sampling_frequency         = 20.3; % [Hz]
 number_of_time_steps       = 1000;
 
 fcn_AVAR_synthesizeRateRandomWalk(rate_random_walk_coefficient,sampling_frequency,....
