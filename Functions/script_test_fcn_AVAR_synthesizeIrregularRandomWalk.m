@@ -1,16 +1,36 @@
 %% script_test_fcn_AVAR_synthesizeIrregularRandomWalk.m
 % This script tests the function 'fcn_AVAR_synthesizeIrregularRandomWalk'
 %
-% Author: Satya Prasad
-% Updated: 2025/09/20
+% Author:  Satya Prasad (spmaddipatla@gmail.com)
+% Updated: 2026/01/19
 
 %% Prepare workspace
 clear all %#ok<CLALL>
 close all
 clc
 
+%% Set environment flags for input checking
+% These are values to set if we want to check inputs or do debugging
+setenv('MATLABFLAG_AVAR_FLAG_CHECK_INPUTS','1');
+setenv('MATLABFLAG_AVAR_FLAG_DO_DEBUG','1');
+
 %% Intialization
 rng('default') % set random seeds
+
+%% Code demos start here
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%   _____                              ____   __    _____          _
+%  |  __ \                            / __ \ / _|  / ____|        | |
+%  | |  | | ___ _ __ ___   ___  ___  | |  | | |_  | |     ___   __| | ___
+%  | |  | |/ _ \ '_ ` _ \ / _ \/ __| | |  | |  _| | |    / _ \ / _` |/ _ \
+%  | |__| |  __/ | | | | | (_) \__ \ | |__| | |   | |___| (_) | (_| |  __/
+%  |_____/ \___|_| |_| |_|\___/|___/  \____/|_|    \_____\___/ \__,_|\___|
+%
+%
+% See: https://patorjk.com/software/taag/#p=display&f=Big&t=Demos%20Of%20Code
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% DEMO figures start with 12344
 
 %% Example 1-1: Reference (nonuniform_timestamp)
 random_walk_coefficient = 0.025; % [unit/sqrt(s)]
@@ -87,7 +107,7 @@ upsampling_factor       = 25;
 ireg_time_vector        = [];
 
 fcn_AVAR_synthesizeIrregularRandomWalk(random_walk_coefficient,sampling_frequency,...
-    number_of_time_steps,synthesis_method,upsampling_factor,ireg_time_vector,12350); % synthesize random walk
+    number_of_time_steps,synthesis_method,upsampling_factor,ireg_time_vector,12349); % synthesize random walk
 
 %% Example 7: Error in 'number_of_time_steps'
 random_walk_coefficient = 0.025; % [unit/sqrt(s)]
@@ -98,7 +118,7 @@ upsampling_factor       = 25;
 ireg_time_vector        = [];
 
 fcn_AVAR_synthesizeIrregularRandomWalk(random_walk_coefficient,sampling_frequency,...
-    number_of_time_steps,synthesis_method,upsampling_factor,ireg_time_vector,12351); % synthesize random walk
+    number_of_time_steps,synthesis_method,upsampling_factor,ireg_time_vector,12349); % synthesize random walk
 
 %% Example 8: Error in 'upsampling_factor'
 random_walk_coefficient = 0.025; % [unit/sqrt(s)]
@@ -109,7 +129,7 @@ upsampling_factor       = -25;
 ireg_time_vector        = [];
 
 fcn_AVAR_synthesizeIrregularRandomWalk(random_walk_coefficient,sampling_frequency,...
-    number_of_time_steps,synthesis_method,upsampling_factor,ireg_time_vector,12352); % synthesize random walk
+    number_of_time_steps,synthesis_method,upsampling_factor,ireg_time_vector,12349); % synthesize random walk
 
 %% Example 9: Error in 'ireg_time_vector'
 random_walk_coefficient = 0.025; % [unit/sqrt(s)]
@@ -120,4 +140,4 @@ upsampling_factor       = 25;
 ireg_time_vector        = -1;
 
 fcn_AVAR_synthesizeIrregularRandomWalk(random_walk_coefficient,sampling_frequency,...
-    number_of_time_steps,synthesis_method,upsampling_factor,ireg_time_vector,12353); % synthesize random walk
+    number_of_time_steps,synthesis_method,upsampling_factor,ireg_time_vector,12349); % synthesize random walk

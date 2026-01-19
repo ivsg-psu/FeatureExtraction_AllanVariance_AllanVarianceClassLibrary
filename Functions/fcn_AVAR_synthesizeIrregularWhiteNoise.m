@@ -27,7 +27,7 @@ function [ireg_white_noise,ireg_time_vector] = ...
 %   'missing_data' method.
 %   ireg_time_vector: A 'number_of_time_steps x 1' vector of time 
 %   corresponding to 'ireg_white_noise'. It can be empty.
-%   varargin: figure number for debugging. 'non-positive' means no debugging.
+%   varargin: figure number for debugging.
 %
 % OUTPUTS:
 %   ireg_white_noise: A 'number_of_time_steps x 1' vector of irregularly 
@@ -39,33 +39,36 @@ function [ireg_white_noise,ireg_time_vector] = ...
 %   See the script:
 %       script_test_fcn_AVAR_synthesizeIrregularWhiteNoise.m for a full test suite.
 %
-% Author: Satya Prasad
-% Updated: 2025/09/20
+% Author:  Satya Prasad (spmaddipatla@gmail.com)
+% Updated: 2026/01/19
 
-MIN_NARGIN = 6;
-MAX_NARGIN = 7;
+%% Debugging and Input checks
 
-% Are there the right number of inputs?
-if MIN_NARGIN>nargin || MAX_NARGIN<nargin
-    error('Incorrect number of input arguments')
-end % NOTE: END IF statement 'MIN_NARGIN>nargin || MAX_NARGIN<nargin'
-
-if MAX_NARGIN==nargin && 0<varargin{end}
-    flag_do_debug = 1; % Flag for debugging
-    flag_do_plot  = 1; % Flag to plot the results
-    flag_check_inputs = 1; % Flag to perform input checking
-    
-    fig_num = varargin{end};
-else
-    flag_do_debug = 0; % Flag for debugging
-    flag_do_plot  = 0; % Flag to plot the results
+% Check if flag_max_speed set. This occurs if the fig_num variable input
+% argument (varargin) is given a number of -1, which is not a valid figure
+% number.
+MIN_NARGIN = 6; % The smallest Number of argument inputs to the function
+MAX_NARGIN = 7; % The largest Number of argument inputs to the function
+flag_max_speed = 0; % The default. This runs code with all error checking
+flag_do_debug  = 0; % The default. This runs code with no plotting
+if (nargin==MAX_NARGIN && isequal(varargin{end},-1))
     flag_check_inputs = 0; % Flag to perform input checking
-end % NOTE: END IF statement 'MAX_NARGIN==nargin && 0<varargin{end}'
+    flag_max_speed = 1;
+else
+    % Check to see if we are externally setting debug mode to be "on"
+    flag_check_inputs = 1; % Flag to perform input checking
+    MATLABFLAG_LAPS_FLAG_DO_DEBUG = getenv("MATLABFLAG_AVAR_FLAG_DO_DEBUG");
+    MATLABFLAG_LAPS_FLAG_CHECK_INPUTS = getenv("MATLABFLAG_AVAR_FLAG_CHECK_INPUTS");
+    if ~isempty(MATLABFLAG_LAPS_FLAG_DO_DEBUG) && ~isempty(MATLABFLAG_LAPS_FLAG_CHECK_INPUTS)
+        flag_do_debug = str2double(MATLABFLAG_LAPS_FLAG_DO_DEBUG);
+        flag_check_inputs = str2double(MATLABFLAG_LAPS_FLAG_CHECK_INPUTS);
+    end % NOTE: END IF statment '~isempty(MATLABFLAG_LAPS_FLAG_DO_DEBUG) && ~isempty(MATLABFLAG_LAPS_FLAG_CHECK_INPUTS)'
+end % NOTE: END IF statment '(nargin==MAX_NARGIN && isequal(varargin{end},-1))'
 
-if flag_do_debug
+if 1==flag_do_debug % If debugging is on, print on entry/exit to the function
     st = dbstack; %#ok<*UNRCH>
     fprintf(1, 'STARTING function: %s, in file: %s\n', st(1).name, st(1).file);
-end % NOTE: END IF statement 'flag_do_debug'
+end % NOTE: END IF statment 'flag_do_debug'
 
 %% Check input arguments
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -79,41 +82,19 @@ end % NOTE: END IF statement 'flag_do_debug'
 %              |_| 
 % See: http://patorjk.com/software/taag/#p=display&f=Big&t=Inputs
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-if flag_check_inputs
-    % Check input type and domain
-    try
-        fcn_AVAR_checkInputsToFunctions(power_spectral_density,'positive');
-    catch ME
-        assert(strcmp(ME.message,...
-            'The power_spectral_density input must be a positive number'));
-        fprintf(1, '%s\n\n', ME.message)
-        return;
-    end
-    try
-        fcn_AVAR_checkInputsToFunctions(sampling_frequency,'positive');
-    catch ME
-        assert(strcmp(ME.message,...
-            'The sampling_frequency input must be a positive number'));
-        fprintf(1, '%s\n\n', ME.message)
-        return;
-    end
-    try
-        fcn_AVAR_checkInputsToFunctions(number_of_time_steps,'positive integer');
-    catch ME
-        assert(strcmp(ME.message,...
-            'The number_of_time_steps input must be a positive integer'));
-        fprintf(1, '%s\n\n', ME.message)
-        return;
-    end
+if (0==flag_max_speed && 1==flag_check_inputs)
+    % Are there the right number of inputs?
+    narginchk(MIN_NARGIN,MAX_NARGIN);
+    
+    % Check the 'power_spectral_density' input
+    fcn_DebugTools_checkInputsToFunctions(power_spectral_density,'1column_of_strictlypositive_of_numbers',1)
+    % Check the 'sampling_frequency' input
+    fcn_DebugTools_checkInputsToFunctions(sampling_frequency,'1column_of_strictlypositive_of_numbers',1)
+    % Check the 'number_of_time_steps' input
+    fcn_DebugTools_checkInputsToFunctions(number_of_time_steps,'1column_of_strictlypositive_of_integers',1)
+    % Check the 'upsampling_factor' input
     if ~isempty(upsampling_factor)
-        try
-            fcn_AVAR_checkInputsToFunctions(upsampling_factor,'positive');
-        catch ME
-            assert(strcmp(ME.message,...
-                'The upsampling_factor input must be a positive number'));
-            fprintf(1, '%s\n\n', ME.message)
-            return;
-        end
+        fcn_DebugTools_checkInputsToFunctions(upsampling_factor,'1column_of_strictlypositive_of_numbers',1)
     end % NOTE: END IF statement '~isempty(upsampling_factor)'
     if ~isempty(ireg_time_vector)
         try
@@ -124,8 +105,18 @@ if flag_check_inputs
             fprintf(1, '%s\n\n', ME.message)
             return;
         end
-    end
-end % NOTE: END IF statement 'flag_check_inputs'
+    end % NOTE: END IF statement '~isempty(ireg_time_vector)'
+end % NOTE: END IF statement '(0==flag_max_speed && 1==flag_check_inputs)'
+
+% Does user want to show the plots?
+flag_do_plots = 0; % Default is to NOT show plots
+if (0==flag_max_speed && nargin==MAX_NARGIN)
+    temp = varargin{end};
+    if ~isempty(temp) % Did the user NOT give an empty figure number?
+        fig_num = temp;
+        flag_do_plots = 1;
+    end % NOTE: END IF statement '~isempty(temp)'
+end % NOTE: END IF statement '(0==flag_max_speed && nargin==MAX_NARGIN)'
 
 %% Synthesize irregularly sampled White Noise
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -160,7 +151,7 @@ if strcmp(synthesis_method,'missing_data')
     else
         indices_of_irregularly_sampled_data = ...
             round(actual_frequency*ireg_time_vector)+1;
-    end % NOTE: END IF statement 'isnan(ireg_time_vector)'
+    end % NOTE: END IF statement 'isempty(ireg_time_vector)'
     % irregularly sampled white noise
     ireg_white_noise = white_noise(indices_of_irregularly_sampled_data);
     
@@ -172,8 +163,10 @@ elseif strcmp(synthesis_method,'nonuniform_timestamp')
     %% Noise synthesis: White Noise
     ireg_white_noise = normrnd(mean_white_noise,sqrt(variance_white_noise),...
                                number_of_time_steps,1); % white noise
-    ireg_time_vector = sampling_interval*(number_of_time_steps-1)*sort(rand(number_of_time_steps,1));
-end % NOTE: END IF statement 'strcmp(synthesis_method,'upsampling')'
+    if isempty(ireg_time_vector)
+        ireg_time_vector = sampling_interval*(number_of_time_steps-1)*sort(rand(number_of_time_steps,1));
+    end % NOTE: END IF statement 'isempty(ireg_time_vector)'
+end % NOTE: END IF statement 'strcmp(synthesis_method,'missing_data')'
 
 %% Any debugging?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -186,7 +179,7 @@ end % NOTE: END IF statement 'strcmp(synthesis_method,'upsampling')'
 %                            __/ |
 %                           |___/ 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-if flag_do_plot
+if flag_do_plots
     mag_lb = min(ireg_white_noise);
     mag_ub = max(ireg_white_noise);
     mag_range = mag_ub-mag_lb;
@@ -203,10 +196,10 @@ if flag_do_plot
     xlabel('Time $[s]$','Interpreter','latex','FontSize',18)
     xlim([ireg_time_vector(1) ireg_time_vector(end)])
     ylim([mag_lb-0.1*mag_range mag_ub+0.1*mag_range])
-end % NOTE: END IF statement 'flag_do_plot'
+end % NOTE: END IF statement 'flag_do_plots'
 
 if flag_do_debug
-    fprintf(1, 'ENDING function: %s, in file: %s\n\n', st(1).name, st(1).file);
+    fprintf(1,'ENDING function: %s, in file: %s\n\n',st(1).name,st(1).file);
 end % NOTE: END IF statement 'flag_do_debug'
 
 end % NOTE: END function 'fcn_AVAR_synthesizeIrregularWhiteNoise'
