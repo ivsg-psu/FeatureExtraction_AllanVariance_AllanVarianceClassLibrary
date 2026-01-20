@@ -30,29 +30,36 @@ function [output_data, output_weights] = ...
 %   output_data: A Px1 vector of averaged data. Usually P=N.
 %   output_weights: A Px1 vector of weights.
 %
-% Author: Satya Prasad
-% Updated: 2025/09/20
+% Author:  Satya Prasad (spmaddipatla@gmail.com)
+% Updated: 2026/01/19
 
-MIN_NARGIN = 5;
-MAX_NARGIN = 6;
+%% Debugging and Input checks
 
-% Are there the right number of inputs?
-if MIN_NARGIN>nargin || MAX_NARGIN<nargin
-    error('Incorrect number of input arguments')
-end % NOTE: END IF statement 'MIN_NARGIN>nargin || MAX_NARGIN<nargin'
-
-if MAX_NARGIN==nargin && 0<varargin{end}
-    flag_do_debug = 1; % Flag for debugging
-    flag_check_inputs = 1; % Flag to perform input checking
-else
-    flag_do_debug = 0; % Flag for debugging
+% Check if flag_max_speed set. This occurs if the fig_num variable input
+% argument (varargin) is given a number of -1, which is not a valid figure
+% number.
+MIN_NARGIN = 5; % The smallest Number of argument inputs to the function
+MAX_NARGIN = 6; % The largest Number of argument inputs to the function
+flag_max_speed = 0; % The default. This runs code with all error checking
+flag_do_debug  = 0; % The default. This runs code with no plotting
+if (nargin==MAX_NARGIN && isequal(varargin{end},-1))
     flag_check_inputs = 0; % Flag to perform input checking
-end % NOTE: END IF statement 'MAX_NARGIN==nargin && 0<varargin{end}'
+    flag_max_speed = 1;
+else
+    % Check to see if we are externally setting debug mode to be "on"
+    flag_check_inputs = 1; % Flag to perform input checking
+    MATLABFLAG_LAPS_FLAG_DO_DEBUG = getenv("MATLABFLAG_AVAR_FLAG_DO_DEBUG");
+    MATLABFLAG_LAPS_FLAG_CHECK_INPUTS = getenv("MATLABFLAG_AVAR_FLAG_CHECK_INPUTS");
+    if ~isempty(MATLABFLAG_LAPS_FLAG_DO_DEBUG) && ~isempty(MATLABFLAG_LAPS_FLAG_CHECK_INPUTS)
+        flag_do_debug = str2double(MATLABFLAG_LAPS_FLAG_DO_DEBUG);
+        flag_check_inputs = str2double(MATLABFLAG_LAPS_FLAG_CHECK_INPUTS);
+    end % NOTE: END IF statment '~isempty(MATLABFLAG_LAPS_FLAG_DO_DEBUG) && ~isempty(MATLABFLAG_LAPS_FLAG_CHECK_INPUTS)'
+end % NOTE: END IF statment '(nargin==MAX_NARGIN && isequal(varargin{end},-1))'
 
-if flag_do_debug
+if 1==flag_do_debug % If debugging is on, print on entry/exit to the function
     st = dbstack; %#ok<*UNRCH>
     fprintf(1, 'STARTING function: %s, in file: %s\n', st(1).name, st(1).file);
-end % NOTE: END IF statement 'flag_do_debug'
+end % NOTE: END IF statment 'flag_do_debug'
 
 %% Check input arguments
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -66,8 +73,10 @@ end % NOTE: END IF statement 'flag_do_debug'
 %              |_| 
 % See: http://patorjk.com/software/taag/#p=display&f=Big&t=Inputs
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-if flag_check_inputs
-    % Check the input type and domain
+if (0==flag_max_speed && 1==flag_check_inputs)
+    % Are there the right number of inputs?
+    narginchk(MIN_NARGIN,MAX_NARGIN);
+    
     try
         fcn_AVAR_checkInputsToFunctions(dependent_variable,'avar data');
     catch ME
@@ -88,35 +97,17 @@ if flag_check_inputs
     if numel(dependent_variable)~=numel(independent_variable)
         error('The %s and %s input must be of same length', inputname(1), inputname(2));
     end
-    try
-        fcn_AVAR_checkInputsToFunctions(decimation,'positive');
-    catch ME
-        assert(strcmp(ME.message,...
-            'The decimation input must be a positive number'));
-        fprintf(1, '%s\n\n', ME.message)
-        return;
-    end
+    % Check the 'decimation' input
+    fcn_DebugTools_checkInputsToFunctions(decimation,'1column_of_strictlypositive_of_numbers',1)
     if ~isnan(min_independent_variable)
-        try
-            fcn_AVAR_checkInputsToFunctions(min_independent_variable,'non negative');
-        catch ME
-            assert(strcmp(ME.message,...
-                'The min_independent_variable input must be a non-negative number'));
-            fprintf(1, '%s\n\n', ME.message)
-            return;
-        end
-    end
+        % Check the 'min_independent_variable' input
+        fcn_DebugTools_checkInputsToFunctions(min_independent_variable,'1column_of_positive_of_numbers',1)
+    end % NOTE: END IF statement '~isnan(min_independent_variable)'
     if ~isnan(max_independent_variable)
-        try
-            fcn_AVAR_checkInputsToFunctions(max_independent_variable,'positive');
-        catch ME
-            assert(strcmp(ME.message,...
-                'The max_independent_variable input must be a positive number'));
-            fprintf(1, '%s\n\n', ME.message)
-            return;
-        end
-    end
-end % NOTE: END IF statement 'flag_check_inputs'
+        % Check the 'max_independent_variable' input
+        fcn_DebugTools_checkInputsToFunctions(max_independent_variable,'1column_of_strictlypositive_of_numbers',1)
+    end % NOTE: END IF statement '~isnan(max_independent_variable)'
+end % NOTE: END IF statement '(0==flag_max_speed && 1==flag_check_inputs)'
 
 %% Convert irregularly sampled data to regularly sampled weighted data
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

@@ -1,8 +1,8 @@
 %% script_test_fcn_AVAR_characterizeQuantization.m
 % This script tests the function 'fcn_AVAR_characterizeQuantization'
 %
-% Author: Satya Prasad
-% Updated: 2025/09/20
+% Author:  Satya Prasad (spmaddipatla@gmail.com)
+% Updated: 2026/01/19
 
 %% Prepare workspace
 clear all %#ok<CLALL>
@@ -11,6 +11,20 @@ clc
 
 %% Intialization
 rng('default') % set random seeds
+
+%% Code demos start here
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%   _____                              ____   __    _____          _
+%  |  __ \                            / __ \ / _|  / ____|        | |
+%  | |  | | ___ _ __ ___   ___  ___  | |  | | |_  | |     ___   __| | ___
+%  | |  | |/ _ \ '_ ` _ \ / _ \/ __| | |  | |  _| | |    / _ \ / _` |/ _ \
+%  | |__| |  __/ | | | | | (_) \__ \ | |__| | |   | |___| (_) | (_| |  __/
+%  |_____/ \___|_| |_| |_|\___/|___/  \____/|_|    \_____\___/ \__,_|\___|
+%
+%
+% See: https://patorjk.com/software/taag/#p=display&f=Big&t=Demos%20Of%20Code
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 %% Define constants and parameters
 K = 1; % Should be in the range (1,2)
@@ -30,7 +44,7 @@ p = floor(log2(number_of_time_steps));
 list_of_correlation_intervals = 2.^(0:p-2)'; % A vector of correlation intervals
 list_of_correlation_time      = list_of_correlation_intervals/sampling_frequency; % A vector of correlation time
 
-avar = fcn_AVAR_avar(rate_quantization_noise,list_of_correlation_intervals); % calculate allan variance
+avar = fcn_AVAR_avar(rate_quantization_noise(1:end-1),list_of_correlation_intervals); % calculate allan variance
 
 %% Noise characterization: Quantization Noise
 est_quantization_noise_coefficient = fcn_AVAR_characterizeQuantization(avar, ...

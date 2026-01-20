@@ -1,19 +1,35 @@
 %% script_test_fcn_AVAR_avarQuantization.m
 % This script tests 'fcn_AVAR_avarQuantization'
 %
-% Author: Satya Prasad
-% Updated: 2025/09/20
+% Author:  Satya Prasad (spmaddipatla@gmail.com)
+% Updated: 2026/01/19
 
 %% Prepare workspace
 clear all %#ok<CLALL>
 close all
 clc
 
-%% Add path to dependencies
-addpath('../Utilities')
+%% Set environment flags for input checking
+% These are values to set if we want to check inputs or do debugging
+setenv('MATLABFLAG_AVAR_FLAG_CHECK_INPUTS','1');
+setenv('MATLABFLAG_AVAR_FLAG_DO_DEBUG','1');
 
 %% Intialization
 rng('default') % set random seeds
+
+%% Code demos start here
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%   _____                              ____   __    _____          _
+%  |  __ \                            / __ \ / _|  / ____|        | |
+%  | |  | | ___ _ __ ___   ___  ___  | |  | | |_  | |     ___   __| | ___
+%  | |  | |/ _ \ '_ ` _ \ / _ \/ __| | |  | |  _| | |    / _ \ / _` |/ _ \
+%  | |__| |  __/ | | | | | (_) \__ \ | |__| | |   | |___| (_) | (_| |  __/
+%  |_____/ \___|_| |_| |_|\___/|___/  \____/|_|    \_____\___/ \__,_|\___|
+%
+%
+% See: https://patorjk.com/software/taag/#p=display&f=Big&t=Demos%20Of%20Code
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 number_of_time_steps = 16385;
 p = floor(log2(number_of_time_steps));
@@ -32,7 +48,7 @@ list_of_correlation_time = list_of_correlation_intervals/sampling_frequency;
     power_spectral_density,sampling_frequency,number_of_time_steps); % synthesize quantization noise
 
 % estimate AVAR
-avar_estimated  = fcn_AVAR_avar(rate_quantization_noise,list_of_correlation_intervals,12345);
+avar_estimated  = fcn_AVAR_avar(rate_quantization_noise(1:end-1),list_of_correlation_intervals,12345);
 % actual AVAR
 avar_calculated = fcn_AVAR_avarQuantization(quantization_noise_coefficient,...
                     list_of_correlation_time,12346);

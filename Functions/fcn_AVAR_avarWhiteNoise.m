@@ -20,33 +20,36 @@ function avar_white_noise = fcn_AVAR_avarWhiteNoise(power_spectral_density,...
 %   See the script:
 %       script_test_fcn_AVAR_avarWhiteNoise.m for a full test suite.
 %
-% Author: Satya Prasad
-% Updated: 2025/09/20
+% Author:  Satya Prasad (spmaddipatla@gmail.com)
+% Updated: 2026/01/19
 
-MIN_NARGIN = 2;
-MAX_NARGIN = 3;
+%% Debugging and Input checks
 
-% Are there the right number of inputs?
-if MIN_NARGIN>nargin || MAX_NARGIN<nargin
-    error('Incorrect number of input arguments')
-end % NOTE: END IF statement 'MIN_NARGIN>nargin || MAX_NARGIN<nargin'
-
-if MAX_NARGIN==nargin && 0<varargin{end}
-    flag_do_debug = 1; % Flag for debugging
-    flag_do_plot  = 1; % Flag to plot the results
-    flag_check_inputs = 1; % Flag to perform input checking
-    
-    fig_num = varargin{end};
-else
-    flag_do_debug = 0; % Flag for debugging
-    flag_do_plot  = 0; % Flag to plot the results
+% Check if flag_max_speed set. This occurs if the fig_num variable input
+% argument (varargin) is given a number of -1, which is not a valid figure
+% number.
+MIN_NARGIN = 2; % The smallest Number of argument inputs to the function
+MAX_NARGIN = 3; % The largest Number of argument inputs to the function
+flag_max_speed = 0; % The default. This runs code with all error checking
+flag_do_debug  = 0; % The default. This runs code with no plotting
+if (nargin==MAX_NARGIN && isequal(varargin{end},-1))
     flag_check_inputs = 0; % Flag to perform input checking
-end % NOTE: END IF statement 'MAX_NARGIN==nargin && 0<varargin{end}'
+    flag_max_speed = 1;
+else
+    % Check to see if we are externally setting debug mode to be "on"
+    flag_check_inputs = 1; % Flag to perform input checking
+    MATLABFLAG_LAPS_FLAG_DO_DEBUG = getenv("MATLABFLAG_AVAR_FLAG_DO_DEBUG");
+    MATLABFLAG_LAPS_FLAG_CHECK_INPUTS = getenv("MATLABFLAG_AVAR_FLAG_CHECK_INPUTS");
+    if ~isempty(MATLABFLAG_LAPS_FLAG_DO_DEBUG) && ~isempty(MATLABFLAG_LAPS_FLAG_CHECK_INPUTS)
+        flag_do_debug = str2double(MATLABFLAG_LAPS_FLAG_DO_DEBUG);
+        flag_check_inputs = str2double(MATLABFLAG_LAPS_FLAG_CHECK_INPUTS);
+    end % NOTE: END IF statment '~isempty(MATLABFLAG_LAPS_FLAG_DO_DEBUG) && ~isempty(MATLABFLAG_LAPS_FLAG_CHECK_INPUTS)'
+end % NOTE: END IF statment '(nargin==MAX_NARGIN && isequal(varargin{end},-1))'
 
-if flag_do_debug
+if 1==flag_do_debug % If debugging is on, print on entry/exit to the function
     st = dbstack; %#ok<*UNRCH>
     fprintf(1, 'STARTING function: %s, in file: %s\n', st(1).name, st(1).file);
-end % NOTE: END IF statement 'flag_do_debug'
+end % NOTE: END IF statment 'flag_do_debug'
 
 %% Check input arguments
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -60,16 +63,12 @@ end % NOTE: END IF statement 'flag_do_debug'
 %              |_| 
 % See: http://patorjk.com/software/taag/#p=display&f=Big&t=Inputs
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-if flag_check_inputs
-    % Check input type and domain
-    try
-        fcn_AVAR_checkInputsToFunctions(power_spectral_density,'positive');
-    catch ME
-        assert(strcmp(ME.message,...
-            'The power_spectral_density input must be a positive number'));
-        fprintf(1, '%s\n\n', ME.message)
-        return;
-    end
+if (0==flag_max_speed && 1==flag_check_inputs)
+    % Are there the right number of inputs?
+    narginchk(MIN_NARGIN,MAX_NARGIN);
+    
+    % Check the 'power_spectral_density' input
+    fcn_DebugTools_checkInputsToFunctions(power_spectral_density,'1column_of_strictlypositive_of_numbers',1)
     try
         fcn_AVAR_checkInputsToFunctions(list_of_correlation_time,'correlation time');
     catch ME
@@ -78,7 +77,17 @@ if flag_check_inputs
         fprintf(1, '%s\n\n', ME.message)
         return;
     end
-end % NOTE: END IF statement 'flag_check_inputs'
+end % NOTE: END IF statement '(0==flag_max_speed && 1==flag_check_inputs)'
+
+% Does user want to show the plots?
+flag_do_plots = 0; % Default is to NOT show plots
+if (0==flag_max_speed && nargin==MAX_NARGIN)
+    temp = varargin{end};
+    if ~isempty(temp) % Did the user NOT give an empty figure number?
+        fig_num = temp;
+        flag_do_plots = 1;
+    end % NOTE: END IF statement '~isempty(temp)'
+end % NOTE: END IF statement '(0==flag_max_speed && nargin==MAX_NARGIN)'
 
 %% Calculate AVAR of White Noise
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -103,7 +112,7 @@ avar_white_noise = power_spectral_density./list_of_correlation_time;
 %                            __/ |
 %                           |___/ 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-if flag_do_plot
+if flag_do_plots
     figure(fig_num)
     clf
     width = 540; height = 400; right = 100; bottom = 200;
@@ -114,7 +123,7 @@ if flag_do_plot
     set(gca,'XScale','log','YScale','log','FontSize',13)
     ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',18)
     xlabel('Correlation Time $[s]$','Interpreter','latex','FontSize',18)
-end % NOTE: END IF statement 'flag_do_plot'
+end % NOTE: END IF statement 'flag_do_plots'
 
 if flag_do_debug
     fprintf(1, 'ENDING function: %s, in file: %s\n\n', st(1).name, st(1).file);
