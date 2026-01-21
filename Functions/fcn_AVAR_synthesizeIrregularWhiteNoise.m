@@ -92,6 +92,8 @@ if (0==flag_max_speed && 1==flag_check_inputs)
     fcn_DebugTools_checkInputsToFunctions(sampling_frequency,'1column_of_strictlypositive_of_numbers',1)
     % Check the 'number_of_time_steps' input
     fcn_DebugTools_checkInputsToFunctions(number_of_time_steps,'1column_of_strictlypositive_of_integers',1)
+    % Check the 'synthesis_method' input
+    fcn_DebugTools_checkInputsToFunctions(synthesis_method,'_of_char_strings')
     % Check the 'upsampling_factor' input
     if ~isempty(upsampling_factor)
         fcn_DebugTools_checkInputsToFunctions(upsampling_factor,'1column_of_strictlypositive_of_numbers',1)
