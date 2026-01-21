@@ -101,6 +101,7 @@ This code is still in development (alpha testing)
 ## Contact
 
 Sean Brennan - [sbrennan@psu.edu](sbrennan@psu.edu)
+
 Satya Maddipatla - [spmaddipatla@gmail.com](spmaddipatla@gmail.com)
 
 Project Link: [https://github.com/ivsg-psu/FeatureExtraction_AllanVariance_AllanVarianceClassLibrary](https://github.com/ivsg-psu/FeatureExtraction_AllanVariance_AllanVarianceClassLibrary)
