@@ -40,7 +40,7 @@
       </ul>
     </li>
     <li>
-      <a href="#noise-nynthesis">Noise Synthesis</a>
+      <a href="#noise-synthesis">Noise Synthesis</a>
       <ul>
         <li><a href="#fcn_avar_synthesizewhitenoise">fcn_AVAR_synthesizeWhiteNoise - Synthesizes white noise</li>
         <li><a href="#fcn_avar_synthesizerandomwalk">fcn_AVAR_synthesizeRandomWalk - Synthesizes random walk</li>
