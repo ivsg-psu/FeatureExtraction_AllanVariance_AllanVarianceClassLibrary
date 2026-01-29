@@ -141,7 +141,7 @@ The function fcn_AVAR_synthesizeRateRamp synthesizes rate ramp as a function of 
 The function fcn_AVAR_synthesizeMeanRevertingRW synthesizes mean-reverting random walk as a function of diffusion coefficient, drift coefficient, time constant, and sampling frequency. 
 <pre align="center">
   <img src=".\Images\fcn_AVAR_synthesizeMeanRevertingRW.png" alt="fcn_AVAR_synthesizeMeanRevertingRW picture" width="400" height="300">
-  <figcaption>An example of mean-reverting random walk with a diffusion coefficient of 0.3, drift coefficient of 0.3, and time constant of 1 at 100Hz.</figcaption>
+  <figcaption>An example of mean-reverting random walk with a diffusion coefficient of 0.3, drift coefficient of 0.0, and time constant of 1 at 100Hz.</figcaption>
   <!--font size="-2">Photo by <a href="https://unsplash.com/ko/@samuelchenard?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Samuel Chenard</a> on <a href="https://unsplash.com/photos/Bdc8uzY9EPw?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a></font -->
 </pre>
 
