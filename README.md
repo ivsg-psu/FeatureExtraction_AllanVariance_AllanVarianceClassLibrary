@@ -80,6 +80,93 @@
 
 ***
 
+### Noise Synthesis
+
+#### fcn_AVAR_synthesizeWhiteNoise
+
+The function fcn_AVAR_synthesizeWhiteNoise synthesizes white noise as a function of power spectral density and sampling frequency.
+<pre align="center">
+  <img src=".\Images\fcn_AVAR_synthesizeWhiteNoise.png" alt="fcn_AVAR_synthesizeWhiteNoise picture" width="400" height="300">
+  <figcaption>An example of white noise with a PSD of 0.0025 at 20.3Hz.</figcaption>
+  <!--font size="-2">Photo by <a href="https://unsplash.com/ko/@samuelchenard?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Samuel Chenard</a> on <a href="https://unsplash.com/photos/Bdc8uzY9EPw?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a></font -->
+</pre>
+
+#### fcn_AVAR_synthesizeRandomWalk
+
+The function fcn_AVAR_synthesizeRandomWalk synthesizes random walk as a function of random walk coefficient and sampling frequency.
+<pre align="center">
+  <img src=".\Images\fcn_AVAR_synthesizeRandomWalk.png" alt="fcn_AVAR_synthesizeRandomWalk picture" width="400" height="300">
+  <figcaption>An example of random walk with a noise coefficient of 0.025 at 20.3Hz.</figcaption>
+  <!--font size="-2">Photo by <a href="https://unsplash.com/ko/@samuelchenard?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Samuel Chenard</a> on <a href="https://unsplash.com/photos/Bdc8uzY9EPw?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a></font -->
+</pre>
+
+#### fcn_AVAR_synthesizeRateRandomWalk
+
+The function fcn_AVAR_synthesizeRateRandomWalk synthesizes rate random walk as a function of rate random walk coefficient and sampling frequency.
+<pre align="center">
+  <img src=".\Images\fcn_AVAR_synthesizeRateRandomWalk.png" alt="fcn_AVAR_synthesizeRateRandomWalk picture" width="400" height="300">
+  <figcaption>An example of rate random walk with a noise coefficient of 0.0001 at 20.3Hz.</figcaption>
+  <!--font size="-2">Photo by <a href="https://unsplash.com/ko/@samuelchenard?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Samuel Chenard</a> on <a href="https://unsplash.com/photos/Bdc8uzY9EPw?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a></font -->
+</pre>
+
+#### fcn_AVAR_synthesizeFlicker
+
+The function fcn_AVAR_synthesizeFlicker synthesizes flicker noise as a function of flicker noise coefficient, flicker frequency, and sampling frequency.
+<pre align="center">
+  <img src=".\Images\fcn_AVAR_synthesizeFlicker.png" alt="fcn_AVAR_synthesizeFlicker picture" width="400" height="300">
+  <figcaption>An example of flicker noise with a noise coefficient of 0.0224 and flicker frequency of 0.01Hz at 20.3Hz.</figcaption>
+  <!--font size="-2">Photo by <a href="https://unsplash.com/ko/@samuelchenard?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Samuel Chenard</a> on <a href="https://unsplash.com/photos/Bdc8uzY9EPw?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a></font -->
+</pre>
+
+#### fcn_AVAR_synthesizeQuantization
+
+The function fcn_AVAR_synthesizeQuantization synthesizes quantization noise as a function of power spectral density, signal amplitude, signal frequency, and sampling frequency.
+<pre align="center">
+  <img src=".\Images\fcn_AVAR_synthesizeQuantization.png" alt="fcn_AVAR_synthesizeQuantization picture" width="400" height="300">
+  <figcaption>An example of quantization noise with a power spectral density of 9e-4, signal amplitude of 3, and signal frequency of 1Hz at 20.3Hz.</figcaption>
+  <!--font size="-2">Photo by <a href="https://unsplash.com/ko/@samuelchenard?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Samuel Chenard</a> on <a href="https://unsplash.com/photos/Bdc8uzY9EPw?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a></font -->
+</pre>
+
+#### fcn_AVAR_synthesizeRateRamp
+
+The function fcn_AVAR_synthesizeRateRamp synthesizes rate ramp as a function of rate ramp noise coefficient and sampling frequency.
+<pre align="center">
+  <img src=".\Images\fcn_AVAR_synthesizeRateRamp.png" alt="fcn_AVAR_synthesizeRateRamp picture" width="400" height="300">
+  <figcaption>An example of rate ramp with a noise coefficient of 1e-8 at 20.3Hz.</figcaption>
+  <!--font size="-2">Photo by <a href="https://unsplash.com/ko/@samuelchenard?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Samuel Chenard</a> on <a href="https://unsplash.com/photos/Bdc8uzY9EPw?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a></font -->
+</pre>
+
+#### fcn_AVAR_synthesizeMeanRevertingRW
+
+The function fcn_AVAR_synthesizeMeanRevertingRW synthesizes mean-reverting random walk as a function of diffusion coefficient, drift coefficient, time constant, and sampling frequency. 
+<pre align="center">
+  <img src=".\Images\fcn_AVAR_synthesizeMeanRevertingRW.png" alt="fcn_AVAR_synthesizeMeanRevertingRW picture" width="400" height="300">
+  <figcaption>An example of mean-reverting random walk with a diffusion coefficient of 0.3, drift coefficient of 0.3, and time constant of 1 at 100Hz.</figcaption>
+  <!--font size="-2">Photo by <a href="https://unsplash.com/ko/@samuelchenard?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Samuel Chenard</a> on <a href="https://unsplash.com/photos/Bdc8uzY9EPw?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a></font -->
+</pre>
+
+#### fcn_AVAR_synthesizeIrregularWhiteNoise
+
+The function fcn_AVAR_synthesizeIrregularWhiteNoise synthesizes irregularly sampled white noise as a function of power spectral density, sampling frequency, and synthesis method/parameters.
+<pre align="center">
+  <img src=".\Images\fcn_AVAR_synthesizeIrregularWhiteNoise.png" alt="fcn_AVAR_synthesizeIrregularWhiteNoise picture" width="400" height="300">
+  <figcaption>An example of irregularly sampled white noise with a PSD of 0.0025 at 20Hz (nonuniform_timestamp method).</figcaption>
+  <!--font size="-2">Photo by <a href="https://unsplash.com/ko/@samuelchenard?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Samuel Chenard</a> on <a href="https://unsplash.com/photos/Bdc8uzY9EPw?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a></font -->
+</pre>
+
+#### fcn_AVAR_synthesizeIrregularRandomWalk
+
+The function fcn_AVAR_synthesizeIrregularRandomWalk synthesizes irregularly sampled random walk as a function of random walk coefficient, sampling frequency, and synthesis method/parameters.
+<pre align="center">
+  <img src=".\Images\fcn_AVAR_synthesizeIrregularRandomWalk.png" alt="fcn_AVAR_synthesizeIrregularRandomWalk picture" width="400" height="300">
+  <figcaption>An example of irregularly sampled random walk with a noise coefficient of 0.025 at 20Hz (nonuniform_timestamp method).</figcaption>
+  <!--font size="-2">Photo by <a href="https://unsplash.com/ko/@samuelchenard?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Samuel Chenard</a> on <a href="https://unsplash.com/photos/Bdc8uzY9EPw?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a></font -->
+</pre>
+
+<a href="#featureExtraction_allanvariance_allanvarianceclasslibrary">Back to top</a>
+
+***
+
 <!-- LICENSE -->
 ## License
 
