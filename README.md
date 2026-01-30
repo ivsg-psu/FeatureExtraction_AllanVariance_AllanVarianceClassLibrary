@@ -7,6 +7,18 @@
   <summary><h2 style="display: inline-block">Table of Contents</h2></summary>
   <ol>
     <li>
+      <a href="#getting-started">Getting Started</a>
+      <ul>
+        <li><a href="#installation">Installation</a></li>
+      </ul>
+    </li>
+    <li><a href="structure">Repo Structure</a>
+      <ul>
+        <li><a href="#directories">Directories</li>
+        <li><a href="#dependencies">Dependencies</li>
+      </ul>
+    </li>
+    <li>
       <a href="#allan-variance">Allan Variance</a>
       <ul>
         <li><a href="#fcn_avar_avar">fcn_AVAR_avar - Estimates AVAR of regularly sampled data using standard algorithm</li>
@@ -77,6 +89,41 @@
     <li><a href="#contact">Contact</a></li>
   </ol>
 </details>
+
+***
+
+<!-- GETTING STARTED -->
+## Getting Started
+
+To get a local copy up and running follow these simple steps.
+
+### Installation
+
+<a href="#featureExtraction_allanvariance_allanvarianceclasslibrary">Back to top</a>
+
+***
+
+<!-- STRUCTURE OF THE REPO -->
+### Directories
+
+The following are the top level directories within the repository:
+<ul>
+ <li>/Documents folder: Descriptions of the functionality and usage of the various MATLAB functions and scripts in the repository.</li>
+ <li>/Functions folder: The majority of the code for the point and patch association functionalities are implemented in this directory. All functions as well as test scripts are provided.</li>
+ <li>/Utilities folder: Dependencies that are utilized but not implemented in this repository are placed in the Utilities directory. These can be single files but are most often folders containing other cloned repositories.</li>
+</ul>
+
+<a href="#featureExtraction_allanvariance_allanvarianceclasslibrary">Back to top</a>
+
+***
+
+### Dependencies
+
+* [Errata_Tutorials_DebugTools](https://github.com/ivsg-psu/Errata_Tutorials_DebugTools) - The DebugTools repo is used for the initial automated folder setup, and for input checking and general debugging calls within subfunctions. The repo can be found at: <https://github.com/ivsg-psu/Errata_Tutorials_DebugTools>
+
+    Each should be installed in a folder called "Utilities" under the root folder, namely ./Utilities/DebugTools/. If you wish to put these codes in different directories, the main call stack in script_demo_AVAR.m can be easily modified with strings specifying the different location, but the user will have to make these edits directly.
+
+<a href="#featureExtraction_allanvariance_allanvarianceclasslibrary">Back to top</a>
 
 ***
 
