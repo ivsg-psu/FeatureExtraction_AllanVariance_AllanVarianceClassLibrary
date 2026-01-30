@@ -342,7 +342,7 @@ The function fcn_AVAR_synthesizeIrregularRandomWalk synthesizes irregularly samp
 
 ### Dynamic Allan Variance
 
-These functions estimate DAVAR of either regularly/irregularly sampled data using fast AVAR (FAVAR) algorithms.
+These functions estimate DAVAR of regularly and/or irregularly sampled data using fast AVAR (FAVAR) algorithms.
 
 #### fcn_AVAR_dFavar
 
