@@ -79,14 +79,10 @@
 </details>
 
 ***
-      <ul>
-        <li><a href="#fcn_avar_avarwhitenoise"> - Estimates AVAR from PSD for white noise</li>
-        <li><a href="#fcn_avar_avarrandomwalk"> - Estimates AVAR from random walk coefficient</li>
-        <li><a href="#fcn_avar_avarflickernoise"> - Estimates AVAR from flicker noise coefficient</li>
-        <li><a href="#fcn_avar_avarquantization"> - Estimates AVAR from quantization noise coefficient</li>
-        <li><a href="#fcn_avar_avarrateramp"> - Estimates AVAR from rate ramp coefficient</li>
-      </ul>
+
 ### AVAR from Noise Coefficients
+
+These functions estimate the AVAR of a noise based on its properties.
 
 #### fcn_AVAR_avarWhiteNoise
 
@@ -138,6 +134,8 @@ The function fcn_AVAR_avarRateRamp calculates AVAR of rate ramp as a function of
 ***
 
 ### Noise Synthesis
+
+These functions synthesize a noise based on its properties.
 
 #### fcn_AVAR_synthesizeWhiteNoise
 
