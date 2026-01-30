@@ -340,6 +340,32 @@ The function fcn_AVAR_synthesizeIrregularRandomWalk synthesizes irregularly samp
 
 ***
 
+### Dynamic Allan Variance
+
+These functions estimate DAVAR of regularly and/or irregularly sampled data using fast AVAR (FAVAR) algorithms.
+
+#### fcn_AVAR_dFavar
+
+The function fcn_AVAR_dFavar estimates DAVAR of regularly sampled data using the fast AVAR (FAVAR) algorithm.
+<pre align="center">
+  <img src=".\Images\fcn_AVAR_dFavar.png" alt="fcn_AVAR_dFavar picture" width="400" height="300">
+  <figcaption>DAVAR of white noise added to a random walk.</figcaption>
+  <!--font size="-2">Photo by <a href="https://unsplash.com/ko/@samuelchenard?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Samuel Chenard</a> on <a href="https://unsplash.com/photos/Bdc8uzY9EPw?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a></font -->
+</pre>
+
+#### fcn_AVAR_dFavarI
+
+The function fcn_AVAR_dFavarI estimates DAVAR of irregularly sampled data using the fast AVAR (FAVAR) algorithm.
+<pre align="center">
+  <img src=".\Images\fcn_AVAR_dFavarI.png" alt="fcn_AVAR_dFavarI picture" width="400" height="300">
+  <figcaption>DAVAR of irregularly sampled white noise added to an irregularly sampled random walk..</figcaption>
+  <!--font size="-2">Photo by <a href="https://unsplash.com/ko/@samuelchenard?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Samuel Chenard</a> on <a href="https://unsplash.com/photos/Bdc8uzY9EPw?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a></font -->
+</pre>
+
+<a href="#featureExtraction_allanvariance_allanvarianceclasslibrary">Back to top</a>
+
+***
+
 <!-- LICENSE -->
 ## License
 
