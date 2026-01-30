@@ -10,10 +10,6 @@
       <a href="#getting-started">Getting Started</a>
       <ul>
         <li><a href="#installation">Installation</a></li>
-      </ul>
-    </li>
-    <li><a href="structure">Repo Structure</a>
-      <ul>
         <li><a href="#directories">Directories</li>
         <li><a href="#dependencies">Dependencies</li>
       </ul>
