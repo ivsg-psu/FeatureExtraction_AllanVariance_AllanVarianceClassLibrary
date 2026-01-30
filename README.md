@@ -123,6 +123,38 @@ The following are the top level directories within the repository:
 
 ***
 
+### Noise Characterization
+
+These functions estimate noise coefficients from the AVAR of noise.
+
+#### fcn_AVAR_characterizeWhiteNoise
+
+The function fcn_AVAR_characterizeWhiteNoise estimates the power spectral density of white noise from its AVAR.
+
+#### fcn_AVAR_characterizeRandomWalk
+
+The function fcn_AVAR_characterizeRandomWalk estimates the noise coefficient of a random walk from its AVAR.
+
+#### fcn_AVAR_characterizeRateRandomWalk
+
+The function fcn_AVAR_characterizeRateRandomWalk estimates the noise coefficient of a rate random walk from its AVAR.
+
+#### fcn_AVAR_characterizeFlicker
+
+The function fcn_AVAR_characterizeFlicker estimates the noise coefficient of flicker noise from its AVAR.
+
+#### fcn_AVAR_characterizeQuantization
+
+The function fcn_AVAR_characterizeQuantization estimates the noise coefficient of quantization noise from its AVAR.
+
+#### fcn_AVAR_characterizeRateRamp
+
+The function fcn_AVAR_characterizeRateRamp estimates the noise coefficient of rate ramp noise from its AVAR.
+
+<a href="#featureExtraction_allanvariance_allanvarianceclasslibrary">Back to top</a>
+
+***
+
 ### AVAR from Noise Coefficients
 
 These functions estimate the AVAR of a noise based on its properties.
@@ -131,9 +163,8 @@ These functions estimate the AVAR of a noise based on its properties.
 
 The function fcn_AVAR_avarWhiteNoise calculates AVAR of white noise as a function of power spectral density and sampling frequency.
 <pre align="center">
-  <img src=".\Images\fcn_AVAR_avarWhiteNoise.png" alt="fcn_AVAR_avarWhiteNoise picture" width="400" height="300">
-  <figcaption>AVAR of white noise with a PSD of 0.0025 at 20Hz.</figcaption>
-  <!--font size="-2">Photo by <a href="https://unsplash.com/ko/@samuelchenard?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Samuel Chenard</a> on <a href="https://unsplash.com/photos/Bdc8uzY9EPw?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a></font -->
+  White noise is synthesized using a noise coefficient of 2.500000e-03
+  Estimated noise coefficient is 2.402428e-03
 </pre>
 
 #### fcn_AVAR_avarRandomWalk
