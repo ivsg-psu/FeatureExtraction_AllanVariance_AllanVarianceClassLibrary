@@ -340,6 +340,32 @@ The function fcn_AVAR_synthesizeIrregularRandomWalk synthesizes irregularly samp
 
 ***
 
+### AVAR Confidence Bounds
+
+These functions estimate confidence bounds on an AVAR estimate.
+
+#### fcn_AVAR_avarNumericalConfidenceCurves
+
+The function fcn_AVAR_avarNumericalConfidenceCurves estimates confidence bounds on AVAR using numerical simulation-based degrees of freedom.
+<pre align="center">
+  <img src=".\Images\fcn_AVAR_avarNumericalConfidenceCurves.png" alt="fcn_AVAR_avarNumericalConfidenceCurves picture" width="400" height="300">
+  <figcaption>AVAR of white noise along with its numerical confidence bounds.</figcaption>
+  <!--font size="-2">Photo by <a href="https://unsplash.com/ko/@samuelchenard?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Samuel Chenard</a> on <a href="https://unsplash.com/photos/Bdc8uzY9EPw?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a></font -->
+</pre>
+
+#### fcn_AVAR_avarEmpiricalConfidenceCurves
+
+The function fcn_AVAR_avarEmpiricalConfidenceCurves estimates confidence bounds on AVAR using formula-based degrees of freedom.
+<pre align="center">
+  <img src=".\Images\fcn_AVAR_avarEmpiricalConfidenceCurves.png" alt="fcn_AVAR_avarEmpiricalConfidenceCurves picture" width="400" height="300">
+  <figcaption>AVAR of white noise along with its empirical confidence bounds.</figcaption>
+  <!--font size="-2">Photo by <a href="https://unsplash.com/ko/@samuelchenard?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Samuel Chenard</a> on <a href="https://unsplash.com/photos/Bdc8uzY9EPw?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a></font -->
+</pre>
+
+<a href="#featureExtraction_allanvariance_allanvarianceclasslibrary">Back to top</a>
+
+***
+
 ### Dynamic Allan Variance
 
 These functions estimate DAVAR of regularly and/or irregularly sampled data using fast AVAR (FAVAR) algorithms.
