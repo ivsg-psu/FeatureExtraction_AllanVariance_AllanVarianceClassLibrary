@@ -111,7 +111,7 @@ The function fcn_AVAR_avarRandomWalk calculates AVAR of random walk as a functio
 The function fcn_AVAR_avarFlickerNoise calculates AVAR of flicker noise as a function of flicker noise coefficient, flicker frequency, and sampling frequency.
 <pre align="center">
   <img src=".\Images\fcn_AVAR_avarFlickerNoise.png" alt="fcn_AVAR_avarFlickerNoise picture" width="400" height="300">
-  <figcaption>AVAR of flicker noise with a flicker noise coefficient of 0.0224 and flicker frequency of 0.01Hz at 20Hz.</figcaption>
+  <figcaption>AVAR of flicker noise with a flicker noise coefficient of 0.0224 and flicker frequency of 0.01Hz at 200Hz.</figcaption>
   <!--font size="-2">Photo by <a href="https://unsplash.com/ko/@samuelchenard?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Samuel Chenard</a> on <a href="https://unsplash.com/photos/Bdc8uzY9EPw?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a></font -->
 </pre>
 
