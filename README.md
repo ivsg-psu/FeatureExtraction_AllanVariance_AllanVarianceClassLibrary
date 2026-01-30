@@ -40,7 +40,7 @@
       </ul>
     </li>
     <li>
-      <a href="#noise-nynthesis">Noise Synthesis</a>
+      <a href="#noise-synthesis">Noise Synthesis</a>
       <ul>
         <li><a href="#fcn_avar_synthesizewhitenoise">fcn_AVAR_synthesizeWhiteNoise - Synthesizes white noise</li>
         <li><a href="#fcn_avar_synthesizerandomwalk">fcn_AVAR_synthesizeRandomWalk - Synthesizes random walk</li>
@@ -77,6 +77,63 @@
     <li><a href="#contact">Contact</a></li>
   </ol>
 </details>
+
+***
+      <ul>
+        <li><a href="#fcn_avar_avarwhitenoise"> - Estimates AVAR from PSD for white noise</li>
+        <li><a href="#fcn_avar_avarrandomwalk"> - Estimates AVAR from random walk coefficient</li>
+        <li><a href="#fcn_avar_avarflickernoise"> - Estimates AVAR from flicker noise coefficient</li>
+        <li><a href="#fcn_avar_avarquantization"> - Estimates AVAR from quantization noise coefficient</li>
+        <li><a href="#fcn_avar_avarrateramp"> - Estimates AVAR from rate ramp coefficient</li>
+      </ul>
+### AVAR from Noise Coefficients
+
+#### fcn_AVAR_avarWhiteNoise
+
+The function fcn_AVAR_avarWhiteNoise calculates AVAR of white noise as a function of power spectral density and sampling frequency.
+<pre align="center">
+  <img src=".\Images\fcn_AVAR_avarWhiteNoise.png" alt="fcn_AVAR_avarWhiteNoise picture" width="400" height="300">
+  <figcaption>AVAR of white noise with a PSD of 0.0025 at 20Hz.</figcaption>
+  <!--font size="-2">Photo by <a href="https://unsplash.com/ko/@samuelchenard?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Samuel Chenard</a> on <a href="https://unsplash.com/photos/Bdc8uzY9EPw?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a></font -->
+</pre>
+
+#### fcn_AVAR_avarRandomWalk
+
+The function fcn_AVAR_avarRandomWalk calculates AVAR of random walk as a function of random walk coefficient and sampling frequency.
+<pre align="center">
+  <img src=".\Images\fcn_AVAR_avarRandomWalk.png" alt="fcn_AVAR_avarRandomWalk picture" width="400" height="300">
+  <figcaption>AVAR of random walk with a random walk coefficient of 0.025 at 20Hz.</figcaption>
+  <!--font size="-2">Photo by <a href="https://unsplash.com/ko/@samuelchenard?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Samuel Chenard</a> on <a href="https://unsplash.com/photos/Bdc8uzY9EPw?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a></font -->
+</pre>
+
+#### fcn_AVAR_avarFlickerNoise
+
+The function fcn_AVAR_avarFlickerNoise calculates AVAR of flicker noise as a function of flicker noise coefficient, flicker frequency, and sampling frequency.
+<pre align="center">
+  <img src=".\Images\fcn_AVAR_avarFlickerNoise.png" alt="fcn_AVAR_avarFlickerNoise picture" width="400" height="300">
+  <figcaption>AVAR of flicker noise with a flicker noise coefficient of 0.0224 and flicker frequency of 0.01Hz at 20Hz.</figcaption>
+  <!--font size="-2">Photo by <a href="https://unsplash.com/ko/@samuelchenard?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Samuel Chenard</a> on <a href="https://unsplash.com/photos/Bdc8uzY9EPw?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a></font -->
+</pre>
+
+#### fcn_AVAR_avarQuantization
+
+The function fcn_AVAR_avarQuantization calculates AVAR of quantization noise as a function of quantization noise coefficient and sampling frequency.
+<pre align="center">
+  <img src=".\Images\fcn_AVAR_avarQuantization.png" alt="fcn_AVAR_avarQuantization picture" width="400" height="300">
+  <figcaption>AVAR of quantization noise with a power spectral density of 9e-4, signal amplitude of 3, and signal frequency of 1Hz at 20Hz.</figcaption>
+  <!--font size="-2">Photo by <a href="https://unsplash.com/ko/@samuelchenard?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Samuel Chenard</a> on <a href="https://unsplash.com/photos/Bdc8uzY9EPw?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a></font -->
+</pre>
+
+#### fcn_AVAR_avarRateRamp
+
+The function fcn_AVAR_avarRateRamp calculates AVAR of rate ramp as a function of rate ramp noise coefficient and sampling frequency.
+<pre align="center">
+  <img src=".\Images\fcn_AVAR_avarRateRamp.png" alt="fcn_AVAR_avarRateRamp picture" width="400" height="300">
+  <figcaption>AVAR of rate ramp with a noise coefficient of 1e-8 at 20Hz.</figcaption>
+  <!--font size="-2">Photo by <a href="https://unsplash.com/ko/@samuelchenard?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Samuel Chenard</a> on <a href="https://unsplash.com/photos/Bdc8uzY9EPw?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a></font -->
+</pre>
+
+<a href="#featureExtraction_allanvariance_allanvarianceclasslibrary">Back to top</a>
 
 ***
 
@@ -141,7 +198,7 @@ The function fcn_AVAR_synthesizeRateRamp synthesizes rate ramp as a function of 
 The function fcn_AVAR_synthesizeMeanRevertingRW synthesizes mean-reverting random walk as a function of diffusion coefficient, drift coefficient, time constant, and sampling frequency. 
 <pre align="center">
   <img src=".\Images\fcn_AVAR_synthesizeMeanRevertingRW.png" alt="fcn_AVAR_synthesizeMeanRevertingRW picture" width="400" height="300">
-  <figcaption>An example of mean-reverting random walk with a diffusion coefficient of 0.3, drift coefficient of 0.3, and time constant of 1 at 100Hz.</figcaption>
+  <figcaption>An example of mean-reverting random walk with a diffusion coefficient of 0.3, drift coefficient of 0.0, and time constant of 1 at 100Hz.</figcaption>
   <!--font size="-2">Photo by <a href="https://unsplash.com/ko/@samuelchenard?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Samuel Chenard</a> on <a href="https://unsplash.com/photos/Bdc8uzY9EPw?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a></font -->
 </pre>
 
