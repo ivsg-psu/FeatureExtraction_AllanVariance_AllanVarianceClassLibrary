@@ -298,12 +298,14 @@ Project Link: [https://github.com/ivsg-psu/FeatureExtraction_AllanVariance_Allan
 <!-- MARKDOWN LINKS & IMAGES -->
 <!-- https://www.markdownguide.org/basic-syntax/#reference-style-links -->
 
-======================Upcoming==============================
+======================Upcoming Repos==============================
 
-6. Detecting change in mean of a signal with no noise using successive differences.
-7. Detecting change in mean of a signal with white noise by minimizing squared error.
-8. Detecting change in variance of a signal with no change in mean by minimizing negative log-likelihood.
-9. Detecting change in noise properties of a signal using Allan variance.
-10. Estimating AVAR of large datasets using B+ tree representation of the data.
+1. Change detection using AVAR
+2. B+ tree implementation of FAVAR
+3. AVAR analysis of MA filter
+4. AVAR analysis of FIR filter
+5. AVAR analysis of IIR filter
+6. AVAR analysis of PI
+7. AVAR analysis of ILC
 
 How to use the above code is presented in Documents/AVAR_Class_Library.
