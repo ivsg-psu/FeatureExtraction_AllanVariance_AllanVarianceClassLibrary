@@ -90,8 +90,6 @@
 
 AVAR is a technique developed in 1966 to study the frequency stability of atomic clocks by Allan and Barnes for noise types like white noise phase modulation, flicker noise phase modulation, white noise frequency modulation, and flicker noise frequency modulation at National Bureau of Standards, Boulder, Colorado. The advantage of AVAR over variance is its invariability to data length.
 
-[script_demo_AVAR.m](https://github.com/ivsg-psu/FeatureExtraction_AllanVariance_AllanVarianceClassLibrary/blob/main/script_demo_AVAR.m) demonstrates one of the application of this repository, i.e., noise analysis --> characterization and synthesis
-
 ***
 
 <!-- GETTING STARTED -->
@@ -100,6 +98,18 @@ AVAR is a technique developed in 1966 to study the frequency stability of atomic
 To get a local copy up and running follow these simple steps.
 
 ### Installation
+
+1. Make sure to run MATLAB 2020b or higher. Why? The "digitspattern" command used in the DebugTools utilities was released late 2020 and this is used heavily in the Debug routines. If debugging is shut off, then earlier MATLAB versions will likely work, and this has been tested back to 2018 releases.
+
+2. Clone the repo
+
+   ```sh
+   git clone https://github.com/ivsg-psu/FeatureExtraction_AllanVariance_AllanVarianceClassLibrary
+   ```
+
+3. Run the main code in the root of the folder (script_demo_AVAR.m), this will download the required utilities for this code, unzip the zip files into a Utilities folder (.\Utilities), and update the MATLAB path to include the Utility locations. This install process will only occur the first time. Note: to force the install to occur again, delete the Utilities directory and clear all global variables in MATLAB (type: "clear global *").
+
+5. Confirm it works! Run [script_demo_AVAR.m](https://github.com/ivsg-psu/FeatureExtraction_AllanVariance_AllanVarianceClassLibrary/blob/main/script_demo_AVAR.m). If the code works, the script should run without errors. This script demonstrates one of the application of this repository, i.e., noise analysis --> characterization and synthesis.
 
 <a href="#featureExtraction_allanvariance_allanvarianceclasslibrary">Back to top</a>
 
