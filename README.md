@@ -88,6 +88,12 @@
 
 ***
 
+AVAR is a technique developed in 1966 to study the frequency stability of atomic clocks by Allan and Barnes for noise types like white noise phase modulation, flicker noise phase modulation, white noise frequency modulation, and flicker noise frequency modulation at National Bureau of Standards, Boulder, Colorado. The advantage of AVAR over variance is its invariability to data length.
+
+[script_demo_AVAR.m](https://github.com/ivsg-psu/FeatureExtraction_AllanVariance_AllanVarianceClassLibrary/blob/main/script_demo_AVAR.m) demonstrates one of the application of this repository, i.e., noise analysis --> characterization and synthesis
+
+***
+
 <!-- GETTING STARTED -->
 ## Getting Started
 
