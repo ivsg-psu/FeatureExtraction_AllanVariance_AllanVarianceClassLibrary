@@ -99,7 +99,7 @@ To get a local copy up and running follow these simple steps.
 
 ### Installation
 
-1. Make sure to run MATLAB 2020b or higher. Why? The "digitspattern" command used in the DebugTools utilities was released late 2020 and this is used heavily in the Debug routines. If debugging is shut off, then earlier MATLAB versions will likely work, and this has been tested back to 2018 releases.
+1. Make sure to run MATLAB R2021a or higher: the demo functions use Name=Value inputs, which came with that release. The library is tested on R2025b, and the demo says so if it finds another release.
 
 2. Clone the repo
 
@@ -107,9 +107,9 @@ To get a local copy up and running follow these simple steps.
    git clone https://github.com/ivsg-psu/FeatureExtraction_AllanVariance_AllanVarianceClassLibrary
    ```
 
-3. Run the main code in the root of the folder (script_demo_AVAR.m), this will download the required utilities for this code, unzip the zip files into a Utilities folder (.\Utilities), and update the MATLAB path to include the Utility locations. Each run of the demo checks GitHub for the newest DebugTools release, so it needs an internet connection; the files are downloaded only when that release is not in the Utilities folder yet. Note: to force a new download, delete the Utilities directory.
+3. Run the main code in the root of the folder (script_demo_AVAR.m), this will download the required utilities for this code, unzip the zip files into a Utilities folder (.\Utilities), and update the MATLAB path to include the Utility locations. The first run needs an internet connection. Later runs check GitHub for a newer DebugTools release and download it if there is one; offline, the newest release already in the Utilities folder is used. Note: to force a new download, delete the Utilities directory.
 
-5. Confirm it works! Run [script_demo_AVAR.m](https://github.com/ivsg-psu/FeatureExtraction_AllanVariance_AllanVarianceClassLibrary/blob/main/script_demo_AVAR.m). If the code works, the script should run without errors. This script demonstrates one of the application of this repository, i.e., noise analysis --> characterization and synthesis.
+4. Confirm it works! If the code works, [script_demo_AVAR.m](https://github.com/ivsg-psu/FeatureExtraction_AllanVariance_AllanVarianceClassLibrary/blob/main/script_demo_AVAR.m) runs without errors and opens a menu of demos in its own window. Click a demo to watch it. The first one demonstrates one of the applications of this repository, i.e., noise analysis --> characterization and synthesis.
 
 <a href="#featureExtraction_allanvariance_allanvarianceclasslibrary">Back to top</a>
 
@@ -120,8 +120,12 @@ To get a local copy up and running follow these simple steps.
 
 The following are the top level directories within the repository:
 <ul>
+ <li>/Data folder: The sample data used by the first demo, described in README_DATA.md.</li>
+ <li>/DemoScripts folder: The demos that the menu of script_demo_AVAR.m runs. Each has an explanation file, Documents/Documentation_AVAR_DemoExplanation_&lt;topic&gt;.md.</li>
  <li>/Documents folder: Descriptions of the functionality and usage of the various MATLAB functions and scripts in the repository.</li>
  <li>/Functions folder: The code of the Allan variance library. All functions as well as test scripts are provided. To run all the tests, run script_test_AVAR_runAllTests.m.</li>
+ <li>/Images folder: The images used by this README and the documents.</li>
+ <li>/Installer folder: The installer function that the demo script uses to download the dependencies. It is a copy from DebugTools, and updates itself.</li>
  <li>/Utilities folder: Dependencies that are utilized but not implemented in this repository are placed in the Utilities directory. These can be single files but are most often folders containing other cloned repositories.</li>
 </ul>
 
@@ -135,7 +139,7 @@ The following are the top level directories within the repository:
 
 * [Errata_Tutorials_DebugTools](https://github.com/ivsg-psu/Errata_Tutorials_DebugTools) - The DebugTools repo is used for the initial automated folder setup, and for input checking and general debugging calls within subfunctions. The repo can be found at: <https://github.com/ivsg-psu/Errata_Tutorials_DebugTools>
 
-    Each should be installed in a folder called "Utilities" under the root folder, namely ./Utilities/DebugTools/. If you wish to put these codes in different directories, the main call stack in script_demo_AVAR.m can be easily modified with strings specifying the different location, but the user will have to make these edits directly.
+    The libraries this repo needs are listed in dependencies.json. The demo script installs each into its own folder under ./Utilities, named by library and release date (for example ./Utilities/DebugTools_2026_12_24).
 
 <a href="#featureExtraction_allanvariance_allanvarianceclasslibrary">Back to top</a>
 
@@ -438,6 +442,20 @@ Distributed under the MIT License. See `LICENSE` for more information.
 ## Major release versions
 
 This code is still in development (alpha testing)
+
+## Release notes
+
+Releases are listed newest first.
+
+### AVAR_2026_12_25
+
+First release. The fast functions give right values for every accepted interval list, and every function has a test that checks numbers.
+
+* **Wrong values, with no error, fixed:** fcn_AVAR_favar and fcn_AVAR_favarI were wrong when the list of correlation intervals started at 4 or higher. Results from such lists should be computed again.
+* **Dynamic functions:** fcn_AVAR_dFavar and fcn_AVAR_dFavarI accept interval lists that do not start at 1.
+* **Clear messages:** five functions stopped with "Assertion failed" for a wrong input; they now say what is wrong with it.
+* **Tests:** script_test_AVAR_runAllTests.m runs the test scripts.
+* **Known issues in this release:** when the data length is not a power of 2 plus 1, four functions replace the caller's interval list; an interval too long for the data gives 0 instead of NaN; correlation times that do not increase are accepted. All three are fixed after this release.
 
 <a href="#featureExtraction_allanvariance_allanvarianceclasslibrary">Back to top</a>
 

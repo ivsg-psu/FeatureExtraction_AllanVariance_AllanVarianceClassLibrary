@@ -12,6 +12,10 @@
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - In script_test_AVAR_runAllTests
 %   % * Wrote the script
+%
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In script_test_AVAR_runAllTests
+%   % * The tests of the demo window and menu run only with the examples
 
 %% Settings (EDIT HERE)
 flagRunExamples = false;
@@ -30,6 +34,14 @@ addpath(functionsFolder);
 
 testFiles   = dir(fullfile(functionsFolder,'script_test_fcn_AVAR_*.m'));
 failedNames = {};
+
+% The tests of the demo window and menu take about 2 minutes and check no
+% Allan variance, so they run only with the examples
+if ~flagRunExamples
+    isDemoTool = contains({testFiles.name},'_demo');
+    fprintf(1,'Not run (set flagRunExamples to true): %s\n',strjoin({testFiles(isDemoTool).name},', '));
+    testFiles = testFiles(~isDemoTool);
+end
 for ithFile = 1:numel(testFiles)
     testName = testFiles(ithFile).name(1:end-2);
     testText = fileread(fullfile(functionsFolder,testFiles(ithFile).name));

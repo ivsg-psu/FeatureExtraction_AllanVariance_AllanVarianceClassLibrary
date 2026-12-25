@@ -33,6 +33,13 @@ function [output_data, output_weights] = ...
 % Author:  Satya Prasad (spmaddipatla@gmail.com)
 % Updated: 2026/01/19
 
+% REVISION HISTORY:
+%
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_AVAR_irregular2regularWeightedData
+%   % * Type texts for DebugTools' input check written as its list gives
+%   %   % them: same checks, no more warnings
+
 %% Debugging and Input checks
 
 % Check if flag_max_speed set. This occurs if the fig_num variable input
@@ -98,14 +105,14 @@ if (0==flag_max_speed && 1==flag_check_inputs)
         error('The %s and %s input must be of same length', inputname(1), inputname(2));
     end
     % Check the 'decimation' input
-    fcn_DebugTools_checkInputsToFunctions(decimation,'1column_of_strictlypositive_of_numbers',1)
+    fcn_DebugTools_checkInputsToFunctions(decimation,'strictlypositive_1column_of_numbers',1)
     if ~isnan(min_independent_variable)
         % Check the 'min_independent_variable' input
-        fcn_DebugTools_checkInputsToFunctions(min_independent_variable,'1column_of_positive_of_numbers',1)
+        fcn_DebugTools_checkInputsToFunctions(min_independent_variable,'positive_1column_of_numbers',1)
     end % NOTE: END IF statement '~isnan(min_independent_variable)'
     if ~isnan(max_independent_variable)
         % Check the 'max_independent_variable' input
-        fcn_DebugTools_checkInputsToFunctions(max_independent_variable,'1column_of_strictlypositive_of_numbers',1)
+        fcn_DebugTools_checkInputsToFunctions(max_independent_variable,'strictlypositive_1column_of_numbers',1)
     end % NOTE: END IF statement '~isnan(max_independent_variable)'
 end % NOTE: END IF statement '(0==flag_max_speed && 1==flag_check_inputs)'
 

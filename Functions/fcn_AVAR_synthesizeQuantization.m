@@ -31,6 +31,13 @@ function [quantization_noise,rate_quantization_noise,quantization_noise_coeffici
 % Author:  Satya Prasad (spmaddipatla@gmail.com)
 % Updated: 2026/01/19
 
+% REVISION HISTORY:
+%
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_AVAR_synthesizeQuantization
+%   % * Type texts for DebugTools' input check written as its list gives
+%   %   % them: same checks, no more warnings
+
 %% Debugging and Input checks
 
 % Check if flag_max_speed set. This occurs if the fig_num variable input
@@ -85,15 +92,15 @@ if (0==flag_max_speed && 1==flag_check_inputs)
         return;
     end
     % Check the 'signal_amplitude' input
-    fcn_DebugTools_checkInputsToFunctions(signal_amplitude,'1column_of_strictlypositive_of_numbers',1)
+    fcn_DebugTools_checkInputsToFunctions(signal_amplitude,'strictlypositive_1column_of_numbers',1)
     % Check the 'signal_frequency' input
-    fcn_DebugTools_checkInputsToFunctions(signal_frequency,'1column_of_strictlypositive_of_numbers',1)
+    fcn_DebugTools_checkInputsToFunctions(signal_frequency,'strictlypositive_1column_of_numbers',1)
     % Check the 'power_spectral_density' input
-    fcn_DebugTools_checkInputsToFunctions(power_spectral_density,'1column_of_strictlypositive_of_numbers',1)
+    fcn_DebugTools_checkInputsToFunctions(power_spectral_density,'strictlypositive_1column_of_numbers',1)
     % Check the 'sampling_frequency' input
-    fcn_DebugTools_checkInputsToFunctions(sampling_frequency,'1column_of_strictlypositive_of_numbers',1)
+    fcn_DebugTools_checkInputsToFunctions(sampling_frequency,'strictlypositive_1column_of_numbers',1)
     % Check the 'number_of_time_steps' input
-    fcn_DebugTools_checkInputsToFunctions(number_of_time_steps,'1column_of_strictlypositive_of_integers',1)
+    fcn_DebugTools_checkInputsToFunctions(number_of_time_steps,'strictlypositive_1column_of_integers',1)
 end % NOTE: END IF statement '(0==flag_max_speed && 1==flag_check_inputs)'
 
 % Does user want to show the plots?

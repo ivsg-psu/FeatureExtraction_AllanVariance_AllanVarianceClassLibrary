@@ -59,6 +59,8 @@ function [allan_variance,lower_confidence_curve,upper_confidence_curve] = ...
 % - In fcn_AVAR_avarNumericalConfidenceCurves
 %   % * When data is trimmed, the caller's interval list is kept; an
 %   %   % interval too long for the data gives NaN
+%   % * Type texts for DebugTools' input check written as its list gives
+%   %   % them: same checks, no more warnings
 
 %% Debugging and Input checks
 
@@ -131,7 +133,7 @@ if (0==flag_max_speed && 1==flag_check_inputs)
     % Check the 'noise_type' input
     fcn_DebugTools_checkInputsToFunctions(noise_type,'_of_char_strings')
     % Check the 'number_of_simulations' input
-    fcn_DebugTools_checkInputsToFunctions(number_of_simulations,'1column_of_strictlypositive_of_integers',1)
+    fcn_DebugTools_checkInputsToFunctions(number_of_simulations,'strictlypositive_1column_of_integers',1)
 end % NOTE: END IF statement '(0==flag_max_speed && 1==flag_check_inputs)'
 
 % Does user want to show the plots?

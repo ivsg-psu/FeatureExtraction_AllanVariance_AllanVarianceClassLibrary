@@ -1,52 +1,138 @@
-%% script_demo_AVAR.m
-% This script tests demonstrates a use case of this repo, i.e., noise
-% characterization and noise synthesis
+%% Introduction to and Purpose of the Code
+% This is the explanation of the code that can be found by running
+%       script_demo_AVAR.m
+% This is a script to demonstrate the functions within the AVAR (Allan
+% variance) code library. This code repo is typically located at:
+%   https://github.com/ivsg-psu/FeatureExtraction_AllanVariance_AllanVarianceClassLibrary
 %
-% Author:  Satya Prasad (spmaddipatla@gmail.com)
-% Updated: 2026/01/19
+% If you have questions or comments, please contact Sean Brennan at
+% sbrennan@psu.edu
+%
+% IVSG template: main demo v1.9 (2026-12-23)
+% IVSG template release: v1.10 (2026-12-24)
+%
+% The purpose of the code is to measure noise with the Allan variance: how
+% much a signal's average changes from one stretch of time to the next, for
+% many lengths of that stretch. The library estimates the Allan variance of
+% evenly and unevenly sampled data, finds noise coefficients from it, and
+% synthesizes noise. This script installs what the library needs, puts its
+% folders on the path, and opens a menu of demos.
+%
+% The original script was written by Satya Prasad (spmaddipatla@gmail.com)
 
-%% Prepare the workspace
-clearvars
-close all
-clc
+% REVISION HISTORY:
+%
+% Releases before the one in progress are one line each; their full notes
+% are in README.md, "Release notes". The release in progress is written in
+% full below. At release time, CUT its entry (not copy) into README.md,
+% "Release notes", and leave one line here in its place.
+%
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Fast functions corrected, number checks added: see README.md, "Release
+%   % notes", release AVAR_2026_12_25
+%
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Moved the repo to IVSG template v1.10 (bootstrap v1.8): dependencies
+%   % are listed in dependencies.json, the sample data is in Data
+%   % (it was Datafiles), and the demos play from a menu
+% - The noise analysis this script used to run is now the first demo,
+%   % script_demo_AVAR_characterizeNoise, with the same data and results
+% - Three more draft demos: compareFastAndStandard, irregularSamples and
+%   % noiseChange
 
-%% Install dependencies
-% Define a universal resource locator (URL) pointing to the repos of
-% dependencies to install. Note that DebugTools is always installed
-% automatically, first, even if not listed:
-clear dependencyURLs dependencySubfolders
-ith_repo = 0;
+% TO-DO:
+%
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu
+% - (fill in items here)
 
-ith_repo = ith_repo+1;
-dependencyURLs{ith_repo} = 'https://github.com/ivsg-psu/Errata_Tutorials_DebugTools.git';
-dependencySubfolders{ith_repo} = {'Functions'};
 
-%% Do we need to set up the work space?
-if ~exist('flag_AVAR_Folders_Initialized','var')
-    
-    % Clear prior global variable flags
-    clear global FLAG_*
-    
-    % Navigate to the Installer directory
-    currentFolder = pwd;
-    cd('Installer');
-    % Create a function handle
-    func_handle = @fcn_DebugTools_autoInstallRepos;
-    
-    % Return to the original directory
-    cd(currentFolder);
-    
-    % Call the function to do the install
-    func_handle(dependencyURLs, dependencySubfolders, (0), (-1));
-    
-    % Add this function's folders to the path
-    this_project_folders = {...
-        'Functions','Datafiles'};
-    fcn_DebugTools_addSubdirectoriesToPath(pwd,this_project_folders)
-    
-    flag_AVAR_Folders_Initialized = 1;
+%% Make sure we are running out of root directory
+st = dbstack;
+thisFile = which(st(1).file);
+[filepath,~,~] = fileparts(thisFile);
+repoSettings.StartFolder = pwd; % where MATLAB was, before the cd: the bootstrap says so if it differs
+cd(filepath);
+
+
+%% Settings for this repo (EDIT HERE)
+% Everything a repo changes is in this section. The bootstrap block at the
+% end of this file reads these settings; it must not be edited.
+
+% Short name of this repo, as used in function names (fcn_AVAR_...)
+% and in its environment flags (MATLABFLAG_AVAR_...). The bootstrap
+% sets the two flags every function reads,
+% MATLABFLAG_AVAR_FLAG_CHECK_INPUTS and
+% MATLABFLAG_AVAR_FLAG_DO_DEBUG, from this name. (They are spelled
+% out here because fcn_DebugTools_testRepoForRelease looks for them as
+% text; replace TEMPLATES in both with the new repo's name, upper case.)
+repoSettings.RepoShortName = 'AVAR';
+
+% The MATLAB release this code is tested on. Users on another release are
+% warned at install.
+repoSettings.ExpectedRelease = '2025b';
+
+% Folders of this repo to add to the MATLAB path
+repoSettings.ProjectFolders = {'Functions','Data','DemoScripts'};
+
+% Class repos only: set to true to create the Submissions and StudentWork
+% folders. Folders go on the path only if listed in ProjectFolders above
+% (for example 'Assignments' or 'Submissions')
+repoSettings.FlagClassRepo = false;
+
+% Dependencies: the GitHub repos this repo needs are listed in the file
+% dependencies.json at the repo root, not here (see README.md,
+% "Dependencies", for its format).
+
+
+%% Settings for installed libraries (EDIT HERE)
+% Uncomment a line only to override. The values shown are examples; the
+% live defaults are set by the library named on each line.
+
+% (none: this repo uses no library that has settings)
+
+
+%% START OF STANDARD INSTALLER CODE %%%%%%%%%
+% Only the two flag names below carry the repo's short name; replace
+% "Templates" in both when starting a new repo.
+
+%%% Clear paths and folders, if needed
+if 1==1
+	clear flag_AVAR_Folders_Initialized
 end
-%%%%%%%%% END OF STANDARD INSTALLER CODE %%%%%%%%%
+
+if 1==0
+	fcn_INTERNAL_clearUtilitiesFromPathAndFolders;
+end
+
+if 1==0
+	% Resets all paths to factory default
+	restoredefaultpath;
+end
+
+
+% Do we need to set up the work space?
+if ~exist('flag_AVAR_Folders_Initialized','var') || 0==flag_AVAR_Folders_Initialized
+	fcn_INTERNAL_setupWorkspace(repoSettings);
+	flag_AVAR_Folders_Initialized = 1;
+else
+	fprintf(1,'Skipping installs as it appears this was completed previously in this session.\n');
+end
+
+%%%% END OF STANDARD INSTALLER CODE %%%%%%%%%
+
+
+%% Check if repo is ready for release
+% Slow: runs every test script in the repo. Use before a release only. It
+% needs DebugTools, which a repo with an empty dependency list does not
+% install: it is installed here first, only for this check.
+if 1==0
+	if ~exist('fcn_DebugTools_testRepoForRelease','file')
+		fcn_INTERNAL_installLibraries({}, {});
+	end
+	figNum = 999999;
+	repoShortName = ['_' repoSettings.RepoShortName '_'];
+	fcn_DebugTools_testRepoForRelease(repoShortName, (figNum));
+end
 
 %% Start of Demo Code
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -62,74 +148,474 @@ end
 % See: http://patorjk.com/software/taag/#p=display&f=Big&t=Start%20of%20Demo%20Code
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-disp('Welcome to the AVAR library!')
+disp('Welcome to the demo code for the AVAR library!')
 
-%% Set environment flags for input checking
+%% The demo menu
+% A menu, in its own figure, of the demos in the DemoScripts folder
+% (fcn_AVAR_demoMenu, in Functions): click a demo, or type its
+% number. Each says about how long it takes. Each demo is one script that
+% plays its work as panels in one figure, named with the demo's number
+% (rules: see the Errata_MATLAB_Templates repo). The menu runs
+% it in the base workspace, so its results are there afterward, then
+% prints the one line that runs it outside the menu, so it can be copied.
+% Enter runs the next demo not yet shown; "Play all" runs every demo not
+% yet shown; "Start over" clears the "shown" marks; "Close" (or q) closes
+% the menu. The menu remembers which demos were shown in
+% Data/answersSoFar_AVAR_demo.mat (git-ignored). It needs a person,
+% so it is skipped when MATLAB was started with -batch, unless a test
+% gives it answers in advance (see below).
+
+% EDIT HERE: false skips the menu (for example, to only install)
+flagShowDemoMenu = true;
+
+% EDIT HERE: the demos, one row each: the script's name (in DemoScripts),
+% its title, and about how long it takes. This is the only list of demos.
+demoList = {
+	'script_demo_AVAR_characterizeNoise', 'Find the noise in a measured signal, and make more of it', 'about 15 s';
+	'script_demo_AVAR_compareFastAndStandard', 'The fast algorithm gives the same answer, sooner', 'about 15 s';
+	'script_demo_AVAR_irregularSamples', 'Allan variance of samples taken at uneven times', 'about 15 s';
+	'script_demo_AVAR_noiseChange', 'Watch the noise change, with dynamic Allan variance', 'about 20 s';
+	};
+
+if flagShowDemoMenu
+	% Under matlab -batch no one can click, so the menu is skipped, unless
+	% a test has given the answers in MATLABFLAG_AVAR_DEMO_MENU_RESPONSES
+	% (for example '3|q': run demo 3, then close; '' between two bars is
+	% Enter). Answers given that way never read or write the memory file,
+	% so a test leaves a person's marks as they were.
+	menuResponses = getenv('MATLABFLAG_AVAR_DEMO_MENU_RESPONSES');
+	if batchStartupOptionUsed && isempty(menuResponses)
+		fprintf(1,'The demo menu is skipped: MATLAB was started with -batch, so no one can answer it.\n');
+	else
+		if isempty(menuResponses)
+			menuMemoryFile = fullfile(filepath, 'Data', 'answersSoFar_AVAR_demo.mat');
+		else
+			menuMemoryFile = '';
+		end
+		fcn_AVAR_demoMenu(demoList, MenuTitle=sprintf('%s demos', repoSettings.RepoShortName), ...
+			MemoryFile=menuMemoryFile, Responses=menuResponses);
+	end
+end
+
+
+%% Functions follow
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%   ______                _   _
+%  |  ____|              | | (_)
+%  | |__ _   _ _ __   ___| |_ _  ___  _ __  ___
+%  |  __| | | | '_ \ / __| __| |/ _ \| '_ \/ __|
+%  | |  | |_| | | | | (__| |_| | (_) | | | \__ \
+%  |_|   \__,_|_| |_|\___|\__|_|\___/|_| |_|___/
+%
+% See: https://patorjk.com/software/taag/#p=display&f=Big&t=Functions
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%§
+
+%% IVSG BOOTSTRAP v1.8 (2026-12-23) BEGIN %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Copy this block verbatim from Errata_MATLAB_Templates. Do not edit it:
+% everything a repo changes is in "Settings for this repo (EDIT HERE)" at
+% the top of this file. A newer version of this block is copied over the
+% whole block, from BEGIN to END.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%% function fcn_INTERNAL_clearUtilitiesFromPathAndFolders
+function fcn_INTERNAL_clearUtilitiesFromPathAndFolders
+% Clear out the variables
+clear global flag* FLAG*
+clear flag*
+clear path
+
+% Clear out any path directories under Utilities. pathsep is ';' on
+% Windows and ':' on Mac and Linux
+path_dirs = regexp(path,pathsep,'split');
+utilities_dir = fullfile(pwd,filesep,'Utilities');
+for ith_dir = 1:length(path_dirs)
+    utility_flag = strfind(path_dirs{ith_dir},utilities_dir);
+    if ~isempty(utility_flag)
+        rmpath(path_dirs{ith_dir});
+    end
+end
+
+% Delete the Utilities folder, to be extra clean!
+if  exist(utilities_dir,'dir')
+    [status,message,message_ID] = rmdir(utilities_dir,'s');
+    if 0==status
+        error('Unable remove directory: %s \nReason message: %s \nand message_ID: %s\n',utilities_dir, message,message_ID);
+    end
+end
+
+end % Ends fcn_INTERNAL_clearUtilitiesFromPathAndFolders
+
+%% function fcn_INTERNAL_checkForPriorDebugInstall
+function [flag_previousInstallFound, func_handle_autoInstallRepos] = fcn_INTERNAL_checkForPriorDebugInstall
+
+% Initialize default outputs
+flag_previousInstallFound = false;
+func_handle_autoInstallRepos  = [];
+
+% Look in the Utilities folder for installed DebugTools releases: folders
+% only, named DebugTools_<date>, such as DebugTools_2026_12_05
+utilitiesFolderSearch = fullfile(pwd,'Utilities');
+if exist(utilitiesFolderSearch,'dir')
+	listing = dir(fullfile(utilitiesFolderSearch,'DebugTools_*'));
+	listing = listing([listing.isdir]);
+
+	% Were any DebugTools installs found?
+	if ~isempty(listing)
+		% Pick the newest by the date in the folder name, not by
+		% alphabetical order: an old DebugTools_v2023_01_18 sorts after
+		% DebugTools_2026_12_05. A letter after the date (2026_12_04b)
+		% counts as newer than the date alone.
+		folderNames = {listing.name};
+		sortKeys = cell(size(folderNames));
+		for ith_name = 1:length(folderNames)
+			dateParts = regexp(folderNames{ith_name}, '(\d{4})[_.](\d{2})[_.](\d{2})([a-z]?)', 'tokens', 'once');
+			if isempty(dateParts)
+				sortKeys{ith_name} = '';
+			else
+				sortKeys{ith_name} = cat(2, dateParts{:});
+			end
+		end
+		[~, sortOrder] = sort(sortKeys);
+
+		% Use the newest release that holds the installer. An old one (such
+		% as a DebugTools_v2023_... folder left by the 2023 zip installer)
+		% may not have it; if none has it, Installer/ is used instead.
+		for ith_folder = flip(sortOrder)
+			mostRecentDebugInstall = fullfile(utilitiesFolderSearch, folderNames{ith_folder}, 'Functions');
+			if exist(fullfile(mostRecentDebugInstall,'fcn_DebugTools_autoInstallRepos.m'),'file')
+				flag_previousInstallFound = true; % Mark flag that it was found
+
+				currentFolder = pwd; % Save the current folder
+
+				cd(mostRecentDebugInstall); % Move into the utilities folder
+
+				% Create the function handle
+				func_handle_autoInstallRepos = @fcn_DebugTools_autoInstallRepos;
+
+				% Return to the root directory
+				cd(currentFolder);
+				break;
+			end
+		end
+	end
+end
+end % Ends fcn_INTERNAL_checkForPriorDebugInstall
+
+
+%% function fcn_INTERNAL_checkForAutoinstall
+function [flag_previousInstallFound, func_handle_autoInstallRepos] = fcn_INTERNAL_checkForAutoinstall
+
+flag_previousInstallFound = false;
+
+% Navigate to the Utilities directory
+autoinstallFolderSearch = fullfile(pwd,'Installer');
+if exist(autoinstallFolderSearch,'dir')
+	flag_previousInstallFound = true;% Set flag to indicate it was found
+	currentFolder = pwd; % Save the current folder
+	cd(autoinstallFolderSearch); % Move into the Installer folder
+	func_handle_autoInstallRepos = @fcn_DebugTools_autoInstallRepos; % Create function handle
+	cd(currentFolder); % Return to the root directory
+end
+end % fcn_INTERNAL_checkForAutoinstall
+
+%% fcn_INTERNAL_setupWorkspace
+function fcn_INTERNAL_setupWorkspace(repoSettings)
+
+%% Check the repo's folder first
+% Before the install, so that a folder the installer cannot work in gets a
+% clear message, not an error from inside the installer. First, which folder
+% this is, and whether a cloud service is syncing it (warnings only: they
+% never stop or wait)
+if isfield(repoSettings,'StartFolder')
+	startFolder = repoSettings.StartFolder;
+else
+	startFolder = pwd; % a demo script older than main demo v1.8 does not record it
+end
+fcn_INTERNAL_checkRepoLocation(pwd, startFolder);
+fcn_INTERNAL_checkWorkingPath(pwd);
+
+%% Install dependencies
+% The repos this repo needs are listed in dependencies.json at its root.
+% Only direct dependencies are listed there: each library lists its own,
+% and the installer installs those too. When the list is not empty, the
+% installer installs DebugTools first, then the list. When the list is
+% empty ([]), nothing is installed at all, and the repo runs on its own
+% folders and MATLAB (bootstrap v1.6). So a repo whose own code calls
+% DebugTools functions lists DebugTools like any other library, or better,
+% replaces those calls with MATLAB's own functions (bootstrap v1.8).
+[dependencyURLs, dependencySubfolders, dependencyNames] = fcn_INTERNAL_readDependencyList(fullfile(pwd,'dependencies.json'));
+if isempty(dependencyNames)
+	fprintf(1,'This %s repo needs no libraries (dependencies.json is empty): nothing to install.\n', repoSettings.RepoShortName);
+else
+	% DebugTools is named first, and only once if it is listed too. It is
+	% known by its URL, as in the installer
+	flagIsDebugTools = contains(dependencyURLs, 'DebugTools', 'IgnoreCase', true);
+	fprintf(1,'This %s repo needs (dependencies.json): %s\n', repoSettings.RepoShortName, ...
+		strjoin([{'DebugTools'}, dependencyNames(~flagIsDebugTools)], ', '));
+	fcn_INTERNAL_installLibraries(dependencyURLs, dependencySubfolders);
+end
+
+%% Class repos only: create the Submissions and StudentWork folders
+% Done before the path is set, so that Submissions exists when it is added
+if repoSettings.FlagClassRepo
+	if ~exist(fullfile(pwd,'Submissions'),'dir')
+		mkdir('Submissions');
+	end
+	if ~exist(fullfile(pwd,'StudentWork'),'dir')
+		mkdir('StudentWork');
+	end
+end
+
+% Add this repo's folders to the path. ProjectFolders is the only list of
+% folders put on the path, including class folders such as Assignments
+this_project_folders = repoSettings.ProjectFolders;
+fprintf(1,'\tAdding this project folders to the path: \n');
+for ith_folder = 1:length(this_project_folders)
+	thisFolder = this_project_folders{ith_folder};
+	fprintf(1,'\t\tAdding subfolder: %s\n',thisFolder);
+end
+if exist('fcn_DebugTools_addSubdirectoriesToPath','file')
+	fcn_DebugTools_addSubdirectoriesToPath(pwd,this_project_folders)
+else
+	% No DebugTools (an empty dependency list): MATLAB's own addpath, each
+	% folder with its subfolders
+	for ith_folder = 1:length(this_project_folders)
+		thisFolder = fullfile(pwd, this_project_folders{ith_folder});
+		if exist(thisFolder,'dir')
+			addpath(genpath(thisFolder));
+		end
+	end
+end
+
+% Take off the path any folders that could hide this repo's functions
+% (other repos' library copies, older releases, same-named functions).
+% This session only: restarting MATLAB gives back the usual path. The
+% check keeps this working with a DebugTools older than the function.
+% Report="oneLine" has DebugTools say in one line what it took off. An
+% offline computer may still have a DebugTools older than 2026_12_12,
+% which stops with an error on Report before doing anything: then the call
+% is made without it. Any other error simply happens again in that call.
+% With no DebugTools (an empty dependency list) this step is skipped.
+if exist('fcn_DebugTools_cleanPath','file')
+	try
+		fcn_DebugTools_cleanPath(RepoRoot=pwd, Report="oneLine");
+	catch
+		fcn_DebugTools_cleanPath(RepoRoot=pwd);
+	end
+end
+
+
+%% Set environment flags for input checking in this library
 % These are values to set if we want to check inputs or do debugging
-setenv('MATLABFLAG_AVAR_FLAG_CHECK_INPUTS','0');
-setenv('MATLABFLAG_AVAR_FLAG_DO_DEBUG','0');
+upperName = upper(repoSettings.RepoShortName);
+setenv(sprintf('MATLABFLAG_%s_FLAG_CHECK_INPUTS',upperName),'1');
+setenv(sprintf('MATLABFLAG_%s_FLAG_DO_DEBUG',upperName),'0');
 
-%% Step 1: Load data
-load('sample_data.mat');
 
-number_of_time_steps = numel(sample_data.time);
-sampling_frequency   = 1/mean(diff(sample_data.time));
+%% Set up warnings
+thisVersion = version('-release');
+thisVersionYear = str2double(thisVersion(1:4));
+expectedRelease = repoSettings.ExpectedRelease;
+expectedYear = str2double(expectedRelease(1:4));
 
-%% Step 2: Estimate AVAR of the data
-p = floor(log2(number_of_time_steps));
-list_of_correlation_intervals = 2.^(0:p-3)'; % list of correlation intervals
+% Confirm that this is the expected release
+if ~strcmpi(thisVersion,expectedRelease)
 
-allan_variance = fcn_AVAR_favar(sample_data.noise(1:2^p+1),list_of_correlation_intervals,12346);
-der_allan_variance = fcn_AVAR_favar([diff(sample_data.noise(1:2^p+1))./diff(sample_data.time(1:2^p+1)); 0],...
-    list_of_correlation_intervals,123466);
+	% Save current backtrace state, turn it off, issue the warning, then restore
+	saved = warning("query","backtrace");
+	warning("off","backtrace");
+	if thisVersionYear<expectedYear
+		warning('Expected MATLAB release %s, but found older release %s instead.',expectedRelease,thisVersion);
+		fcn_INTERNAL_printRed('Many errors may be introduced by using an older MATLAB version.\n Users of out-of-date versions are far more likely to face additional challenges in running this code.\n');
+	else
+		warning('Expected MATLAB release %s, but found release %s instead.',expectedRelease,thisVersion);
+		fcn_INTERNAL_printRed('Other versions have not been tested yet but should work.\nPlease report any code discrepancies so that the code can remain up-to-date!\n');
+	end
+	warning(saved);
+	fcn_INTERNAL_waitForKey;
+end
 
-%% Step 3: Estimate Noise coefficients
-list_of_correlation_time = list_of_correlation_intervals/sampling_frequency;
+end % Ends fcn_INTERNAL_setupWorkspace
 
-est_power_spectral_density = fcn_AVAR_characterizeWhiteNoise(allan_variance,...
-    list_of_correlation_time); % estimate white noise coefficient
-est_random_walk_coefficient = fcn_AVAR_characterizeRateRandomWalk(allan_variance,...
-    list_of_correlation_time); % estimate random walk coefficient
+%% fcn_INTERNAL_installLibraries
+function fcn_INTERNAL_installLibraries(dependencyURLs, dependencySubfolders)
+% Installs DebugTools, then the listed libraries, with the newest installer
+% to hand: the one in the newest Utilities/DebugTools_* release that has
+% it, else the copy in Installer/. With empty lists it installs DebugTools
+% alone (the release check uses this, as it needs DebugTools).
+[flag_previousDebugFound, func_handle_autoInstallReposDebug] = fcn_INTERNAL_checkForPriorDebugInstall;
+[flag_previousAutoinstallFound, func_handle_autoInstallReposAutoinstall] = fcn_INTERNAL_checkForAutoinstall;
 
-fprintf('Estimated white noise coefficient is %d\n', est_power_spectral_density);
-fprintf('Estimated random walk coefficient is %d\n', est_random_walk_coefficient);
+if ~flag_previousDebugFound && ~flag_previousAutoinstallFound
+	error('Installers are missing. Irrecoverable error!');
+else
+	% Decide which autoInstaller to use, defaulting to the most recent
+	% one
+	if flag_previousDebugFound
+		func_handle_autoInstallRepos = func_handle_autoInstallReposDebug;
+	else
+		func_handle_autoInstallRepos = func_handle_autoInstallReposAutoinstall;
+	end
+end
 
-%% Step 4: Compare AVAR from Step 2 against the AVAR from noise coeffs
-avar_white_noise_property = fcn_AVAR_avarWhiteNoise(est_power_spectral_density,...
-    list_of_correlation_time,12347);
-avar_random_walk_property = fcn_AVAR_avarRandomWalk(est_random_walk_coefficient,...
-    list_of_correlation_time,12348);
-avar_property = avar_white_noise_property+avar_random_walk_property;
+% Clear prior global variable flags
+clear global FLAG_*
 
-fcn_AVAR_plotCompareAvar('Property',avar_property,'Numerical',allan_variance,...
-    list_of_correlation_time,12349); % Plot for AVAR
+% Call the function to do the install. Offline (or near GitHub's hourly
+% limit), the installer itself uses the newest installed release of each
+% library, and stops with one error listing any that are missing.
+func_handle_autoInstallRepos(dependencyURLs, dependencySubfolders, (0), (-1));
+end % Ends fcn_INTERNAL_installLibraries
 
-%% Step 5: Synthesize noise
-syn_random_walk = fcn_AVAR_synthesizeRandomWalk(est_random_walk_coefficient,...
-    sampling_frequency,number_of_time_steps); % synthesize random walk
-syn_white_noise = fcn_AVAR_synthesizeWhiteNoise(est_power_spectral_density,...
-    sampling_frequency,number_of_time_steps); % synthesize white noise
-syn_noise_signal = syn_random_walk + syn_white_noise;
+%% fcn_INTERNAL_printRed
+function fcn_INTERNAL_printRed(messageText)
+% Prints a warning's explanation in red with DebugTools' cprintf when it
+% is installed; else in plain text (an empty dependency list installs no
+% DebugTools)
+if exist('fcn_DebugTools_cprintf','file')
+	fcn_DebugTools_cprintf('*red', messageText);
+else
+	fprintf(1, messageText);
+end
+end % Ends fcn_INTERNAL_printRed
 
-figure(12350)
-clf
-width = 540; height = 400; right = 100; bottom = 200;
-set(gcf, 'position', [right, bottom, width, height])
-ax1 = subplot(2,1,1);
-hold on
-grid on
-plot(sample_data.time,syn_noise_signal)
-set(gca,'FontSize',13)
-ylabel('Measurement $[Unit]$','Interpreter','latex','FontSize',13)
-title('Synthesized Signal','Interpreter','latex','FontSize',18)
+%% fcn_INTERNAL_checkRepoLocation
+function fcn_INTERNAL_checkRepoLocation(repoFolder, startFolder)
+% Says which folder the demo runs from, so that a second or older copy run
+% by mistake is noticed, and warns when that folder is inside a
+% cloud-synced one. It only prints: it never stops the demo or waits for a
+% key, so it cannot get in the way when time is short (bootstrap v1.7).
+fprintf(1,'Running from this folder: %s\n', repoFolder);
+if ~strcmpi(startFolder, repoFolder)
+	fprintf(1,'\tMATLAB''s current folder was different: %s\n', startFolder);
+	fprintf(1,'\tIt has been changed to the folder above. If that is not the copy you meant to run, open the demo script in the copy you want and run it there.\n');
+end
 
-ax2 = subplot(2,1,2);
-hold on
-grid on
-set(gca,'FontSize',13)
-plot(sample_data.time,sample_data.noise)
-ylabel('Measurement $[Unit]$','Interpreter','latex','FontSize',13)
-xlabel('Time $[s]$','Interpreter','latex','FontSize',13)
-title('Sampled Signal','Interpreter','latex','FontSize',18)
-linkaxes([ax1, ax2],'x')
-xlim([sample_data.time(1) sample_data.time(end)])
+syncService = fcn_INTERNAL_findSyncService(repoFolder);
+if ~isempty(syncService)
+	saved = warning("query","backtrace");
+	warning("off","backtrace");
+	warning(['This repo is inside a folder that %s keeps in sync: %s\n' ...
+		'%s changes files while you work, so git can show nearly every file ' ...
+		'as changed, and pulls can fail. The demo goes on, but please clone ' ...
+		'the repo again into a folder outside %s, for example C:\\GitHub, and ' ...
+		'work in that copy.'], syncService, repoFolder, syncService, syncService);
+	warning(saved);
+end
+end % Ends fcn_INTERNAL_checkRepoLocation
+
+%% fcn_INTERNAL_findSyncService
+function syncService = fcn_INTERNAL_findSyncService(thisFolder)
+% The name of the cloud service that syncs this folder, or '' for none. A
+% folder counts as synced when a folder in its path is named as the
+% service names its own, or when it is inside a folder that Windows lists
+% in the OneDrive environment variables. Uses only MATLAB's own functions.
+syncService = '';
+
+% Each service, and the names it gives its folders (whole folder names, so
+% a repo called "DropboxTools" or "ToolBox" is not taken for one)
+serviceNames = {
+	'OneDrive',     '^OneDrive([ -].*)?$';                 % "OneDrive - Penn State"; "OneDrive-PennState" on a Mac
+	'Dropbox',      '^Dropbox([ -]*\(.*\))?$';             % "Dropbox (Personal)"
+	'Google Drive', '^(Google ?Drive([ -].*)?|My Drive)$'; % "GoogleDrive-name@..." on a Mac
+	'iCloud Drive', '^(iCloud ?Drive|Mobile Documents|com~apple~CloudDocs)$';
+	'Box',          '^Box( Sync|-.*)?$'};                  % "Box-Box" on a Mac
+folderNames = regexp(thisFolder, '[\\/]+', 'split');
+for ith_service = 1:size(serviceNames,1)
+	if any(~cellfun(@isempty, regexpi(folderNames, serviceNames{ith_service,2}, 'once')))
+		syncService = serviceNames{ith_service,1};
+		return;
+	end
+end
+
+% OneDrive can sync a folder of any name; Windows lists its folders here
+for variableName = {'OneDrive','OneDriveCommercial','OneDriveConsumer'}
+	syncedFolder = regexprep(getenv(variableName{1}), '[\\/]+$', '');
+	if ~isempty(syncedFolder) && (strcmpi(thisFolder, syncedFolder) || ...
+			startsWith(thisFolder, [syncedFolder filesep], 'IgnoreCase', true))
+		syncService = 'OneDrive';
+		return;
+	end
+end
+end % Ends fcn_INTERNAL_findSyncService
+
+%% fcn_INTERNAL_checkWorkingPath
+function fcn_INTERNAL_checkWorkingPath(thisPath)
+% Checks the folder the repo is in, before anything is installed, so the
+% warning comes first even if something later fails. Uses only MATLAB's
+% own functions, because DebugTools may not be installed yet.
+% - A minus sign in the path (a plain "git clone" of a repo named
+%   ivsg-psu-... gives one in the repo's own folder name) or a space may
+%   cause errors in some functions: a warning, then a wait for a key.
+%   (Installers older than DebugTools_2026_12_14 stop with "Invalid use of
+%   operator." in a folder whose name has a minus sign.)
+saved = warning("query","backtrace");
+warning("off","backtrace");
+if contains(thisPath,'-')
+	warning(['A minus sign was found in the path: %s\n' ...
+		'Minus signs in folder names can cause errors in some functions, and ' ...
+		'installers older than DebugTools_2026_12_14 stop on them. Please ' ...
+		'consider renaming the folder (for example, replace each - with _).'], thisPath);
+	fcn_INTERNAL_waitForKey;
+end
+if contains(thisPath,' ')
+	warning(['A space was found in the path: %s\n' ...
+		'Spaces in folder names can cause errors in some functions. Please ' ...
+		'consider moving the repo into a folder that has no spaces in its path.'], thisPath);
+	fcn_INTERNAL_waitForKey;
+end
+warning(saved);
+end % Ends fcn_INTERNAL_checkWorkingPath
+
+%% fcn_INTERNAL_waitForKey
+function fcn_INTERNAL_waitForKey
+% Waits for a key after a warning, so it can be read. Started with -batch,
+% MATLAB has no one to press a key (and pause with no arguments stops with
+% an error there), so it goes on at once.
+if batchStartupOptionUsed
+	return;
+end
+fprintf(1,'Press any key to continue.\n');
+pause;
+end % Ends fcn_INTERNAL_waitForKey
+
+%% fcn_INTERNAL_readDependencyList
+function [dependencyURLs, dependencySubfolders, dependencyNames] = fcn_INTERNAL_readDependencyList(listFile)
+% Reads dependencies.json, the list of the repos this repo needs. Uses
+% only MATLAB's own jsondecode, because DebugTools may not be installed
+% yet. The file holds a list, [] when there are none, such as:
+%   [ {"Name": "PathClass",
+%      "URL": "https://github.com/ivsg-psu/PathPlanning_PathTools_PathClassLibrary",
+%      "Subfolders": ["Functions", "Data"]} ]
+% A missing file counts as an empty list.
+dependencyURLs = {};
+dependencySubfolders = {};
+dependencyNames = {};
+if ~exist(listFile,'file')
+	return;
+end
+
+dependencyList = jsondecode(fileread(listFile));
+
+% jsondecode gives a struct array when every entry has the same fields,
+% and a cell array of structs when they differ: make both a cell array
+if isstruct(dependencyList)
+	dependencyList = num2cell(dependencyList);
+elseif ~iscell(dependencyList) && ~isempty(dependencyList)
+	error('%s must hold a list of entries, [] when there are none.', listFile);
+end
+
+for ith_repo = 1:length(dependencyList)
+	thisEntry = dependencyList{ith_repo};
+	if ~isstruct(thisEntry) || ~all(isfield(thisEntry,{'Name','URL','Subfolders'}))
+		error('Entry %d of %s needs the fields Name, URL and Subfolders.', ith_repo, listFile);
+	end
+	dependencyNames{ith_repo} = thisEntry.Name; %#ok<AGROW>
+	dependencyURLs{ith_repo} = thisEntry.URL; %#ok<AGROW>
+	% One subfolder decodes as text, several as a cell array: make both a
+	% row cell array
+	dependencySubfolders{ith_repo} = reshape(cellstr(thisEntry.Subfolders),1,[]); %#ok<AGROW>
+end
+end % Ends fcn_INTERNAL_readDependencyList
+
+%% IVSG BOOTSTRAP v1.8 (2026-12-23) END %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
