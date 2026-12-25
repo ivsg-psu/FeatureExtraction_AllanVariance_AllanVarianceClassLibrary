@@ -47,6 +47,13 @@ function [allan_variance,lower_confidence_curve,upper_confidence_curve] = ...
 % Author:  Satya Prasad (spmaddipatla@gmail.com)
 % Updated: 2026/01/20
 
+% REVISION HISTORY:
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_AVAR_avarNumericalConfidenceCurves
+%   % * Fixed the expected error texts, so bad data or a bad interval list
+%   %   % gives a clear message
+
 %% Debugging and Input checks
 
 % Check if flag_max_speed set. This occurs if the fig_num variable input
@@ -94,9 +101,8 @@ if (0==flag_max_speed && 1==flag_check_inputs)
     try
         fcn_AVAR_checkInputsToFunctions(data,'favar dataT');
     catch ME
-        fprintf(1, '%s\n\n', ME.message)
         assert(strcmp(ME.message,...
-            'The data input must be a N x 1 vector of real numbers, where N >= 5'));
+            'The data input must be a N x 1 vector of real numbers, where N >= 3'));
         fprintf(1, '%s\n\n', ME.message)
         return;
     end
@@ -104,7 +110,7 @@ if (0==flag_max_speed && 1==flag_check_inputs)
         fcn_AVAR_checkInputsToFunctions(list_of_correlation_intervals,'favar interval');
     catch ME
         assert(strcmp(ME.message,...
-            'The list_of_correlation_intervals input must be a M x 1 vector of increasing numbers of form 2^p (p >= 1)'));
+            'The list_of_correlation_intervals input must be a M x 1 vector of increasing numbers of form 2^p (p >= 0)'));
         fprintf(1, '%s\n\n', ME.message)
         return;
     end

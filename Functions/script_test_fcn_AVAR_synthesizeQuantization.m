@@ -4,6 +4,12 @@
 % Author:  Satya Prasad (spmaddipatla@gmail.com)
 % Updated: 2026/01/19
 
+% REVISION HISTORY:
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In script_test_fcn_AVAR_synthesizeQuantization
+%   % * Added checks of the numbers, which run before the examples
+
 %% Prepare workspace
 clear all %#ok<CLALL>
 close all
@@ -16,6 +22,17 @@ setenv('MATLABFLAG_AVAR_FLAG_DO_DEBUG','1');
 
 %% Intialization
 rng('default') % set random seeds
+
+%% Number checks
+% These run first, in fast mode (-1), so they need no DebugTools.
+[checkNoise,~,checkCoefficient,checkTime] = ...
+    fcn_AVAR_synthesizeQuantization(1,3,1,(0.01*3)^2,20.3,1e5,-1);
+assert(isequal(size(checkNoise),[1e5 1]) && isequal(size(checkTime),[1e5 1]));
+% The error is at most half a step, and step = coefficient*sqrt(12)
+assert(max(abs(checkNoise))<=checkCoefficient*sqrt(12)/2*(1+1e-9));
+assert(abs(std(checkNoise)/checkCoefficient-1)<0.05);
+fprintf(1,'Number checks passed.\n');
+rng('default') % the examples below use the same random numbers as before
 
 %% Code demos start here
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

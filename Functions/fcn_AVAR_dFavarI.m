@@ -27,6 +27,13 @@ function dynamic_allan_variance = fcn_AVAR_dFavarI(data,weights,...
 % Author:  Satya Prasad (spmaddipatla@gmail.com)
 % Updated: 2026/01/19
 
+% REVISION HISTORY:
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_AVAR_dFavarI
+%   % * Fixed the stop at the second call when the interval list does not
+%   %   % start at 1
+
 persistent allan_variance total_weights
 
 %% Debugging and Input checks
@@ -117,24 +124,31 @@ else
     % Recurring Step
     number_of_correlation_intervals = numel(list_of_correlation_intervals); % number of correlation intervals
     
+    % Weights and means at interval 1. They are always needed, because those
+    % at each longer interval are built from the ones before.
+    interval_of_means = 1;
+
+    sub_weight_back = weights(1);
+    sub_mean_back   = data(1);
+
+    sub_weight_front = weights(2);
+    sub_mean_front   = data(2);
+
+    add_weight_front = weights(end-1);
+    add_mean_front   = data(end-1);
+
+    add_weight_back = weights(end-2);
+    add_mean_back   = data(end-2);
+
     for i = 1:number_of_correlation_intervals
         % loop over the list of correlation_intervals
         correlation_interval = list_of_correlation_intervals(i); % correlation_interval
-        
-        if 1 == correlation_interval
-            sub_weight_back = weights(1);
-            sub_mean_back   = data(1);
-            
-            sub_weight_front = weights(2);
-            sub_mean_front   = data(2);
-            
-            add_weight_front = weights(end-1);
-            add_mean_front   = data(end-1);
-            
-            add_weight_back = weights(end-2);
-            add_mean_back   = data(end-2);
-        else
-            sub_sum_back    = sub_weight_front*sub_mean_front+sub_weight_back*sub_mean_back;
+
+        % Double the averaging length until it reaches the requested interval
+        while interval_of_means<correlation_interval
+            interval_of_means = 2*interval_of_means;
+
+            sub_sum_back   = sub_weight_front*sub_mean_front+sub_weight_back*sub_mean_back;
             sub_weight_back = sub_weight_front+sub_weight_back;
             if 0 ~= sub_weight_back
                 sub_mean_back = sub_sum_back/sub_weight_back;
@@ -142,9 +156,9 @@ else
                 sub_mean_back = 0;
             end
             
-            sub_sum_front    = sum(weights(1+correlation_interval:2*correlation_interval).* ...
-                                   data(1+correlation_interval:2*correlation_interval));
-            sub_weight_front = sum(weights(1+correlation_interval:2*correlation_interval));
+            sub_sum_front    = sum(weights(1+interval_of_means:2*interval_of_means).* ...
+                                   data(1+interval_of_means:2*interval_of_means));
+            sub_weight_front = sum(weights(1+interval_of_means:2*interval_of_means));
             if 0 ~= sub_weight_front
                 sub_mean_front = sub_sum_front/sub_weight_front;
             else
@@ -159,15 +173,15 @@ else
                 add_mean_front = 0;
             end
             
-            add_sum_back    = sum(weights(end-2*correlation_interval:end-correlation_interval-1).* ...
-                                  data(end-2*correlation_interval:end-correlation_interval-1));
-            add_weight_back = sum(weights(end-2*correlation_interval:end-correlation_interval-1));
+            add_sum_back    = sum(weights(end-2*interval_of_means:end-interval_of_means-1).* ...
+                                  data(end-2*interval_of_means:end-interval_of_means-1));
+            add_weight_back = sum(weights(end-2*interval_of_means:end-interval_of_means-1));
             if 0 ~= add_weight_back
                 add_mean_back = add_sum_back/add_weight_back;
             else
                 add_mean_back = 0;
             end
-        end % NOTE: END IF statement '1 == correlation_interval'
+        end % NOTE: END WHILE loop 'interval_of_means<correlation_interval'
         total_weight = total_weights(i)-...
                        sub_weight_front*sub_weight_back+...
                        add_weight_front*add_weight_back;

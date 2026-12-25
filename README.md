@@ -107,7 +107,7 @@ To get a local copy up and running follow these simple steps.
    git clone https://github.com/ivsg-psu/FeatureExtraction_AllanVariance_AllanVarianceClassLibrary
    ```
 
-3. Run the main code in the root of the folder (script_demo_AVAR.m), this will download the required utilities for this code, unzip the zip files into a Utilities folder (.\Utilities), and update the MATLAB path to include the Utility locations. This install process will only occur the first time. Note: to force the install to occur again, delete the Utilities directory and clear all global variables in MATLAB (type: "clear global *").
+3. Run the main code in the root of the folder (script_demo_AVAR.m), this will download the required utilities for this code, unzip the zip files into a Utilities folder (.\Utilities), and update the MATLAB path to include the Utility locations. Each run of the demo checks GitHub for the newest DebugTools release, so it needs an internet connection; the files are downloaded only when that release is not in the Utilities folder yet. Note: to force a new download, delete the Utilities directory.
 
 5. Confirm it works! Run [script_demo_AVAR.m](https://github.com/ivsg-psu/FeatureExtraction_AllanVariance_AllanVarianceClassLibrary/blob/main/script_demo_AVAR.m). If the code works, the script should run without errors. This script demonstrates one of the application of this repository, i.e., noise analysis --> characterization and synthesis.
 
@@ -121,7 +121,7 @@ To get a local copy up and running follow these simple steps.
 The following are the top level directories within the repository:
 <ul>
  <li>/Documents folder: Descriptions of the functionality and usage of the various MATLAB functions and scripts in the repository.</li>
- <li>/Functions folder: The majority of the code for the point and patch association functionalities are implemented in this directory. All functions as well as test scripts are provided.</li>
+ <li>/Functions folder: The code of the Allan variance library. All functions as well as test scripts are provided. To run all the tests, run script_test_AVAR_runAllTests.m.</li>
  <li>/Utilities folder: Dependencies that are utilized but not implemented in this repository are placed in the Utilities directory. These can be single files but are most often folders containing other cloned repositories.</li>
 </ul>
 
@@ -130,6 +130,8 @@ The following are the top level directories within the repository:
 ***
 
 ### Dependencies
+
+* MATLAB's Statistics and Machine Learning Toolbox - used to synthesize noise (normrnd) and for confidence bounds (icdf).
 
 * [Errata_Tutorials_DebugTools](https://github.com/ivsg-psu/Errata_Tutorials_DebugTools) - The DebugTools repo is used for the initial automated folder setup, and for input checking and general debugging calls within subfunctions. The repo can be found at: <https://github.com/ivsg-psu/Errata_Tutorials_DebugTools>
 
@@ -179,6 +181,10 @@ The function fcn_AVAR_favarI estimates AVAR of irregularly sampled data using th
   <!--font size="-2">Photo by <a href="https://unsplash.com/ko/@samuelchenard?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Samuel Chenard</a> on <a href="https://unsplash.com/photos/Bdc8uzY9EPw?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a></font -->
 </pre>
 
+#### fcn_AVAR_irregular2regularWeightedData
+
+The function fcn_AVAR_irregular2regularWeightedData converts irregularly sampled data into regularly sampled data with weights: each time step gets the mean of its samples and, as its weight, the number of samples. Its outputs are the inputs of fcn_AVAR_favarI.
+
 <a href="#featureExtraction_allanvariance_allanvarianceclasslibrary">Back to top</a>
 
 ***
@@ -190,6 +196,10 @@ These functions estimate noise coefficients from the AVAR of noise.
 #### fcn_AVAR_characterizeWhiteNoise
 
 The function fcn_AVAR_characterizeWhiteNoise estimates the power spectral density of white noise from its AVAR.
+<pre align="center">
+  White noise is synthesized using a noise coefficient of 2.500000e-03
+  Estimated noise coefficient is 2.402428e-03
+</pre>
 
 #### fcn_AVAR_characterizeRandomWalk
 
@@ -223,8 +233,8 @@ These functions estimate the AVAR of a noise based on its properties.
 
 The function fcn_AVAR_avarWhiteNoise calculates AVAR of white noise as a function of power spectral density and sampling frequency.
 <pre align="center">
-  White noise is synthesized using a noise coefficient of 2.500000e-03
-  Estimated noise coefficient is 2.402428e-03
+  <img src=".\Images\fcn_AVAR_avarWhiteNoise.png" alt="fcn_AVAR_avarWhiteNoise picture" width="400" height="300">
+  <figcaption>AVAR of white noise.</figcaption>
 </pre>
 
 #### fcn_AVAR_avarRandomWalk
@@ -369,6 +379,10 @@ The function fcn_AVAR_avarNumericalConfidenceCurves estimates confidence bounds 
   <!--font size="-2">Photo by <a href="https://unsplash.com/ko/@samuelchenard?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Samuel Chenard</a> on <a href="https://unsplash.com/photos/Bdc8uzY9EPw?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a></font -->
 </pre>
 
+#### fcn_AVAR_numericalDOFofAVARofNoise
+
+The function fcn_AVAR_numericalDOFofAVARofNoise estimates the degrees of freedom of an AVAR estimate from simulated signals. It knows white noise, random walk, flicker noise, rate random walk, and quantization noise.
+
 #### fcn_AVAR_avarEmpiricalConfidenceCurves
 
 The function fcn_AVAR_avarEmpiricalConfidenceCurves estimates confidence bounds on AVAR using formula-based degrees of freedom.
@@ -377,6 +391,10 @@ The function fcn_AVAR_avarEmpiricalConfidenceCurves estimates confidence bounds 
   <figcaption>AVAR of white noise along with its empirical confidence bounds.</figcaption>
   <!--font size="-2">Photo by <a href="https://unsplash.com/ko/@samuelchenard?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Samuel Chenard</a> on <a href="https://unsplash.com/photos/Bdc8uzY9EPw?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a></font -->
 </pre>
+
+#### fcn_AVAR_empiricalDOFofAVARofNoise
+
+The function fcn_AVAR_empiricalDOFofAVARofNoise calculates the degrees of freedom of an AVAR estimate from formulas. It knows white noise, random walk, and flicker noise.
 
 <a href="#featureExtraction_allanvariance_allanvarianceclasslibrary">Back to top</a>
 

@@ -4,6 +4,12 @@
 % Author:  Satya Prasad (spmaddipatla@gmail.com)
 % Updated: 2026/01/20
 
+% REVISION HISTORY:
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In script_test_fcn_AVAR_avarEmpiricalConfidenceCurves
+%   % * Added checks of the numbers, which run before the examples
+
 %% Prepare workspace
 clear all %#ok<CLALL>
 close all
@@ -16,6 +22,25 @@ setenv('MATLABFLAG_AVAR_FLAG_DO_DEBUG','1');
 
 %% Intialization
 rng('default') % set random seeds
+
+%% Number checks
+% These run first, in fast mode (-1), so they need no DebugTools.
+setenv('MATLABFLAG_AVAR_FLAG_CHECK_INPUTS','0'); % functions called inside read this
+setenv('MATLABFLAG_AVAR_FLAG_DO_DEBUG','0');
+% About 95 % of the 95 % ranges must hold the true AVAR, psd/time
+checkList  = [1; 2; 4; 8];
+trueAvar   = 0.0025./(checkList/20);
+insideRange = nan(4,500);
+for ithSignal = 1:500
+    [~,lowerCurve,upperCurve] = fcn_AVAR_avarEmpiricalConfidenceCurves( ...
+        sqrt(0.0025*20)*randn(1025,1),checkList,0.95,'wn',-1);
+    insideRange(:,ithSignal) = lowerCurve<trueAvar & trueAvar<upperCurve;
+end
+assert(all(mean(insideRange,2)>0.90) && all(mean(insideRange,2)<0.99));
+setenv('MATLABFLAG_AVAR_FLAG_CHECK_INPUTS','1');
+setenv('MATLABFLAG_AVAR_FLAG_DO_DEBUG','1');
+fprintf(1,'Number checks passed.\n');
+rng('default') % the examples below use the same random numbers as before
 
 %% Code demos start here
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

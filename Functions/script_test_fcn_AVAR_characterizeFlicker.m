@@ -4,6 +4,12 @@
 % Author:  Satya Prasad (spmaddipatla@gmail.com)
 % Updated: 2026/01/19
 
+% REVISION HISTORY:
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In script_test_fcn_AVAR_characterizeFlicker
+%   % * Added checks of the numbers, which run before the examples
+
 %% Prepare workspace
 clear all %#ok<CLALL>
 close all
@@ -11,6 +17,16 @@ clc
 
 %% Intialization
 rng('default') % set random seeds
+
+%% Number checks
+% These run first, in fast mode (-1), so they need no DebugTools.
+times = 0.05*2.^(0:6)'; % correlation times [s]
+% An exact AVAR, (2*log(2)/pi)*coefficient^2, must give its coefficient back.
+% The function rounds the constant to 4 digits, hence the tolerance.
+flickerAvar = (2*log(2)/pi)*0.0224^2*ones(size(times));
+assert(abs(fcn_AVAR_characterizeFlicker(flickerAvar,times,-1)/0.0224-1)<1e-3);
+fprintf(1,'Number checks passed.\n');
+rng('default') % the examples below use the same random numbers as before
 
 %% Code demos start here
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

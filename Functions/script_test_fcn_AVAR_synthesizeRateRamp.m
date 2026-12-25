@@ -4,6 +4,12 @@
 % Author:  Satya Prasad (spmaddipatla@gmail.com)
 % Updated: 2026/01/19
 
+% REVISION HISTORY:
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In script_test_fcn_AVAR_synthesizeRateRamp
+%   % * Added checks of the numbers, which run before the examples
+
 %% Prepare worksapce
 clear all %#ok<CLALL>
 close all
@@ -16,6 +22,14 @@ setenv('MATLABFLAG_AVAR_FLAG_DO_DEBUG','1');
 
 %% Intialization
 rng('default') % set random seeds
+
+%% Number checks
+% These run first, in fast mode (-1), so they need no DebugTools.
+[~,checkRamp,checkTime] = fcn_AVAR_synthesizeRateRamp(1e-8,20,1000,-1);
+assert(isequal(size(checkRamp),[1000 1]) && isequal(size(checkTime),[1000 1]));
+assert(max(abs(diff(checkRamp)/(1e-8*0.05)-1))<1e-6); % a straight line of the asked slope
+fprintf(1,'Number checks passed.\n');
+rng('default') % the examples below use the same random numbers as before
 
 %% Code demos start here
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

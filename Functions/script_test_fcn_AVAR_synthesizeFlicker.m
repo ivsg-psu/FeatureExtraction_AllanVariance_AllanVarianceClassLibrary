@@ -4,6 +4,12 @@
 % Author:  Satya Prasad (spmaddipatla@gmail.com)
 % Updated: 2026/01/19
 
+% REVISION HISTORY:
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In script_test_fcn_AVAR_synthesizeFlicker
+%   % * Added checks of the numbers, which run before the examples
+
 %% Prepare workspace
 clear all %#ok<CLALL>
 close all
@@ -16,6 +22,16 @@ setenv('MATLABFLAG_AVAR_FLAG_DO_DEBUG','1');
 
 %% Intialization
 rng('default') % set random seeds
+
+%% Number checks
+% These run first, in fast mode (-1), so they need no DebugTools.
+[~,checkFlicker,checkTime] = fcn_AVAR_synthesizeFlicker(0.0224,0.01,20,2^17+1,-1);
+assert(isequal(size(checkFlicker),[2^17+1 1]) && isequal(size(checkTime),[2^17+1 1]));
+% The AVAR of flicker noise is flat, at (2*log(2)/pi)*coefficient^2
+checkAvar = fcn_AVAR_favar(checkFlicker,2.^(3:6)',-1);
+assert(max(abs(checkAvar/((2*log(2)/pi)*0.0224^2)-1))<0.15);
+fprintf(1,'Number checks passed.\n');
+rng('default') % the examples below use the same random numbers as before
 
 %% Code demos start here
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

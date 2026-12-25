@@ -1,0 +1,91 @@
+%% script_test_fcn_AVAR_checkInputsToFunctions.m
+% This script tests 'fcn_AVAR_checkInputsToFunctions': for each input type,
+% a good value must pass and a bad value must be refused.
+
+% REVISION HISTORY:
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In script_test_fcn_AVAR_checkInputsToFunctions
+%   % * Wrote the script
+
+%% Set up the workspace
+close all
+
+%% DEMO case 10001: a good list of intervals passes
+fprintf(1,'DEMO case 10001: a good list of intervals\n');
+listOfIntervals = [1; 2; 4]; % each interval is twice the one before
+fcn_AVAR_checkInputsToFunctions(listOfIntervals, 'favar interval');
+
+%% TEST case 20001: every type passes a good value and refuses a bad one
+fprintf(1,'TEST case 20001: good and bad values of every type\n');
+goodAndBad = {
+    'string',                'text',         5
+    'number',                -2.5,           [1 2]
+    'non-negative',          0,              -1
+    'positive',              0.1,            0
+    'positive integer',      3,              2.5
+    'avar',                  [0; 1],         [1; -1]
+    'correlation time',      [0.1; 0.2],     [0; 1]
+    'avar data',             [1; -2; 3],     [1 2 3]
+    'mavar data',            [1 2; 3 4],     'text'
+    'avar interval',         [1; 3; 5],      [3; 1]
+    'favar data',            (1:5)',         (1:6)'
+    'favar dataT',           (1:3)',         (1:2)'
+    'mfavar data',           ones(5,2),      ones(6,2)
+    'favar weightsT',        (1:5)',         (1:4)'
+    'favar weights',         (1:5)',         [1; 1; 1; 1; -1]
+    'favar interval',        [4; 8],         [1; 3]
+    'dfavar data',           (1:6)',         (1:5)'
+    'dfavar weights',        (1:6)',         (1:5)'
+    'time vector',           [0; 1; 1],      [1; 0]
+    'probability',           0.95,           1.1
+    'quantization constant', 1.5,            3};
+
+for ithType = 1:size(goodAndBad,1)
+    typeName  = goodAndBad{ithType,1};
+    goodValue = goodAndBad{ithType,2};
+    badValue  = goodAndBad{ithType,3};
+
+    % The good value must pass, also when the type is written in capitals
+    fcn_AVAR_checkInputsToFunctions(goodValue, typeName);
+    fcn_AVAR_checkInputsToFunctions(goodValue, upper(typeName));
+
+    % The bad value must be refused, and the message must name the variable
+    messageText = '';
+    try
+        fcn_AVAR_checkInputsToFunctions(badValue, typeName);
+    catch ME
+        messageText = ME.message;
+    end
+    if ~contains(messageText,'badValue')
+        error('Type "%s" did not refuse its bad value as expected.',typeName);
+    end
+end
+
+%% BUG case: the message texts that calling functions compare word for word
+% These callers print the message only when it matches what they expect. If a
+% text here changes, change it in every caller as well.
+fprintf(1,'BUG case: texts the callers expect\n');
+data = [1 2; 3 4; 5 6];
+try
+    fcn_AVAR_checkInputsToFunctions(data, 'favar dataT');
+    error('The bad data was accepted.');
+catch ME
+    assert(strcmp(ME.message,'The data input must be a N x 1 vector of real numbers, where N >= 3'));
+end
+list_of_correlation_intervals = [1; 3];
+try
+    fcn_AVAR_checkInputsToFunctions(list_of_correlation_intervals, 'favar interval');
+    error('The bad list was accepted.');
+catch ME
+    assert(strcmp(ME.message,['The list_of_correlation_intervals input must be a M x 1 vector ' ...
+        'of increasing numbers of form 2^p (p >= 0)']));
+end
+
+%% Fail conditions
+if 1==0
+    % The type must be given as text
+    fcn_AVAR_checkInputsToFunctions(1, 5);
+end
+
+%% Functions follow

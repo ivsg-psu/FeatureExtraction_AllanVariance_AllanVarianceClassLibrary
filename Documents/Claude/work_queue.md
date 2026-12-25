@@ -1,11 +1,11 @@
 # Work queue: AllanVarianceClassLibrary   (updated 2026-12-24)
-Next IDs: Q004 · S001 · W006 · D002 · T001 · B001 · L001 · R001
+Next IDs: Q006 · S001 · W008 · D005 · T001 · B005 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
-*Two to five goals: what will be true, for whom, and what shows it is reached. Every card names one. Claude drafts them marked (draft); the user confirms.*
-- **G1 (draft) The library's functions give correct Allan variance results, or a clear error, for every input they accept.** Done when: each function has a test that checks numbers, and all tests pass.
-- **G2 (draft) A new user can install and run the library from the README alone.** Done when: every README statement matches the code.
+*Two to five goals: what will be true, for whom, and what shows it is reached. Every card names one. Accepted by Sean, 2026-12-24 (D002).*
+- **G1 The library's functions give correct Allan variance results, or a clear error, for every input they accept.** Done when: each function has a test that checks numbers, and all tests pass.
+- **G2 A new user can install and run the library from the README alone.** Done when: every README statement matches the code.
 
 ## Names
 *Names a cold reader (who knows the user's projects but not this session) would not know.*
@@ -14,119 +14,107 @@ Next IDs: Q004 · S001 · W006 · D002 · T001 · B001 · L001 · R001
 - **DAVAR**: dynamic AVAR, updated as a window slides over the data (`fcn_AVAR_dFavar`, `fcn_AVAR_dFavarI`).
 - **DebugTools**: the IVSG library this one installs and uses for input checks.
 - **The checker**: `fcn_AVAR_checkInputsToFunctions`, which tests inputs and gives the error messages.
+- **RepoCensus**: the project that lists which repos call which functions.
 
 ## Priorities
-*As of: 2026-12-24 23:19*
+*As of: 2026-12-24 23:35*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
-*All five come from reading the code during setup; nothing was run. The order is Claude's proposal.*
 
-### #1 The fast AVAR functions never return wrong numbers for an accepted interval list
-*The functions build each interval from the one before it. A list that starts at 4 or higher passes the input check, but the first averages are then built from the raw data as if they were averages of 2 or more. This is suspected from reading.*
+### #1 The test scripts run to their end, examples included
+*Every function now has a test that checks numbers, and one runner runs them all (34 of 34 pass). The older scripts also hold examples, which need DebugTools; those were not run. In 13 of these scripts, 46 examples pass a wrong input on purpose, and most of them probably stop the script.*
 - **Status:** Waiting
 - **Goal:** G1
-- **What:** Find out whether `fcn_AVAR_favar` and `fcn_AVAR_favarI` are wrong for lists starting above 2, and fix or refuse such lists.
-- **Why:** The result would be a wrong number with no error or warning.
-- **How:** One small test: 1025 points of white noise, intervals `[4;8;16]`, compare `fcn_AVAR_favar` with `fcn_AVAR_avar`. Equal within rounding: close this card. Different: it becomes a bug. Code: `Functions/fcn_AVAR_favar.m:132-136`, `Functions/fcn_AVAR_favarI.m:149-161`; the check that lets it through: `Functions/fcn_AVAR_checkInputsToFunctions.m:257-264`.
-- **Then:** Claude proposes the fix; Sean reviews it.
+- **What:** Run the examples and the two compare scripts, and turn each wrong-input example into a check that the right error appears.
+- **Why:** Until then, nothing after the first stopping example runs, and the input checks that use DebugTools are untested.
+- **How:** Install DebugTools by running the demo in a separate hidden MATLAB; set `flagRunExamples = true` in `Functions/script_test_AVAR_runAllTests.m`; wrap each example marked "Error in".
+- **Then:** Claude asks Sean for the one merge of this batch.
 - **Next by:** Sean
-- **Next:** Give the first goal for this repo (Q003); then Claude runs the small test.
-- **Sean's part:** Light: say go, review the fix.
-- **Duration:** Claude 5 min, Sean 5 min
-- **Can start:** when Sean gives the first goal
-- **Waits on:** Q003
-- **As of:** 2026-12-24 23:19
-- **ID:** W001
-
-### #2 The caller's interval list is never replaced without the caller knowing
-*When the data length is not a power of 2 plus 1, four functions trim the data and also replace the caller's interval list with their own. The returned values can then be a different number than the caller asked for.*
-- **Status:** Waiting
-- **Goal:** G1
-- **What:** Decide what should happen to the interval list when data is trimmed, and make the code and headers say so.
-- **Why:** A caller who plots the result against their own list gets a size error or mismatched points; only a warning about trimmed data is shown.
-- **How:** Small test: 1000 points and intervals `[1;2;4]` returns 8 values instead of 3 (expected from reading). Code: `Functions/fcn_AVAR_favar.m:102-107`, `fcn_AVAR_favarI.m:115-121`, `fcn_AVAR_avarEmpiricalConfidenceCurves.m:129-134`, and line 138 of `fcn_AVAR_avarNumericalConfidenceCurves.m`.
-- **Then:** Sean picks the behavior; Claude changes the four functions.
-- **Next by:** Sean
-- **Next:** Give the first goal for this repo (Q003).
-- **Sean's part:** Light: choose the behavior.
-- **Duration:** Claude 5 min, Sean 5 min
-- **Can start:** when Sean gives the first goal
-- **Waits on:** Q003
-- **As of:** 2026-12-24 23:19
-- **ID:** W002
-
-### #3 A wrong input gives the checker's own clear message
-*Callers compare the checker's message word for word before printing it. In five functions the expected text no longer matches the checker, so a wrong input would stop with "Assertion failed" instead.*
-- **Status:** Waiting
-- **Goal:** G1
-- **What:** Make the expected messages match the checker, or stop comparing them.
-- **Why:** The user is not told what was wrong with the input.
-- **How:** Two mismatches. The checker says "N >= 3" (line 220) where `fcn_AVAR_favar.m:78`, `fcn_AVAR_favarI.m:83`, `fcn_AVAR_avarEmpiricalConfidenceCurves.m:95` and `fcn_AVAR_avarNumericalConfidenceCurves.m:99` expect "N >= 5". It says "p >= 0" (line 262) where `fcn_AVAR_dFavar.m:88`, `fcn_AVAR_avarEmpiricalConfidenceCurves.m:103` and `fcn_AVAR_avarNumericalConfidenceCurves.m:107` expect "p >= 1". Small test: `fcn_AVAR_favar([1 2;3 4;5 6],1)`.
-- **Then:** Claude fixes the text; Sean reviews.
-- **Next by:** Sean
-- **Next:** Give the first goal for this repo (Q003).
-- **Sean's part:** Light: review.
-- **Duration:** Claude 5 min, Sean 5 min
-- **Can start:** when Sean gives the first goal
-- **Waits on:** Q003
-- **As of:** 2026-12-24 23:19
-- **ID:** W003
-
-### #4 The tests can fail when a result is wrong
-*The 26 test scripts and 2 compare scripts draw figures or print values, but none checks a number. There is no script that runs them all.*
-- **Status:** Waiting
-- **Goal:** G1
-- **What:** Add number checks, the missing tests and one runner script.
-- **Why:** A wrong result passes unless a person notices it in a figure.
-- **How:** Eight functions have no test script of their own: `checkInputsToFunctions`, `dFavar`, `dFavarI`, `empiricalDOFofAVARofNoise`, `irregular2regularWeightedData`, `numericalDOFofAVARofNoise`, `plotCompareAvar`, `plotCompareDAVAR`. Some examples pass a wrong input on purpose; `script_test_fcn_AVAR_avar.m:97` probably stops there, so line 106 never runs (DebugTools' check was not read).
-- **Then:** Sean reviews the test plan before any script changes.
-- **Next by:** Sean
-- **Next:** Give the first goal for this repo (Q003).
-- **Sean's part:** Light: approve the test plan.
-- **Duration:** Claude 30 min, Sean 15 min
-- **Can start:** when Sean gives the first goal
-- **Waits on:** Q003
-- **As of:** 2026-12-24 23:19
+- **Next:** Allow or refuse the DebugTools download (Q005).
+- **Sean's part:** Light: one click.
+- **Duration:** Claude 30 min, Sean 1 min
+- **Can start:** when Q005 is answered
+- **Waits on:** Q005
+- **As of:** 2026-12-24 23:35
 - **ID:** W004
 
-### #5 The README matches the code
-*Five README statements do not match the repo. Nothing in the README was changed.*
-- **Status:** Waiting
-- **Goal:** G2
-- **What:** Correct the lines listed under How.
-- **Why:** A new user follows the README first.
-- **How:** Line 110 says the install happens only the first time, but the demo clears its flags and repeats the installer's checks at every run (`script_demo_AVAR.m:9, 25-28`). Line 124 describes "point and patch association", another library. Lines 225-228 show the output of the white-noise characterization under `fcn_AVAR_avarWhiteNoise`, whose own figure `Images/fcn_AVAR_avarWhiteNoise.png` is unused. Lines 25, 69 and 73 link to sections that do not exist. The Statistics and Machine Learning Toolbox is needed (`normrnd`, `icdf`) and not named.
-- **Then:** Claude edits the lines on a branch; Sean merges.
+### #2 The caller's interval list is never replaced without the caller knowing
+*Confirmed by a test: 1000 points and intervals [1;2;4] return 8 values instead of 3, because four functions trim the data to 2^p+1 points and then use their own interval list.*
+- **Status:** Blocked
+- **Goal:** G1
+- **What:** Decide what happens to the interval list when data is trimmed, then change the four functions.
+- **Why:** A caller who plots the result against their own list gets a size error or mismatched points.
+- **How:** Code: the lines above "Data is trimmed" in `fcn_AVAR_favar.m`, `fcn_AVAR_favarI.m`, `fcn_AVAR_avarEmpiricalConfidenceCurves.m` and `fcn_AVAR_avarNumericalConfidenceCurves.m`. This changes an output's size, so the callers are listed first (D004). Bug record: B004.
+- **Then:** Claude writes the failing test and the fix.
+- **Next by:** RepoCensus
+- **Next:** Answer the request for the list of callers (W006); Sean chooses the behavior (Q004).
+- **Sean's part:** Light: one click.
+- **Duration:** Claude 10 min, Sean 1 min
+- **Can start:** when RepoCensus has answered
+- **Waits on:** W006 and Q004
+- **As of:** 2026-12-24 23:35
+- **ID:** W002
+
+### #3 The callers and copies of the shared functions are known
+*This repo is the home of the `fcn_AVAR_` functions, and three other repos seem to hold copies. A request to RepoCensus was written at 11:35 PM.*
+- **Status:** Blocked
+- **Goal:** G1
+- **What:** Waiting on RepoCensus: REQ_AllanVarianceClassLibrary_W006.
+- **Why:** No name, input or output may change before the callers are listed (D004).
+- **How:** The receipt arrives in this repo's requests mailbox; the start-up hook shows it.
+- **Then:** Claude writes the list of dependents into CLAUDE.md and starts W002.
+- **Next by:** RepoCensus
+- **Next:** Take the request.
+- **Sean's part:** Unattended
+- **Duration:** Claude 5 min
+- **Can start:** when the receipt arrives
+- **Waits on:** RepoCensus
+- **As of:** 2026-12-24 23:35
+- **ID:** W006
+
+### #4 The degrees-of-freedom formulas are checked against a published source
+*In this repo's `fcn_AVAR_empiricalDOFofAVARofNoise`, the flicker formula at interval 1 already has the square that MAFilter's copy seems to lack. Simulations support the white-noise and random-walk formulas, and the flicker value lies between those two, as it should. The printed formula was not read.*
+- **Status:** Now
+- **Goal:** G1
+- **What:** Compare lines 108 to 130 with the table in NIST Special Publication 1065 (W. J. Riley, Handbook of Frequency Stability Analysis), section 5.4, around page 38.
+- **Why:** The simulations have a tolerance of 20 %, and the flicker check only gives a range; a small error in a constant would pass.
+- **How:** The PDF is at nvlpubs.nist.gov; Claude's web tool could not read its text. Check also whether N there counts phase points, which are one more than the data points used here.
+- **Then:** Claude notes the page in the function's header, or fixes the constant.
 - **Next by:** Sean
-- **Next:** Give the first goal for this repo (Q003).
-- **Sean's part:** Light: review.
+- **Next:** Send a picture or the text of that table.
+- **Sean's part:** Light: about 5 min.
 - **Duration:** Claude 5 min, Sean 5 min
-- **Can start:** when Sean gives the first goal
-- **Waits on:** Q003
-- **As of:** 2026-12-24 23:19
-- **ID:** W005
+- **Can start:** now
+- **As of:** 2026-12-24 23:35
+- **ID:** W007
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- **Q001** May the 81 MB slide file `Documents/AVAR_Class_Library.pptx`, already in git and over the 20 MB limit, stay in the AllanVarianceClassLibrary repo? (A) Yes, as an approved exception: Claude records it in `Documents/Claude/style_exceptions.md`. (B) Move it to the git-ignored `LargeData/` folder: new versions stay out of git, the old one stays in the history, and the README line that points to it changes.
-- **Q002** How do the six other repos in the AllanVariance folder relate to AllanVarianceClassLibrary? The README (lines 444-452) lists seven planned topics that look like theirs; no code here calls them. (A) They use this library's functions: Claude lists them in `CLAUDE.md` as dependents to check before any function changes. (B) They are separate studies with their own copies: Claude notes that only. (C) Mixed: Sean names which ones use it. Also welcome: who uses this library outside IVSG.
-- **Q003** What is the first goal for AllanVarianceClassLibrary? (A) Correct results: test and fix the suspected errors in the fast AVAR functions first (W001 to W003), then the tests (W004). (B) The README first (W005). (C) Another goal, in Sean's words. The answer also confirms or replaces the draft goals G1 (correct results) and G2 (a README that matches the code).
+- **Q004** When data is trimmed to 2^p+1 points, what should `fcn_AVAR_favar` and three related functions do with the caller's interval list? (A) Keep the caller's intervals and return NaN for any that no longer fit: the output always has the length the caller asked for. (B) Keep the present behavior, and say in the warning and the header that the list is replaced. (C) Stop with an error when the data length is not 2^p+1. Any change waits for the list of callers (W006).
+- **Q005** May Claude install DebugTools in AllanVarianceClassLibrary by running `script_demo_AVAR.m` in a separate hidden MATLAB? It downloads the newest release zip from github.com/ivsg-psu/Errata_Tutorials_DebugTools (size not known beforehand) into the git-ignored `Utilities/` folder and updates the tracked installer file. (A) Yes: Claude then runs all examples and finishes W004. (B) No: Sean runs the demo, then tells Claude. (C) Not now: the batch is merged with the examples untested.
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
-- 
+- none
 
 ## Bugs (open)
 *Full B-items are kept here until closed (skill debugging).*
-- 
+- **B004 Trimming replaces the caller's interval list** (found by Claude's test, 2026-12-24). Symptom: 8 values for 3 intervals. Expected: 3 values, or a clear message. Repro: `fcn_AVAR_favar(randn(1000,1),[1;2;4])`. Status: confirmed; the fix waits as W002.
 
 ## Rules learned (to place into the kit)
 *`L### (<who>, YYYY-MM-DD HH:MM) "<their words>" → proposed layer: global / skill / project`*
-- 
+- none
 
 ## Item notes
 *Longer records of cards, by ID, when a card would grow too long.*
+- **B001 Wrong values for lists that start above 2 (W001).** Cause: each step averaged pairs of the previous means, but the first step assumed means of half the first interval. Measured before the fix, against the standard algorithm: starts at 1 and 2 right to rounding error; starts at 4, 8 and 16 off by up to 1.07, 3.07 and 8.97 times the right value. Fix: `fcn_AVAR_favar.m`, `fcn_AVAR_favarI.m`, averaging doubles up from 1. Guard: BUG cases in their test scripts.
+- **B002 The dynamic functions stopped at the second call for lists that do not start at 1.** Cause: the means at interval 1 were set only when 1 was in the list. Fix: `fcn_AVAR_dFavar.m`, `fcn_AVAR_dFavarI.m`. Guard: BUG cases in their new test scripts.
+- **B003 "Assertion failed" instead of the clear message (W003).** Cause: callers compared the checker's text with older wording. Fix: the expected text in five functions. Guard: BUG cases in the tests of the checker, `fcn_AVAR_favar` and `fcn_AVAR_dFavar`; the other three were checked once, by a scratch script.
+- **The tests can fail:** nine functions were broken on purpose in copies outside the repo; the test of each one failed. The other functions' tests were not tried this way.
 
 ## Finished (newest first)
+- 2026-12-24 W005 README corrected: install text, a description from another library, a misplaced output block, three missing sections, the toolbox.
+- 2026-12-24 W003 Wrong inputs give the checker's message in five functions (B003).
+- 2026-12-24 W001 The fast and dynamic AVAR functions are right for lists that start at any power of 2 (B001, B002).
 - 2026-12-24 Project set up from Claude_BrennanStarterKit (core, matlab).

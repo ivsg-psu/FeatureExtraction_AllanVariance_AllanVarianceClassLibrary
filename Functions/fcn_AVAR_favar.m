@@ -12,7 +12,8 @@ function allan_variance = fcn_AVAR_favar(data,list_of_correlation_intervals,...
 % INPUTS:
 %   data: A Nx1 vector of data points. N should be of form 2^p+1 (p >= 2).
 %   list_of_correlation_intervals: A Mx1 vector containing list of 
-%   correlation intervals. Each interval must be of the form 2^p (p >= 1).
+%   correlation intervals. Each interval must be of the form 2^p (p >= 0),
+%   and each must be twice the one before it. The list may start at any 2^p.
 %   varargin: figure number for debugging.
 %
 % OUTPUTS:
@@ -25,6 +26,13 @@ function allan_variance = fcn_AVAR_favar(data,list_of_correlation_intervals,...
 %
 % Author:  Satya Prasad (spmaddipatla@gmail.com)
 % Updated: 2026/01/19
+
+% REVISION HISTORY:
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_AVAR_favar
+%   % * Fixed wrong values when the interval list starts above 2
+%   % * Fixed the expected error text, so bad data gives a clear message
 
 %% Debugging and Input checks
 
@@ -73,9 +81,8 @@ if (0==flag_max_speed && 1==flag_check_inputs)
     try
         fcn_AVAR_checkInputsToFunctions(data,'favar dataT');
     catch ME
-        fprintf(1, '%s\n\n', ME.message)
         assert(strcmp(ME.message,...
-            'The data input must be a N x 1 vector of real numbers, where N >= 5'));
+            'The data input must be a N x 1 vector of real numbers, where N >= 3'));
         fprintf(1, '%s\n\n', ME.message)
         return;
     end
@@ -122,18 +129,22 @@ number_of_correlation_intervals = numel(list_of_correlation_intervals);
 
 vector_of_means = data(1:number_of_datapoints-1); % intialize vector of means with the data
 length_of_vector_of_means = numel(vector_of_means); % length of vector_of_means
+interval_of_means = 1; % number of data points averaged in each element of vector_of_means
 
 % initialize variable to store allan variance
 allan_variance = nan(number_of_correlation_intervals, 1);
 for i = 1:number_of_correlation_intervals  % loop over the list of correlation_intervals
     correlation_interval = list_of_correlation_intervals(i); % correlation_interval
     
-    % Recurring step
-    if 1~=correlation_interval
-        vector_of_means = 0.5*(vector_of_means(1:(length_of_vector_of_means-correlation_interval/2))+...
-                               vector_of_means((1+correlation_interval/2):length_of_vector_of_means));
+    % Recurring step: double the averaging length until it reaches the
+    % requested interval. Each pass averages pairs of the previous means,
+    % so no length may be skipped, even when the list starts above 2.
+    while interval_of_means<correlation_interval
+        vector_of_means = 0.5*(vector_of_means(1:(length_of_vector_of_means-interval_of_means))+...
+                               vector_of_means((1+interval_of_means):length_of_vector_of_means));
         length_of_vector_of_means = numel(vector_of_means); % length of vector_of_means
-    end % NOTE: END IF statement '1~=correlation_interval'
+        interval_of_means = 2*interval_of_means;
+    end % NOTE: END WHILE loop 'interval_of_means<correlation_interval'
     vector_of_means_front = vector_of_means((1+correlation_interval):length_of_vector_of_means);
     vector_of_means_back  = vector_of_means(1:(length_of_vector_of_means-correlation_interval));
     
