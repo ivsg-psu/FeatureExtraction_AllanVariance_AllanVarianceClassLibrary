@@ -27,7 +27,7 @@ A MATLAB library for Allan variance (AVAR), a measure of how a signal's noise de
 
 ## Commands
 - Demo: run `script_demo_AVAR.m`; the first run needs the internet. It installs DebugTools into `Utilities/`, sets the path and opens the demo menu; it changes files: see Gotchas. Hidden, with answers given in advance: `setenv('MATLABFLAG_AVAR_DEMO_MENU_RESPONSES','1|2|3|4|q')` first.
-- Full test suite: `Functions/script_test_AVAR_runAllTests.m`. As it stands it runs the number checks of 34 test scripts in seconds, without DebugTools; `flagRunExamples = true` also runs the older scripts' examples and the 3 tests of the demo tools, needs DebugTools, and takes about 5 minutes. The two `Functions/script_compare_*.m` are run by hand, under a minute each.
+- Full test suite: `Functions/script_test_AVAR_runAllTests.m`. As it stands it runs the number checks of 34 test scripts in seconds, without DebugTools; `flagRunExamples = true` also runs the older scripts' examples and the 3 tests of the demo tools, needs DebugTools, and takes about 4 minutes (measured 2026-12-25; log: `Documents/Claude/long_runs.md`). The two `Functions/script_compare_*.m` are run by hand, under a minute each.
 - Rebuild or batch command: none. (from `git ls-files`)
 - Needs MATLAB R2021a or newer (Name=Value inputs in the demo tools; tested on R2025b only) and the Statistics and Machine Learning Toolbox (`normrnd`, from fcn_AVAR_synthesizeWhiteNoise.m:108; `icdf`, from fcn_AVAR_avarEmpiricalConfidenceCurves.m:155).
 
