@@ -25,6 +25,14 @@ function dynamic_allan_variance = fcn_AVAR_dFavar(data,...
 % Author:  Satya Prasad (spmaddipatla@gmail.com)
 % Updated: 2026/01/19
 
+% REVISION HISTORY:
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_AVAR_dFavar
+%   % * Fixed the stop at the second call when the interval list does not
+%   %   % start at 1
+%   % * Fixed the expected error text, so a bad list gives a clear message
+
 persistent allan_variance
 
 %% Debugging and Input checks
@@ -85,7 +93,7 @@ if (0==flag_max_speed && 1==flag_check_inputs)
             fcn_AVAR_checkInputsToFunctions(list_of_correlation_intervals,'favar interval');
         catch ME
             assert(strcmp(ME.message,...
-                'The list_of_correlation_intervals input must be a M x 1 vector of increasing numbers of form 2^p (p >= 1)'));
+                'The list_of_correlation_intervals input must be a M x 1 vector of increasing numbers of form 2^p (p >= 0)'));
             fprintf(1, '%s\n\n', ME.message)
             return;
         end
@@ -111,20 +119,25 @@ else
     % number of correlation intervals
     number_of_correlation_intervals = numel(list_of_correlation_intervals);
     
+    % Means at interval 1. They are always needed, because the means at each
+    % longer interval are built from the ones before.
+    interval_of_means = 1;
+    sub_mean_back  = data(1);
+    sub_mean_front = data(2);
+    add_mean_front = data(end-1);
+    add_mean_back  = data(end-2);
+
     for i = 1:number_of_correlation_intervals % loop over the list of correlation_intervals
         correlation_interval = list_of_correlation_intervals(i); % correlation_interval
-        
-        if 1 == correlation_interval
-            sub_mean_back  = data(1);
-            sub_mean_front = data(2);
-            add_mean_front = data(end-1);
-            add_mean_back  = data(end-2);
-        else
+
+        % Double the averaging length until it reaches the requested interval
+        while interval_of_means<correlation_interval
+            interval_of_means = 2*interval_of_means;
             sub_mean_back  = 0.5*(sub_mean_front+sub_mean_back);
-            sub_mean_front = mean(data(1+correlation_interval:2*correlation_interval));
+            sub_mean_front = mean(data(1+interval_of_means:2*interval_of_means));
             add_mean_front = 0.5*(add_mean_front+add_mean_back);
-            add_mean_back  = mean(data(end-2*correlation_interval:end-correlation_interval-1));
-        end % NOTE: END IF statement '1 == correlation_interval'
+            add_mean_back  = mean(data(end-2*interval_of_means:end-interval_of_means-1));
+        end % NOTE: END WHILE loop 'interval_of_means<correlation_interval'
         change_in_allan_variance = 0.5*((add_mean_front-add_mean_back)^2 - ...
                                         (sub_mean_front-sub_mean_back)^2)/ ...
                                         (number_of_datapoints-2*correlation_interval-1);

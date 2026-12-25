@@ -4,6 +4,12 @@
 % Author:  Satya Prasad (spmaddipatla@gmail.com)
 % Updated: 2026/01/19
 
+% REVISION HISTORY:
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In script_test_fcn_AVAR_avarRandomWalk
+%   % * Added checks of the numbers, which run before the examples
+
 %% Prepare workspace
 clear all %#ok<CLALL>
 close all
@@ -16,6 +22,19 @@ setenv('MATLABFLAG_AVAR_FLAG_DO_DEBUG','1');
 
 %% Intialization
 rng('default') % set random seeds
+
+%% Number checks
+% These run first, in fast mode (-1), so they need no DebugTools.
+times = 0.05*2.^(0:6)'; % correlation times [s]
+walkCoefficient = 0.025; % [unit/sqrt(s)]
+calculated = fcn_AVAR_avarRandomWalk(walkCoefficient,times,-1);
+assert(max(abs(calculated-walkCoefficient^2*times/3))<1e-15);
+% and it agrees with a simulated random walk. The formula is for
+% continuous time, so intervals below 8 samples are left out.
+simulated = fcn_AVAR_favar(cumsum(walkCoefficient*sqrt(0.05)*randn(2^17+1,1)),2.^(0:6)',-1);
+assert(max(abs(simulated(4:7)./calculated(4:7)-1))<0.15);
+fprintf(1,'Number checks passed.\n');
+rng('default') % the examples below use the same random numbers as before
 
 %% Code demos start here
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

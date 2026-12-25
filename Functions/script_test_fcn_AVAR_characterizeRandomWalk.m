@@ -4,6 +4,12 @@
 % Author:  Satya Prasad (spmaddipatla@gmail.com)
 % Updated: 2026/01/19
 
+% REVISION HISTORY:
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In script_test_fcn_AVAR_characterizeRandomWalk
+%   % * Added checks of the numbers, which run before the examples
+
 %% Prepare workspace
 clear all %#ok<CLALL>
 close all
@@ -11,6 +17,14 @@ clc
 
 %% Intialization
 rng('default') % set random seeds
+
+%% Number checks
+% These run first, in fast mode (-1), so they need no DebugTools.
+times = 0.05*2.^(0:6)'; % correlation times [s]
+% The AVAR of the rate of a random walk is coefficient^2/time
+assert(abs(fcn_AVAR_characterizeRandomWalk(0.025^2./times,times,-1)/0.025-1)<1e-10);
+fprintf(1,'Number checks passed.\n');
+rng('default') % the examples below use the same random numbers as before
 
 %% Code demos start here
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

@@ -4,6 +4,12 @@
 % Author:  Satya Prasad (spmaddipatla@gmail.com)
 % Updated: 2026/01/19
 
+% REVISION HISTORY:
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In script_test_fcn_AVAR_avarWhiteNoise
+%   % * Added checks of the numbers, which run before the examples
+
 %% Prepare workspace
 clear all %#ok<CLALL>
 close all
@@ -16,6 +22,18 @@ setenv('MATLABFLAG_AVAR_FLAG_DO_DEBUG','1');
 
 %% Intialization
 rng('default') % set random seeds
+
+%% Number checks
+% These run first, in fast mode (-1), so they need no DebugTools.
+times = 0.05*2.^(0:6)'; % correlation times [s]
+psd   = 0.0025; % [unit^2 s]
+calculated = fcn_AVAR_avarWhiteNoise(psd,times,-1);
+assert(max(abs(calculated-psd./times))<1e-15);
+% and it agrees with simulated white noise, sampled at 20 Hz
+simulated = fcn_AVAR_favar(sqrt(psd*20)*randn(2^17+1,1),2.^(0:6)',-1);
+assert(max(abs(simulated./calculated-1))<0.1);
+fprintf(1,'Number checks passed.\n');
+rng('default') % the examples below use the same random numbers as before
 
 %% Code demos start here
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

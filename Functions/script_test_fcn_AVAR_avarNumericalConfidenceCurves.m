@@ -4,6 +4,12 @@
 % Author:  Satya Prasad (spmaddipatla@gmail.com)
 % Updated: 2026/01/20
 
+% REVISION HISTORY:
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In script_test_fcn_AVAR_avarNumericalConfidenceCurves
+%   % * Added checks of the numbers, which run before the examples
+
 %% Prepare workspace
 clear all %#ok<CLALL>
 close all
@@ -16,6 +22,24 @@ setenv('MATLABFLAG_AVAR_FLAG_DO_DEBUG','0');
 
 %% Intialization
 rng('default') % set random seeds
+
+%% Number checks
+% These run first, in fast mode (-1), so they need no DebugTools.
+setenv('MATLABFLAG_AVAR_FLAG_CHECK_INPUTS','0'); % functions called inside read this
+setenv('MATLABFLAG_AVAR_FLAG_DO_DEBUG','0');
+% With 1000 simulations the range must be close to the one from formulas
+checkList   = [1; 2; 4; 8];
+checkSignal = sqrt(0.0025*20)*randn(1025,1);
+checkProperties.power_spectral_density = 0.0025; % [unit^2 s]
+checkProperties.sampling_frequency     = 20;     % [Hz]
+[~,lowerCurve,upperCurve] = fcn_AVAR_avarNumericalConfidenceCurves( ...
+    checkSignal,checkList,0.95,'wn',checkProperties,1000,-1);
+[~,lowerFormula,upperFormula] = fcn_AVAR_avarEmpiricalConfidenceCurves( ...
+    checkSignal,checkList,0.95,'wn',-1);
+assert(max(abs(lowerCurve./lowerFormula-1))<0.1 && max(abs(upperCurve./upperFormula-1))<0.1);
+setenv('MATLABFLAG_AVAR_FLAG_CHECK_INPUTS','1');
+fprintf(1,'Number checks passed.\n');
+rng('default') % the examples below use the same random numbers as before
 
 %% Code demos start here
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

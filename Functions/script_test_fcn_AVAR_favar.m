@@ -4,6 +4,12 @@
 % Author:  Satya Prasad (spmaddipatla@gmail.com)
 % Updated: 2026/01/19
 
+% REVISION HISTORY:
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In script_test_fcn_AVAR_favar
+%   % * Added checks of the numbers, which run before the examples
+
 %% Prepare workspace
 clear all %#ok<CLALL>
 close all
@@ -16,6 +22,30 @@ setenv('MATLABFLAG_AVAR_FLAG_DO_DEBUG','1');
 
 %% Intialization
 rng('default') % set random seeds
+
+%% Number checks
+% These run first, in fast mode (-1), so they need no DebugTools.
+% Worked by hand, for intervals 1 and 2. AVAR is half the mean square of
+% the difference between neighboring means; the last point is not used.
+%   interval 1: differences 1, 2, 3 -> 0.5*(1+4+9)/3 = 7/3
+%   interval 2: means 1.5 and 5.5   -> 0.5*4^2/1     = 8
+handData = [1; 2; 4; 7; 0];
+assert(max(abs(fcn_AVAR_favar(handData,[1; 2],-1)-[7/3; 8]))<1e-12);
+
+% BUG case: lists that start above 2 gave wrong values, with no warning
+checkData = randn(1025,1);
+for firstInterval = [1 2 4 8 16]
+    checkList = firstInterval*[1; 2; 4];
+    expected  = fcn_AVAR_avar(checkData,checkList,-1); % standard algorithm
+    assert(max(abs(fcn_AVAR_favar(checkData,checkList,-1)-expected)./expected)<1e-10);
+end
+
+% BUG case: bad data must print the clear message, not "Assertion failed"
+data = [1 2; 3 4; 5 6]; % two columns are not allowed
+printedText = evalc('fcn_AVAR_favar(data,1);');
+assert(contains(printedText,'vector of real numbers, where N >= 3'));
+fprintf(1,'Number checks passed.\n');
+rng('default') % the examples below use the same random numbers as before
 
 %% Code demos start here
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

@@ -4,6 +4,12 @@
 % Author:  Satya Prasad (spmaddipatla@gmail.com)
 % Updated: 2026/01/19
 
+% REVISION HISTORY:
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In script_test_fcn_AVAR_avar
+%   % * Added checks of the numbers, which run before the examples
+
 %% Prepare workspace
 clear all %#ok<CLALL>
 close all
@@ -16,6 +22,17 @@ setenv('MATLABFLAG_AVAR_FLAG_DO_DEBUG','1');
 
 %% Intialization
 rng('default') % set random seeds
+
+%% Number checks
+% These run first, in fast mode (-1), so they need no DebugTools.
+% Worked by hand, for intervals 1 and 2. AVAR is half the mean square of
+% the difference between neighboring means; the last point is not used.
+%   interval 1: differences 1, 2, 3 -> 0.5*(1+4+9)/3 = 7/3
+%   interval 2: means 1.5 and 5.5   -> 0.5*4^2/1     = 8
+handData = [1; 2; 4; 7; 0];
+assert(max(abs(fcn_AVAR_avar(handData,[1; 2],-1)-[7/3; 8]))<1e-12);
+fprintf(1,'Number checks passed.\n');
+rng('default') % the examples below use the same random numbers as before
 
 %% Code demos start here
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -94,7 +111,13 @@ sampling_frequency     = 20; % [Hz]
 white_noise = fcn_AVAR_synthesizeWhiteNoise(power_spectral_density,...
     sampling_frequency,number_of_time_steps); % synthesize white noise
 data = [white_noise,white_noise];
-fcn_AVAR_avar(data,list_of_correlation_intervals,12351);
+messageText = '';
+try
+    fcn_AVAR_avar(data,list_of_correlation_intervals,12351);
+catch ME
+    messageText = ME.message;
+end
+assert(contains(messageText,'The data input must have')); % the error names the input
 
 %% Example 8: Error in 'list_of_correlations_intervals'
 power_spectral_density = 0.0025; % PSD of white noise [unit^2 s]
