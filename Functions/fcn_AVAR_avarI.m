@@ -36,6 +36,13 @@ function allan_variance = fcn_AVAR_avarI(data_x,data_t,...
 % Author:  Satya Prasad (spmaddipatla@gmail.com)
 % Updated: 2026/01/19
 
+% REVISION HISTORY:
+%
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_AVAR_avarI
+%   % * Type texts for DebugTools' input check written as its list gives
+%   %   % them: same checks, no more warnings
+
 %% Debugging and Input checks
 
 % Check if flag_max_speed set. This occurs if the fig_num variable input
@@ -99,14 +106,14 @@ if (0==flag_max_speed && 1==flag_check_inputs)
         return;
     end
     % Check the 'sampling_interval' input
-    fcn_DebugTools_checkInputsToFunctions(sampling_interval,'1column_of_strictlypositive_of_numbers',1)
+    fcn_DebugTools_checkInputsToFunctions(sampling_interval,'strictlypositive_1column_of_numbers',1)
     if ~isnan(min_time)
         % Check the 'min_time' input
-        fcn_DebugTools_checkInputsToFunctions(min_time,'1column_of_positive_of_numbers',1)
+        fcn_DebugTools_checkInputsToFunctions(min_time,'positive_1column_of_numbers',1)
     end % NOTE: END IF statement '~isnan(min_time)'
     if ~isnan(max_time)
         % Check the 'max_time' input
-        fcn_DebugTools_checkInputsToFunctions(max_time,'1column_of_strictlypositive_of_numbers',1)
+        fcn_DebugTools_checkInputsToFunctions(max_time,'strictlypositive_1column_of_numbers',1)
     end % NOTE: END IF statement '~isnan(max_time)'
 end % NOTE: END IF statement '(0==flag_max_speed && 1==flag_check_inputs)'
 

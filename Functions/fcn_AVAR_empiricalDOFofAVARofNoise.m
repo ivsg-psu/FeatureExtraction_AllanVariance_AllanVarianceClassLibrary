@@ -27,6 +27,13 @@ function degrees_of_freedom = fcn_AVAR_empiricalDOFofAVARofNoise(...
 % Author:  Satya Prasad (spmaddipatla@gmail.com)
 % Updated: 2026/01/20
 
+% REVISION HISTORY:
+%
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_AVAR_empiricalDOFofAVARofNoise
+%   % * Type texts for DebugTools' input check written as its list gives
+%   %   % them: same checks, no more warnings
+
 %% Debugging and Input checks
 
 % Check if flag_max_speed set. This occurs if the fig_num variable input
@@ -80,7 +87,7 @@ if (0==flag_max_speed && 1==flag_check_inputs)
         return;
     end
     % Check the 'number_of_time_steps' input
-    fcn_DebugTools_checkInputsToFunctions(number_of_time_steps,'1column_of_strictlypositive_of_integers',1)
+    fcn_DebugTools_checkInputsToFunctions(number_of_time_steps,'strictlypositive_1column_of_integers',1)
     % Check the 'noise_type' input
     fcn_DebugTools_checkInputsToFunctions(noise_type,'_of_char_strings')
 end % NOTE: END IF statement '(0==flag_max_speed && 1==flag_check_inputs)'

@@ -26,49 +26,53 @@ A MATLAB library for Allan variance (AVAR), a measure of how a signal's noise de
 - Using the Claude app instead of Claude Code: paste `Documents/Claude/claude_app_project_instructions.md` into the app project's instructions.
 
 ## Commands
-- Demo: run `script_demo_AVAR.m` from the repo root (it uses `pwd` and `cd('Installer')`); the first steps need the internet. It installs into `Utilities/` and changes files: see Gotchas. (from script_demo_AVAR.m:14-48)
-- Full test suite: `Functions/script_test_AVAR_runAllTests.m`. As it stands it runs the number checks of all 34 test scripts in seconds, without DebugTools; `flagRunExamples = true` also runs the older scripts' examples, which need DebugTools and take about 2.5 minutes (measured 2026-12-24). The two `Functions/script_compare_*.m` are run by hand, under a minute each.
+- Demo: run `script_demo_AVAR.m`; the first run needs the internet. It installs DebugTools into `Utilities/`, sets the path and opens the demo menu; it changes files: see Gotchas. Hidden, with answers given in advance: `setenv('MATLABFLAG_AVAR_DEMO_MENU_RESPONSES','1|2|3|4|q')` first.
+- Full test suite: `Functions/script_test_AVAR_runAllTests.m`. As it stands it runs the number checks of 34 test scripts in seconds, without DebugTools; `flagRunExamples = true` also runs the older scripts' examples and the 3 tests of the demo tools, needs DebugTools, and takes about 4 minutes (measured 2026-12-25; log: `Documents/Claude/long_runs.md`). The two `Functions/script_compare_*.m` are run by hand, under a minute each.
 - Rebuild or batch command: none. (from `git ls-files`)
-- Needs MATLAB R2020b or newer (from README.md:102) and the Statistics and Machine Learning Toolbox (`normrnd`, from fcn_AVAR_synthesizeWhiteNoise.m:108; `icdf`, from fcn_AVAR_avarEmpiricalConfidenceCurves.m:155).
+- Needs MATLAB R2021a or newer (Name=Value inputs in the demo tools; tested on R2025b only) and the Statistics and Machine Learning Toolbox (`normrnd`, from fcn_AVAR_synthesizeWhiteNoise.m:108; `icdf`, from fcn_AVAR_avarEmpiricalConfidenceCurves.m:155).
 
 ## Layout (only what differs from the profile's standard)
 - `Functions/`: all `fcn_AVAR_*` functions, their test scripts, and two scripts that compare the dynamic functions with repeated FAVAR runs. (from `git ls-files`)
-- `Datafiles/`: `sample_data.mat`, the demo's input, with fields `time` and `noise`. (from script_demo_AVAR.m:73-76)
+- Template: v1.10, bootstrap v1.8. Three functions are copies from the Templates repo, renamed: `fcn_AVAR_demoPanels`, `fcn_AVAR_demoMenu`, `fcn_AVAR_demoIcon`. A fix to them goes to Templates as a request.
+- `Data/`: `sample_data.mat`, the first demo's input, with fields `time` and `noise`; it was `Datafiles/` until 2026-12-25. (from DemoScripts/script_demo_AVAR_characterizeNoise.m)
+- `DemoScripts/`: the demos of the menu; each has `Documents/Documentation_AVAR_DemoExplanation_<topic>.md`.
 - `Images/`: the README's figures. (from README.md)
 - `Installer/`: DebugTools' installer, a copy that updates itself. (from fcn_DebugTools_autoInstallRepos.m, at "copyfile")
-- `Documents/`: the slides explaining how to use the code (from README.md:454), and the Claude records.
+- `Documents/`: the slides explaining how to use the code (from README.md, last line), the demo explanations, and the Claude records.
 - `Utilities/`: git-ignored, made by the demo (from .gitignore:38); on this computer since 2026-12-24.
 
 ## Single sources ("one list in one place")
 - Allowed input types and their error messages: `Functions/fcn_AVAR_checkInputsToFunctions.m`. Callers repeat the message text and compare it word for word, so a changed message means changing every caller. (from fcn_AVAR_favar.m:73-89)
-- Dependencies to install: the `dependencyURLs` list in `script_demo_AVAR.m`. (from script_demo_AVAR.m:17-22)
+- Dependencies to install: `dependencies.json`.
+- The demos in the menu: `demoList` in `script_demo_AVAR.m` (EDIT HERE).
 - Noise-type names (`wn`, `rw`, `fn`, `rrw`, `qn`): no single home; `fcn_AVAR_numericalDOFofAVARofNoise.m:115-136` has five, `fcn_AVAR_empiricalDOFofAVARofNoise.m:108-122` only the first three.   <!-- Other files point to the list instead of copying it (example: "what never goes to the student repo: README.md, 'What stays in this repo'"). -->
 
 ## Conventions for this repo
 - Units: time in s, frequency in Hz, the signal in a generic `[unit]`; white noise PSD `[unit^2 s]`, random walk `[unit/sqrt(s)]`, flicker `[unit/s]`, rate random walk `[unit/s^(3/2)]`, rate ramp `[unit/s^2]`. (from script_test_fcn_AVAR_avar.m:39-73) No spatial axes. The unit of `sample_data.noise`: UNCONFIRMED (the demo labels it "[Unit]").
-- Correlation **interval** = a number of samples; correlation **time** = interval / sampling frequency, in s. (from script_demo_AVAR.m:87)
+- Correlation **interval** = a number of samples; correlation **time** = interval / sampling frequency, in s. An interval so long that no two fit in the data (2 x interval >= points) gives NaN.
 - FAVAR data has 2^p+1 points; DAVAR data after the first call has 2^p+2; intervals are consecutive powers of 2. (from fcn_AVAR_checkInputsToFunctions.m:38-54, 256-264)
 - The optional last input is a figure number; `-1` skips checks and plots. (from fcn_AVAR_favar.m:31-50)
 - Environment variables `MATLABFLAG_AVAR_FLAG_CHECK_INPUTS` and `MATLABFLAG_AVAR_FLAG_DO_DEBUG` switch checks and debug printing; they are read only when both are set. (from fcn_AVAR_favar.m:44-49)
 
 ## Related repos
 - Change requests to any repo go to the shared folder `%USERPROFILE%\Desktop\Claude\Requests\<that repo>\`, never into that repo (skill `change-requests`, KIT-D052).   <!-- kit line: update_repo_kit.ps1 keeps it current -->
-- Errata_Tutorials_DebugTools: installed into `Utilities/` by the demo; gives the installer, the path set-up and `fcn_DebugTools_checkInputsToFunctions`. (from script_demo_AVAR.m:21, 45)
-- **This repo is the home of the shared `fcn_AVAR_` functions** (D004). Fixes are made and tested here, then released; the other repos follow. No function name, input or output changes until RepoCensus has listed the callers (W006).
-- Dependents: FAVAR, MAFilter and FIRandIIRfilters seem to hold copies of these functions (from the Kit, not compared). No code here calls the other repos in the AllanVariance folder.
+- Errata_Tutorials_DebugTools: installed into `Utilities/` by the demo; gives the installer, the path set-up and `fcn_DebugTools_checkInputsToFunctions`, which 23 functions call. (from dependencies.json)
+- **This repo is the home of the shared `fcn_AVAR_` functions** (D004). Fixes are made and tested here, then released; the other repos follow. Before a function name, input or output changes, RepoCensus lists the callers.
+- Dependents: FAVAR, MAFilter, FIRandIIRfilters, AnalysisOfPID, AnalysisOfILC and BplusTreeDatabaseImplementation, all public. On 2026-12-24 each held its own copies, so a change here reaches one only when it takes a release. (from RepoCensus' receipt for W006)
+- Not in this library, though named `fcn_AVAR_...`: `avarMA`, `mseMA` (MAFilter), `avarFIR`, `RDeltaRandomWalk` (FIRandIIRfilters), `generateWhiteNoise`, `generateRandomWalk` (AnalysisOfPID, AnalysisOfILC).
+- Errata_MATLAB_Templates: the template this repo follows.
 
 ## Glossary
 - AVAR: Allan variance. FAVAR: the fast, recursive way to compute it. A final `I` in a name (`avarI`, `favarI`, `dFavarI`): for irregularly sampled data. (from README.md:142-175)
 - DAVAR: dynamic AVAR, updated as a window of data slides by one sample. (from fcn_AVAR_dFavarI.m:112-181)
 - Weights: how many irregular samples fell in each regular time step. (from fcn_AVAR_irregular2regularWeightedData.m:133-148)
 - DOF: degrees of freedom of the AVAR estimate, used for its confidence bounds; "numerical" from simulations, "empirical" from formulas. (from README.md:363-374)
-- `characterizeRandomWalk` expects the AVAR of the *rate* of a random walk (slope 1/time). For the AVAR of a random walk itself (slope proportional to time) the demo uses `characterizeRateRandomWalk`, and that is consistent with `avarRandomWalk`. (from fcn_AVAR_characterizeRandomWalk.m:16, 102; fcn_AVAR_characterizeRateRandomWalk.m:102; fcn_AVAR_avarRandomWalk.m:102; script_demo_AVAR.m:91)
+- `characterizeRandomWalk` expects the AVAR of the *rate* of a random walk (slope 1/time). For the AVAR of a random walk itself (slope proportional to time) the demo uses `characterizeRateRandomWalk`, and that is consistent with `avarRandomWalk`. (from fcn_AVAR_characterizeRandomWalk.m:16, 102; fcn_AVAR_characterizeRateRandomWalk.m:102; fcn_AVAR_avarRandomWalk.m; DemoScripts/script_demo_AVAR_characterizeNoise.m)
 
 ## Gotchas
-- **Running the demo changes files:** the installer asks GitHub for the newest DebugTools, deletes other DebugTools versions from `Utilities/`, and copies the newest installer over the tracked `Installer/fcn_DebugTools_autoInstallRepos.m`. (from fcn_DebugTools_autoInstallRepos.m, at "findLatestGitHubRelease", "Removing deprecated library" and "copyfile"; its line numbers move with every release) This happens on every run, not only the first: `clearvars` and `clear global FLAG_*` remove the "already installed" flags. (from script_demo_AVAR.m:9, 25-28)
+- **Running the demo changes files:** the installer asks GitHub for the newest DebugTools, deletes other DebugTools versions from `Utilities/`, and copies the newest installer over the tracked `Installer/fcn_DebugTools_autoInstallRepos.m`. (from fcn_DebugTools_autoInstallRepos.m, at "findLatestGitHubRelease", "Removing deprecated library" and "copyfile"; its line numbers move with every release) It checks on every run, not only the first, so a run can bring a newer DebugTools: rerun the tests then.
 - No script or function in `Functions/` saves files. The 26 older test scripts and the compare scripts start with `clear all`, `close all`, `clc`, so they wipe the MATLAB they run in. (from script_test_fcn_AVAR_avar.m:8-10)
 - `fcn_AVAR_dFavar` and `fcn_AVAR_dFavarI` remember the last result between calls: run `clear fcn_AVAR_dFavar` (or `...dFavarI`) before a new signal. (from fcn_AVAR_dFavar.m:28, fcn_AVAR_dFavarI.m:30, script_compare_fcn_AVAR_dFavar_with_fcn_AVAR_favar.m:60)
 - Versions before 2026-12-24 of `fcn_AVAR_favar` and `fcn_AVAR_favarI` give wrong values, with no error, for an interval list that starts at 4 or higher; copies in other repos may still do so. B001
-- Data that is not 2^p+1 long is trimmed and the caller's interval list is replaced, with only a warning about the data: 1000 points and `[1;2;4]` return 8 values. (measured 2026-12-24) W002, B004
-- The check for "correlation time" says "increasing" but accepts `[2;1]`. (from fcn_AVAR_checkInputsToFunctions.m:171-177) W009
-- DebugTools (from release 2026_12_23c or earlier on) prints a warning for the type texts this library passes to it (`1column_of_strictlypositive_of_numbers`: "a part that ... does not read: '_of'"). The wrong inputs in the tests are still refused. (seen 2026-12-24) W011
+- Release AVAR_2026_12_25 still replaces the caller's interval list when data is trimmed, gives 0 for an interval too long for the data, and accepts correlation times that do not increase. Fixed after it. B004, B005, W009
+- `clear all` in the older test scripts also clears functions, so a script that runs them must keep its own state inside a function.

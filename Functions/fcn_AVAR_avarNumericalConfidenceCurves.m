@@ -17,7 +17,8 @@ function [allan_variance,lower_confidence_curve,upper_confidence_curve] = ...
 %
 %   data: A Nx1 vector of data points. N should be of form 2^p+1 (p >= 2).
 %   list_of_correlation_intervals: A Mx1 vector containing list of 
-%   correlation intervals. Each interval must be of the form 2^p (p >= 1).
+%   correlation intervals. Each interval must be of the form 2^p (p >= 0),
+%   and each must be twice the one before it.
 %   confidence_coefficient: A confidence level between 0 and 1 to estimate
 %   confidence and detection curves.
 %   noise_type:
@@ -53,6 +54,13 @@ function [allan_variance,lower_confidence_curve,upper_confidence_curve] = ...
 % - In fcn_AVAR_avarNumericalConfidenceCurves
 %   % * Fixed the expected error texts, so bad data or a bad interval list
 %   %   % gives a clear message
+%
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_AVAR_avarNumericalConfidenceCurves
+%   % * When data is trimmed, the caller's interval list is kept; an
+%   %   % interval too long for the data gives NaN
+%   % * Type texts for DebugTools' input check written as its list gives
+%   %   % them: same checks, no more warnings
 
 %% Debugging and Input checks
 
@@ -125,7 +133,7 @@ if (0==flag_max_speed && 1==flag_check_inputs)
     % Check the 'noise_type' input
     fcn_DebugTools_checkInputsToFunctions(noise_type,'_of_char_strings')
     % Check the 'number_of_simulations' input
-    fcn_DebugTools_checkInputsToFunctions(number_of_simulations,'1column_of_strictlypositive_of_integers',1)
+    fcn_DebugTools_checkInputsToFunctions(number_of_simulations,'strictlypositive_1column_of_integers',1)
 end % NOTE: END IF statement '(0==flag_max_speed && 1==flag_check_inputs)'
 
 % Does user want to show the plots?
@@ -141,8 +149,8 @@ end % NOTE: END IF statement '(0==flag_max_speed && nargin==MAX_NARGIN)'
 p = floor(log2(numel(data)-1));
 if 2^p+1 ~= numel(data)
     data = data(1:2^p+1);
-    list_of_correlation_intervals = 2.^(0:p-2)';
-    warning('Data is trimmed to the nearest power of 2 before estimating AVAR using FAVAR.')
+    warning(['Data is trimmed to its first %.0f points (2^p+1) before estimating AVAR using FAVAR. ' ...
+        'Intervals too long for these points give NaN.'], 2^p+1)
 end
 %% Calculate Allan Variance as well as lower/upper bounds
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

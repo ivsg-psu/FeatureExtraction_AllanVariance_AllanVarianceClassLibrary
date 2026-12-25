@@ -41,3 +41,13 @@ Affects: W002, B004; waits for W006.
 Claude may install DebugTools here by running `script_demo_AVAR.m` in a separate hidden MATLAB.  ← Q005 A
 Why: the older test scripts' examples need it.
 Affects: W004, Installer/, Utilities/.
+
+## D007 · 2026-12-25, about 12:42 AM ET · Sean Brennan (in this repo's chat)
+"Sean just made it public": this repo is public on GitHub.  ← Q006
+Why: public repos may not depend on a private one, and the six repos that use these functions are public.
+Affects: the six repos may list this library in their dependencies.json.
+
+## D008 · 2026-12-25, about 12:42 AM ET · Sean Brennan (clicked in this repo's chat)
+Claude may read (never write) the Templates repo from this session tonight.  ← Q007 A
+Why: needed for template v1.10 and the demo menu.
+Affects: W013. For that night only: the folder is not on the approved list in CLAUDE.local.md.

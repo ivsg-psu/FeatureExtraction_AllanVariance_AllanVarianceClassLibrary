@@ -21,7 +21,8 @@ function [allan_variance,total_weights] = fcn_AVAR_favarI(data,weights,...
 %
 % OUTPUTS:
 %   allan_variance: A Mx1 vector containing allan varaince corresponding to 
-%   the correlation intervals.
+%   the correlation intervals. NaN for an interval so long that no two of
+%   them fit in the data.
 %   total_weights: A Mx1 vector containing total weights or the
 %   denominator in the allan variance calculation.
 %
@@ -38,6 +39,11 @@ function [allan_variance,total_weights] = fcn_AVAR_favarI(data,weights,...
 % - In fcn_AVAR_favarI
 %   % * Fixed wrong values when the interval list starts above 2
 %   % * Fixed the expected error text, so bad data gives a clear message
+%
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_AVAR_favarI
+%   % * When data is trimmed, the caller's interval list is kept
+%   % * An interval too long for the data gives NaN (it gave 0)
 
 %% Debugging and Input checks
 
@@ -123,8 +129,8 @@ p = min(floor(log2(numel(data)-1)), floor(log2(numel(weights)-1)));
 if 2^p+1 ~= numel(data) || 2^p+1 ~= numel(weights)
     data = data(1:2^p+1);
     weights = weights(1:2^p+1);
-    list_of_correlation_intervals = 2.^(0:p-2)';
-    warning('Data and weights are trimmed to the nearest power of 2 before estimating AVAR using FAVAR.')
+    warning(['Data and weights are trimmed to their first %.0f points (2^p+1) before estimating AVAR using FAVAR. ' ...
+        'Intervals too long for these points give NaN.'], 2^p+1)
 end
 %% Calculate Allan Variance of irregularly sampled data using FAVAR
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -153,6 +159,9 @@ allan_variance = nan(number_of_correlation_intervals,1);
 total_weights  = nan(number_of_correlation_intervals,1);
 for i = 1:number_of_correlation_intervals % loop over the list of correlation_intervals
     correlation_interval = list_of_correlation_intervals(i); % correlation_interval
+    if 2*correlation_interval>=number_of_datapoints
+        continue % no two such intervals fit in the data: leave NaN
+    end % NOTE: END IF statement '2*correlation_interval>=number_of_datapoints'
     
     % Double the averaging length until it reaches the requested interval.
     % Each pass combines pairs of the previous means, so no length may be

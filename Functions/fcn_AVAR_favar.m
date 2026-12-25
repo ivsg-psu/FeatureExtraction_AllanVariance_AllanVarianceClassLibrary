@@ -18,7 +18,8 @@ function allan_variance = fcn_AVAR_favar(data,list_of_correlation_intervals,...
 %
 % OUTPUTS:
 %   allan_variance: A Mx1 vector containing allan variance corresponding to 
-%   the correlation intervals.
+%   the correlation intervals. NaN for an interval so long that no two of
+%   them fit in the data.
 %
 % EXAMPLES:
 %   See the script:
@@ -33,6 +34,11 @@ function allan_variance = fcn_AVAR_favar(data,list_of_correlation_intervals,...
 % - In fcn_AVAR_favar
 %   % * Fixed wrong values when the interval list starts above 2
 %   % * Fixed the expected error text, so bad data gives a clear message
+%
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_AVAR_favar
+%   % * When data is trimmed, the caller's interval list is kept
+%   % * An interval too long for the data gives NaN (it gave 0)
 
 %% Debugging and Input checks
 
@@ -109,8 +115,8 @@ end % NOTE: END IF statement '(0==flag_max_speed && nargin==MAX_NARGIN)'
 p = floor(log2(numel(data)-1));
 if 2^p+1 ~= numel(data)
     data = data(1:2^p+1);
-    list_of_correlation_intervals = 2.^(0:p-2)';
-    warning('Data is trimmed to the nearest power of 2 before estimating AVAR using FAVAR.')
+    warning(['Data is trimmed to its first %.0f points (2^p+1) before estimating AVAR using FAVAR. ' ...
+        'Intervals too long for these points give NaN.'], 2^p+1)
 end
 %% Calculate Allan Variance using FAVAR
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -135,6 +141,9 @@ interval_of_means = 1; % number of data points averaged in each element of vecto
 allan_variance = nan(number_of_correlation_intervals, 1);
 for i = 1:number_of_correlation_intervals  % loop over the list of correlation_intervals
     correlation_interval = list_of_correlation_intervals(i); % correlation_interval
+    if 2*correlation_interval>=number_of_datapoints
+        continue % no two such intervals fit in the data: leave NaN
+    end % NOTE: END IF statement '2*correlation_interval>=number_of_datapoints'
     
     % Recurring step: double the averaging length until it reaches the
     % requested interval. Each pass averages pairs of the previous means,

@@ -16,7 +16,8 @@ function allan_variance = fcn_AVAR_avar(data,list_of_correlation_intervals,...
 %
 % OUTPUTS:
 %   allan_variance: A M x 1 vector containing allan variance corresponding 
-%   to the correlation intervals.
+%   to the correlation intervals. NaN for an interval so long that no two
+%   of them fit in the data.
 %
 % EXAMPLES:
 %   See the script:
@@ -24,6 +25,12 @@ function allan_variance = fcn_AVAR_avar(data,list_of_correlation_intervals,...
 %
 % Author:  Satya Prasad (spmaddipatla@gmail.com)
 % Updated: 2026/01/19
+
+% REVISION HISTORY:
+%
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_AVAR_avar
+%   % * An interval too long for the data gives NaN (it gave 0)
 
 %% Debugging and Input checks
 
@@ -112,6 +119,9 @@ for i = 1:number_of_correlation_intervals
     % loop over the list of correlation intervals
     
     correlation_interval = list_of_correlation_intervals(i);
+    if 2*correlation_interval>=number_of_datapoints
+        continue % no two such intervals fit in the data: leave NaN
+    end % NOTE: END IF statement '2*correlation_interval>=number_of_datapoints'
     allan_variance_sum = 0; % initialize Allan Variance sum to zero
     for m = 1:(number_of_datapoints-2*correlation_interval)
         allan_variance_sum = allan_variance_sum+...

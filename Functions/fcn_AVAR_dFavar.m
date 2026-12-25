@@ -32,6 +32,10 @@ function dynamic_allan_variance = fcn_AVAR_dFavar(data,...
 %   % * Fixed the stop at the second call when the interval list does not
 %   %   % start at 1
 %   % * Fixed the expected error text, so a bad list gives a clear message
+%
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_AVAR_dFavar
+%   % * An interval too long for the window gives NaN (it stopped)
 
 persistent allan_variance
 
@@ -129,6 +133,9 @@ else
 
     for i = 1:number_of_correlation_intervals % loop over the list of correlation_intervals
         correlation_interval = list_of_correlation_intervals(i); % correlation_interval
+        if 2*correlation_interval>=number_of_datapoints-1
+            continue % no two such intervals fit in the window: leave NaN
+        end % NOTE: END IF statement '2*correlation_interval>=number_of_datapoints-1'
 
         % Double the averaging length until it reaches the requested interval
         while interval_of_means<correlation_interval

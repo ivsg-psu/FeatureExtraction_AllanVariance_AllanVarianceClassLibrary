@@ -29,6 +29,13 @@ function [bias_instability,random_walk,time_vector] = ...
 % Author:  Satya Prasad (spmaddipatla@gmail.com)
 % Updated: 2026/01/19
 
+% REVISION HISTORY:
+%
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_AVAR_synthesizeRateRandomWalk
+%   % * Type texts for DebugTools' input check written as its list gives
+%   %   % them: same checks, no more warnings
+
 %% Debugging and Input checks
 
 % Check if flag_max_speed set. This occurs if the fig_num variable input
@@ -74,11 +81,11 @@ if (0==flag_max_speed && 1==flag_check_inputs)
     narginchk(MIN_NARGIN,MAX_NARGIN);
     
     % Check the 'rate_random_walk_coefficient' input
-    fcn_DebugTools_checkInputsToFunctions(rate_random_walk_coefficient,'1column_of_strictlypositive_of_numbers',1)
+    fcn_DebugTools_checkInputsToFunctions(rate_random_walk_coefficient,'strictlypositive_1column_of_numbers',1)
     % Check the 'sampling_frequency' input
-    fcn_DebugTools_checkInputsToFunctions(sampling_frequency,'1column_of_strictlypositive_of_numbers',1)
+    fcn_DebugTools_checkInputsToFunctions(sampling_frequency,'strictlypositive_1column_of_numbers',1)
     % Check the 'number_of_time_steps' input
-    fcn_DebugTools_checkInputsToFunctions(number_of_time_steps,'1column_of_strictlypositive_of_integers',1)
+    fcn_DebugTools_checkInputsToFunctions(number_of_time_steps,'strictlypositive_1column_of_integers',1)
 end % NOTE: END IF statement '(0==flag_max_speed && 1==flag_check_inputs)'
 
 % Does user want to show the plots?

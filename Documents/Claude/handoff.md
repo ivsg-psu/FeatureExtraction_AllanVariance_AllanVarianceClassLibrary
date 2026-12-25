@@ -1,10 +1,10 @@
-# Handoff — 2026-12-24 23:49 ET
-Was doing: goal G1, correct results. W001, W003, W004 and W005 are done and tested (34 of 34 scripts to their end); the batch waits for Sean's merge.
-Files touched (uncommitted): none after the commit on claude/2026-12-24-kit-add (see git log)
+# Handoff — 2026-12-25 01:24 ET
+Was doing: the unattended night (Kit's UNATTENDED_2026-12-25): template v1.10, four draft demos, W002 and W009, the README figures. State: done and tested; waits for Sean's review.
+Files touched (uncommitted): none after the last commit on claude/2026-12-25-avar-template (see git log)
 Running now: nothing
-Next step: after the merge, prepare release notes (skill git-workflow, section 3 step 8); after the release, add Done lines to the receipts for FAVAR and MAFilter (W008).
+Next step: when Sean is back: the review page, T001 (the demos), the merge (W013). Then prepare release notes: cut the 2026_12_25 notes from script_demo_AVAR.m into README, "Release notes".
 Open questions: none
-Waiting on the user: the merge and then a release (W008). Waiting on RepoCensus: REQ_AllanVarianceClassLibrary_W006, which holds W002 and W009. Taken from others: REQ_FAVAR_W007, REQ_MAFilter_W009, REQ_FIRandIIRfilters_W009, receipts written.
-Gotchas found this session: see CLAUDE.md, Gotchas. Every demo run may bring a newer DebugTools and change the tracked installer.
+Waiting on the user: T001, the merge, a release, and the "Set aside for Sean" list in the work queue
+Gotchas found this session: see CLAUDE.md, Gotchas. Read long_runs.md before any long run.
 Commit message ready: none pending after the commit
-Context not carried over: the slide file and the six other repos were not opened; the printed NIST formulas were not read (W007).
+Context not carried over: the slide file was not opened; the printed NIST formulas were not read (W007). The Templates repo may be read for that night only (D008).

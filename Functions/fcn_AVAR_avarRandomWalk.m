@@ -31,6 +31,11 @@ function avar_random_walk = fcn_AVAR_avarRandomWalk(random_walk_coefficient,...
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - In fcn_AVAR_avarRandomWalk
 %   % * The header now says how the formula differs for sampled data
+%
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_AVAR_avarRandomWalk
+%   % * Type texts for DebugTools' input check written as its list gives
+%   %   % them: same checks, no more warnings
 
 %% Debugging and Input checks
 
@@ -77,7 +82,7 @@ if (0==flag_max_speed && 1==flag_check_inputs)
     narginchk(MIN_NARGIN,MAX_NARGIN);
     
     % Check the 'random_walk_coefficient' input
-    fcn_DebugTools_checkInputsToFunctions(random_walk_coefficient,'1column_of_strictlypositive_of_numbers',1)
+    fcn_DebugTools_checkInputsToFunctions(random_walk_coefficient,'strictlypositive_1column_of_numbers',1)
     try
         fcn_AVAR_checkInputsToFunctions(list_of_correlation_time,'correlation time');
     catch ME

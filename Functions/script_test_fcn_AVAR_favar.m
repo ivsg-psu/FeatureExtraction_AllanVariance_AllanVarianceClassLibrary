@@ -9,6 +9,10 @@
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - In script_test_fcn_AVAR_favar
 %   % * Added checks of the numbers, which run before the examples
+%
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In script_test_fcn_AVAR_favar
+%   % * Added cases for trimmed data, too long intervals or bad times
 
 %% Prepare workspace
 clear all %#ok<CLALL>
@@ -44,6 +48,19 @@ end
 data = [1 2; 3 4; 5 6]; % two columns are not allowed
 printedText = evalc('fcn_AVAR_favar(data,1);');
 assert(contains(printedText,'vector of real numbers, where N >= 3'));
+% BUG case: when data is trimmed (here from 1000 to 513 points), the caller's
+% interval list was replaced by another, longer one
+savedWarnings = warning('off','all'); % the trimming warning is expected here
+checkData = randn(1000,1);
+expected  = fcn_AVAR_avar(checkData(1:513),[1; 2; 4],-1);
+trimmedAvar = fcn_AVAR_favar(checkData,[1; 2; 4],-1);
+assert(isequal(size(trimmedAvar),[3 1]) && max(abs(trimmedAvar-expected)./expected)<1e-10);
+% BUG case: an interval too long for the data gave 0
+% An interval so long that no two of them fit in the data must give NaN
+checkList = 2.^(0:9)';
+assert(isequal(isnan(fcn_AVAR_favar(checkData,checkList,-1)),2*checkList>=513));
+assert(isequal(isnan(fcn_AVAR_favar(checkData(1:513),checkList,-1)),2*checkList>=513));
+warning(savedWarnings);
 fprintf(1,'Number checks passed.\n');
 rng('default') % the examples below use the same random numbers as before
 

@@ -9,6 +9,10 @@
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - In script_test_fcn_AVAR_avarNumericalConfidenceCurves
 %   % * Added checks of the numbers, which run before the examples
+%
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In script_test_fcn_AVAR_avarNumericalConfidenceCurves
+%   % * Added cases for trimmed data, too long intervals or bad times
 
 %% Prepare workspace
 clear all %#ok<CLALL>
@@ -37,6 +41,15 @@ checkProperties.sampling_frequency     = 20;     % [Hz]
 [~,lowerFormula,upperFormula] = fcn_AVAR_avarEmpiricalConfidenceCurves( ...
     checkSignal,checkList,0.95,'wn',-1);
 assert(max(abs(lowerCurve./lowerFormula-1))<0.1 && max(abs(upperCurve./upperFormula-1))<0.1);
+% BUG case: when data is trimmed (here from 1000 to 513 points), the caller's
+% interval list was replaced by another, longer one
+savedWarnings = warning('off','all'); % the trimming warning is expected here
+checkList = 2.^(0:9)';
+[checkAvar,lowerCurve,upperCurve] = fcn_AVAR_avarNumericalConfidenceCurves( ...
+    randn(1000,1),checkList,0.95,'wn',checkProperties,5,-1);
+% The outputs match the list; NaN where an interval does not fit
+assert(isequal(isnan([checkAvar lowerCurve upperCurve]),repmat(2*checkList>=513,1,3)));
+warning(savedWarnings);
 setenv('MATLABFLAG_AVAR_FLAG_CHECK_INPUTS','1');
 fprintf(1,'Number checks passed.\n');
 rng('default') % the examples below use the same random numbers as before

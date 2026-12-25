@@ -23,6 +23,13 @@ function avar_flicker_noise = fcn_AVAR_avarFlickerNoise(flicker_noise_coefficien
 % Author:  Satya Prasad (spmaddipatla@gmail.com)
 % Updated: 2026/01/19
 
+% REVISION HISTORY:
+%
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_AVAR_avarFlickerNoise
+%   % * Type texts for DebugTools' input check written as its list gives
+%   %   % them: same checks, no more warnings
+
 %% Debugging and Input checks
 
 % Check if flag_max_speed set. This occurs if the fig_num variable input
@@ -68,7 +75,7 @@ if (0==flag_max_speed && 1==flag_check_inputs)
     narginchk(MIN_NARGIN,MAX_NARGIN);
     
     % Check the 'flicker_noise_coefficient' input
-    fcn_DebugTools_checkInputsToFunctions(flicker_noise_coefficient,'1column_of_strictlypositive_of_numbers',1)
+    fcn_DebugTools_checkInputsToFunctions(flicker_noise_coefficient,'strictlypositive_1column_of_numbers',1)
     try
         fcn_AVAR_checkInputsToFunctions(list_of_correlation_time,'correlation time');
     catch ME

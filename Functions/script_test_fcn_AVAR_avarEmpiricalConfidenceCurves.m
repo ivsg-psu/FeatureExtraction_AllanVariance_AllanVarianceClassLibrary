@@ -9,6 +9,10 @@
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - In script_test_fcn_AVAR_avarEmpiricalConfidenceCurves
 %   % * Added checks of the numbers, which run before the examples
+%
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In script_test_fcn_AVAR_avarEmpiricalConfidenceCurves
+%   % * Added cases for trimmed data, too long intervals or bad times
 
 %% Prepare workspace
 clear all %#ok<CLALL>
@@ -37,6 +41,15 @@ for ithSignal = 1:500
     insideRange(:,ithSignal) = lowerCurve<trueAvar & trueAvar<upperCurve;
 end
 assert(all(mean(insideRange,2)>0.90) && all(mean(insideRange,2)<0.99));
+% BUG case: when data is trimmed (here from 1000 to 513 points), the caller's
+% interval list was replaced by another, longer one
+savedWarnings = warning('off','all'); % the trimming warning is expected here
+checkList = 2.^(0:9)';
+[checkAvar,lowerCurve,upperCurve] = fcn_AVAR_avarEmpiricalConfidenceCurves( ...
+    randn(1000,1),checkList,0.95,'wn',-1);
+% The outputs match the list; NaN where an interval does not fit
+assert(isequal(isnan([checkAvar lowerCurve upperCurve]),repmat(2*checkList>=513,1,3)));
+warning(savedWarnings);
 setenv('MATLABFLAG_AVAR_FLAG_CHECK_INPUTS','1');
 setenv('MATLABFLAG_AVAR_FLAG_DO_DEBUG','1');
 fprintf(1,'Number checks passed.\n');
