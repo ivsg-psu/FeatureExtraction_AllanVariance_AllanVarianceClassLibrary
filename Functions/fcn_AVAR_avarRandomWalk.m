@@ -2,7 +2,10 @@ function avar_random_walk = fcn_AVAR_avarRandomWalk(random_walk_coefficient,...
                             list_of_correlation_time,varargin)
 %% fcn_AVAR_avarRandomWalk
 %   This function calculates AVAR of random walk from random walk
-%   coefficient.
+%   coefficient. The formula treats the random walk as continuous in time.
+%   For sampled data it is too low at the shortest intervals: it gives 2/3
+%   of the exact value at an interval of 1 sample, 0.889 at 2, 0.970 at 4,
+%   and 0.992 at 8.
 %
 % FORMAT:
 %   avar_random_walk = fcn_AVAR_avarRandomWalk(random_walk_coefficient,...
@@ -22,6 +25,12 @@ function avar_random_walk = fcn_AVAR_avarRandomWalk(random_walk_coefficient,...
 %
 % Author:  Satya Prasad (spmaddipatla@gmail.com)
 % Updated: 2026/01/19
+
+% REVISION HISTORY:
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_AVAR_avarRandomWalk
+%   % * The header now says how the formula differs for sampled data
 
 %% Debugging and Input checks
 

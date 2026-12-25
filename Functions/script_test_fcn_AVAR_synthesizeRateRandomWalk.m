@@ -76,21 +76,39 @@ rate_random_walk_coefficient = -0.0001; % [unit/s^(3/2)]
 sampling_frequency         = 20; % [Hz]
 number_of_time_steps       = 1000;
 
-fcn_AVAR_synthesizeRateRandomWalk(rate_random_walk_coefficient,sampling_frequency,....
-    number_of_time_steps,12348); % synthesize rate random walk
+messageText = '';
+try
+    fcn_AVAR_synthesizeRateRandomWalk(rate_random_walk_coefficient,sampling_frequency,....
+        number_of_time_steps,12348); % synthesize rate random walk
+catch ME
+    messageText = ME.message;
+end
+assert(contains(messageText,'The rate_random_walk_coefficient input must be')); % the error names the input
 
 %% Example 5: Error in 'sampling_frequency'
 rate_random_walk_coefficient = 0.0001; % [unit/s^(3/2)]
 sampling_frequency         = -20; % [Hz]
 number_of_time_steps       = 1000;
 
-fcn_AVAR_synthesizeRateRandomWalk(rate_random_walk_coefficient,sampling_frequency,....
-    number_of_time_steps,12348); % synthesize rate random walk
+messageText = '';
+try
+    fcn_AVAR_synthesizeRateRandomWalk(rate_random_walk_coefficient,sampling_frequency,....
+        number_of_time_steps,12348); % synthesize rate random walk
+catch ME
+    messageText = ME.message;
+end
+assert(contains(messageText,'The sampling_frequency input must be')); % the error names the input
 
 %% Example 6: Error in 'number_of_time_steps'
 rate_random_walk_coefficient = 0.0001; % [unit/s^(3/2)]
 sampling_frequency         = 20; % [Hz]
 number_of_time_steps       = 1000.2;
 
-fcn_AVAR_synthesizeRateRandomWalk(rate_random_walk_coefficient,sampling_frequency,....
-    number_of_time_steps,12348); % synthesize rate random walk
+messageText = '';
+try
+    fcn_AVAR_synthesizeRateRandomWalk(rate_random_walk_coefficient,sampling_frequency,....
+        number_of_time_steps,12348); % synthesize rate random walk
+catch ME
+    messageText = ME.message;
+end
+assert(contains(messageText,'The number_of_time_steps input must be')); % the error names the input

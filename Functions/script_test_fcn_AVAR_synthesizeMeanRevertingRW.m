@@ -95,8 +95,14 @@ drift_coeff     = 0.0;
 sampling_frequency   = 100; % [Hz]
 number_of_time_steps = 10000;
 
-fcn_AVAR_synthesizeMeanRevertingRW(time_constant,diffusion_coeff,...
-    drift_coeff,sampling_frequency,number_of_time_steps,12349); % synthesize mean reverting random walk
+messageText = '';
+try
+    fcn_AVAR_synthesizeMeanRevertingRW(time_constant,diffusion_coeff,...
+        drift_coeff,sampling_frequency,number_of_time_steps,12349); % synthesize mean reverting random walk
+catch ME
+    messageText = ME.message;
+end
+assert(contains(messageText,'The time_constant input must be')); % the error names the input
 
 %% Example 6: Error in 'diffusion_coeff'
 time_constant   = 1;
@@ -105,5 +111,11 @@ drift_coeff     = 0.0;
 sampling_frequency   = 100; % [Hz]
 number_of_time_steps = 10000;
 
-fcn_AVAR_synthesizeMeanRevertingRW(time_constant,diffusion_coeff,...
-    drift_coeff,sampling_frequency,number_of_time_steps,12350); % synthesize mean reverting random walk
+messageText = '';
+try
+    fcn_AVAR_synthesizeMeanRevertingRW(time_constant,diffusion_coeff,...
+        drift_coeff,sampling_frequency,number_of_time_steps,12350); % synthesize mean reverting random walk
+catch ME
+    messageText = ME.message;
+end
+assert(contains(messageText,'The diffusion_coeffcient input must be')); % the error names the input

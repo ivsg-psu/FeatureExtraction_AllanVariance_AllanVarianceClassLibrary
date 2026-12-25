@@ -134,8 +134,14 @@ power_spectral_density = (0.01*signal_amplitude)^2;
 sampling_frequency     = 20.3; % [Hz]
 number_of_time_steps   = 100;
 
-fcn_AVAR_synthesizeQuantization(K,signal_amplitude,signal_frequency,...
-    power_spectral_density,sampling_frequency,number_of_time_steps,12351);
+messageText = '';
+try
+    fcn_AVAR_synthesizeQuantization(K,signal_amplitude,signal_frequency,...
+        power_spectral_density,sampling_frequency,number_of_time_steps,12351);
+catch ME
+    messageText = ME.message;
+end
+assert(contains(messageText,'The signal_amplitude input must be')); % the error names the input
 
 %% Example 9: Error in 'signal_frequency'
 K = 1; % Should be in the range (1,2)
@@ -145,8 +151,14 @@ power_spectral_density = (0.01*signal_amplitude)^2;
 sampling_frequency     = 20.3; % [Hz]
 number_of_time_steps   = 100;
 
-fcn_AVAR_synthesizeQuantization(K,signal_amplitude,signal_frequency,...
-    power_spectral_density,sampling_frequency,number_of_time_steps,12351);
+messageText = '';
+try
+    fcn_AVAR_synthesizeQuantization(K,signal_amplitude,signal_frequency,...
+        power_spectral_density,sampling_frequency,number_of_time_steps,12351);
+catch ME
+    messageText = ME.message;
+end
+assert(contains(messageText,'The signal_frequency input must be')); % the error names the input
 
 %% Example 10: Error in 'power_spectral_density'
 K = 1; % Should be in the range (1,2)
@@ -156,8 +168,14 @@ power_spectral_density = -(0.01*signal_amplitude)^2;
 sampling_frequency     = 20.3; % [Hz]
 number_of_time_steps   = 100;
 
-fcn_AVAR_synthesizeQuantization(K,signal_amplitude,signal_frequency,...
-    power_spectral_density,sampling_frequency,number_of_time_steps,12351);
+messageText = '';
+try
+    fcn_AVAR_synthesizeQuantization(K,signal_amplitude,signal_frequency,...
+        power_spectral_density,sampling_frequency,number_of_time_steps,12351);
+catch ME
+    messageText = ME.message;
+end
+assert(contains(messageText,'The power_spectral_density input must be')); % the error names the input
 
 %% Example 11: Error in 'sampling_frequency'
 K = 1; % Should be in the range (1,2)
@@ -167,5 +185,11 @@ power_spectral_density = (0.01*signal_amplitude)^2;
 sampling_frequency     = -20.3; % [Hz]
 number_of_time_steps   = 100;
 
-fcn_AVAR_synthesizeQuantization(K,signal_amplitude,signal_frequency,...
-    power_spectral_density,sampling_frequency,number_of_time_steps,12351);
+messageText = '';
+try
+    fcn_AVAR_synthesizeQuantization(K,signal_amplitude,signal_frequency,...
+        power_spectral_density,sampling_frequency,number_of_time_steps,12351);
+catch ME
+    messageText = ME.message;
+end
+assert(contains(messageText,'The sampling_frequency input must be')); % the error names the input

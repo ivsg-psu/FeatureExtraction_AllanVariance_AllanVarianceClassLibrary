@@ -113,8 +113,14 @@ synthesis_method     = 'missing_data';
 upsampling_factor    = 25;
 ireg_time_vector     = [];
 
-fcn_AVAR_synthesizeIrregularWhiteNoise(power_spectral_density,sampling_frequency,...
-    number_of_time_steps,synthesis_method,upsampling_factor,ireg_time_vector,12349); % synthesize white noise
+messageText = '';
+try
+    fcn_AVAR_synthesizeIrregularWhiteNoise(power_spectral_density,sampling_frequency,...
+        number_of_time_steps,synthesis_method,upsampling_factor,ireg_time_vector,12349); % synthesize white noise
+catch ME
+    messageText = ME.message;
+end
+assert(contains(messageText,'The power_spectral_density input must be')); % the error names the input
 
 %% Example 6: Error in 'number_of_time_steps'
 power_spectral_density = 0.0025; % PSD of white noise [unit^2-s]
@@ -124,8 +130,14 @@ synthesis_method     = 'missing_data';
 upsampling_factor    = 25;
 ireg_time_vector     = [];
 
-fcn_AVAR_synthesizeIrregularWhiteNoise(power_spectral_density,sampling_frequency,...
-    number_of_time_steps,synthesis_method,upsampling_factor,ireg_time_vector,12349); % synthesize white noise
+messageText = '';
+try
+    fcn_AVAR_synthesizeIrregularWhiteNoise(power_spectral_density,sampling_frequency,...
+        number_of_time_steps,synthesis_method,upsampling_factor,ireg_time_vector,12349); % synthesize white noise
+catch ME
+    messageText = ME.message;
+end
+assert(contains(messageText,'The number_of_time_steps input must be')); % the error names the input
 
 %% Example 7: Error in 'upsampling_factor'
 power_spectral_density = 0.0025; % PSD of white noise [unit^2-s]
@@ -135,8 +147,14 @@ synthesis_method     = 'missing_data';
 upsampling_factor    = -25;
 ireg_time_vector     = [];
 
-fcn_AVAR_synthesizeIrregularWhiteNoise(power_spectral_density,sampling_frequency,...
-    number_of_time_steps,synthesis_method,upsampling_factor,ireg_time_vector,12349); % synthesize white noise
+messageText = '';
+try
+    fcn_AVAR_synthesizeIrregularWhiteNoise(power_spectral_density,sampling_frequency,...
+        number_of_time_steps,synthesis_method,upsampling_factor,ireg_time_vector,12349); % synthesize white noise
+catch ME
+    messageText = ME.message;
+end
+assert(contains(messageText,'The upsampling_factor input must be')); % the error names the input
 
 %% Example 8: Error in 'ireg_time_vector'
 power_spectral_density = 0.0025; % PSD of white noise [unit^2-s]
@@ -157,5 +175,11 @@ synthesis_method     = 'missing_data';
 upsampling_factor    = 25;
 ireg_time_vector     = [];
 
-fcn_AVAR_synthesizeIrregularWhiteNoise(power_spectral_density,sampling_frequency,...
-    number_of_time_steps,synthesis_method,upsampling_factor,ireg_time_vector,12349); % synthesize white noise
+messageText = '';
+try
+    fcn_AVAR_synthesizeIrregularWhiteNoise(power_spectral_density,sampling_frequency,...
+        number_of_time_steps,synthesis_method,upsampling_factor,ireg_time_vector,12349); % synthesize white noise
+catch ME
+    messageText = ME.message;
+end
+assert(contains(messageText,'The sampling_frequency input must be')); % the error names the input

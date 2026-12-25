@@ -90,8 +90,14 @@ flicker_frequency         = 0.01; % [Hz]
 sampling_frequency        = 20; % [Hz]
 number_of_time_steps      = 1000;
 
-fcn_AVAR_synthesizeFlicker(flicker_noise_coefficient,flicker_frequency,...
-    sampling_frequency,number_of_time_steps,12349); % synthesize flicker noise
+messageText = '';
+try
+    fcn_AVAR_synthesizeFlicker(flicker_noise_coefficient,flicker_frequency,...
+        sampling_frequency,number_of_time_steps,12349); % synthesize flicker noise
+catch ME
+    messageText = ME.message;
+end
+assert(contains(messageText,'The flicker_noise_coefficient input must be')); % the error names the input
 
 %% Example 6: Error in 'flicker_frequency'
 flicker_noise_coefficient = 0.0224; % [unit/s]
@@ -99,8 +105,14 @@ flicker_frequency         = -0.01; % [Hz]
 sampling_frequency        = 20; % [Hz]
 number_of_time_steps      = 1000;
 
-fcn_AVAR_synthesizeFlicker(flicker_noise_coefficient,flicker_frequency,...
-    sampling_frequency,number_of_time_steps,12349); % synthesize flicker noise
+messageText = '';
+try
+    fcn_AVAR_synthesizeFlicker(flicker_noise_coefficient,flicker_frequency,...
+        sampling_frequency,number_of_time_steps,12349); % synthesize flicker noise
+catch ME
+    messageText = ME.message;
+end
+assert(contains(messageText,'The flicker_frequency input must be')); % the error names the input
 
 %% Example 7: Error in 'sampling_frequency'
 flicker_noise_coefficient = 0.0224; % [unit/s]
@@ -108,8 +120,14 @@ flicker_frequency         = 0.01; % [Hz]
 sampling_frequency        = -20; % [Hz]
 number_of_time_steps      = 1000;
 
-fcn_AVAR_synthesizeFlicker(flicker_noise_coefficient,flicker_frequency,...
-    sampling_frequency,number_of_time_steps,12349); % synthesize flicker noise
+messageText = '';
+try
+    fcn_AVAR_synthesizeFlicker(flicker_noise_coefficient,flicker_frequency,...
+        sampling_frequency,number_of_time_steps,12349); % synthesize flicker noise
+catch ME
+    messageText = ME.message;
+end
+assert(contains(messageText,'The sampling_frequency input must be')); % the error names the input
 
 %% Example 8: Error in 'number_of_time_steps'
 flicker_noise_coefficient = 0.0224; % [unit/s]
@@ -117,5 +135,11 @@ flicker_frequency         = 0.01; % [Hz]
 sampling_frequency        = 20; % [Hz]
 number_of_time_steps      = 1000.2;
 
-fcn_AVAR_synthesizeFlicker(flicker_noise_coefficient,flicker_frequency,...
-    sampling_frequency,number_of_time_steps,12349); % synthesize flicker noise
+messageText = '';
+try
+    fcn_AVAR_synthesizeFlicker(flicker_noise_coefficient,flicker_frequency,...
+        sampling_frequency,number_of_time_steps,12349); % synthesize flicker noise
+catch ME
+    messageText = ME.message;
+end
+assert(contains(messageText,'The number_of_time_steps input must be')); % the error names the input

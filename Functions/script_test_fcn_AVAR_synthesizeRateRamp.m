@@ -75,21 +75,39 @@ rate_ramp_noise_coefficient = -1e-08; % [unit/s^2]
 sampling_frequency          = 20; % [Hz]
 number_of_time_steps        = 1000;
 
-fcn_AVAR_synthesizeRateRamp(rate_ramp_noise_coefficient,sampling_frequency,...
-    number_of_time_steps,12348); % synthesize rate ramp
+messageText = '';
+try
+    fcn_AVAR_synthesizeRateRamp(rate_ramp_noise_coefficient,sampling_frequency,...
+        number_of_time_steps,12348); % synthesize rate ramp
+catch ME
+    messageText = ME.message;
+end
+assert(contains(messageText,'The rate_ramp_noise_coefficient input must be')); % the error names the input
 
 %% Example 5: Error in 'sampling_frequency'
 rate_ramp_noise_coefficient = 1e-08; % [unit/s^2]
 sampling_frequency          = -20; % [Hz]
 number_of_time_steps        = 1000;
 
-fcn_AVAR_synthesizeRateRamp(rate_ramp_noise_coefficient,sampling_frequency,...
-    number_of_time_steps,12348); % synthesize rate ramp
+messageText = '';
+try
+    fcn_AVAR_synthesizeRateRamp(rate_ramp_noise_coefficient,sampling_frequency,...
+        number_of_time_steps,12348); % synthesize rate ramp
+catch ME
+    messageText = ME.message;
+end
+assert(contains(messageText,'The sampling_frequency input must be')); % the error names the input
 
 %% Example 6: Error in 'number_of_time_steps'
 rate_ramp_noise_coefficient = 1e-08; % [unit/s^2]
 sampling_frequency          = 20; % [Hz]
 number_of_time_steps        = 1000.2;
 
-fcn_AVAR_synthesizeRateRamp(rate_ramp_noise_coefficient,sampling_frequency,...
-    number_of_time_steps,12348); % synthesize rate ramp
+messageText = '';
+try
+    fcn_AVAR_synthesizeRateRamp(rate_ramp_noise_coefficient,sampling_frequency,...
+        number_of_time_steps,12348); % synthesize rate ramp
+catch ME
+    messageText = ME.message;
+end
+assert(contains(messageText,'The number_of_time_steps input must be')); % the error names the input

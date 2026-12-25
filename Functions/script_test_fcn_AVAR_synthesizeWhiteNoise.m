@@ -76,21 +76,39 @@ power_spectral_density = -0.0025; % PSD of white noise [unit^2-s]
 sampling_frequency   = 20; % [Hz]
 number_of_time_steps = 1000;
 
-fcn_AVAR_synthesizeWhiteNoise(power_spectral_density,sampling_frequency,...
-    number_of_time_steps,12348); % synthesize white noise
+messageText = '';
+try
+    fcn_AVAR_synthesizeWhiteNoise(power_spectral_density,sampling_frequency,...
+        number_of_time_steps,12348); % synthesize white noise
+catch ME
+    messageText = ME.message;
+end
+assert(contains(messageText,'The power_spectral_density input must be')); % the error names the input
 
 %% Example 5: Error in 'sampling_frequency'
 power_spectral_density = 0.0025; % PSD of white noise [unit^2-s]
 sampling_frequency   = -20; % [Hz]
 number_of_time_steps = 1000;
 
-fcn_AVAR_synthesizeWhiteNoise(power_spectral_density,sampling_frequency,...
-    number_of_time_steps,12348); % synthesize white noise
+messageText = '';
+try
+    fcn_AVAR_synthesizeWhiteNoise(power_spectral_density,sampling_frequency,...
+        number_of_time_steps,12348); % synthesize white noise
+catch ME
+    messageText = ME.message;
+end
+assert(contains(messageText,'The sampling_frequency input must be')); % the error names the input
 
 %% Example 6: Error in 'number_of_time_steps'
 power_spectral_density = 0.0025; % PSD of white noise [unit^2-s]
 sampling_frequency   = 20; % [Hz]
 number_of_time_steps = 1000.2;
 
-fcn_AVAR_synthesizeWhiteNoise(power_spectral_density,sampling_frequency,...
-    number_of_time_steps,12348); % synthesize white noise
+messageText = '';
+try
+    fcn_AVAR_synthesizeWhiteNoise(power_spectral_density,sampling_frequency,...
+        number_of_time_steps,12348); % synthesize white noise
+catch ME
+    messageText = ME.message;
+end
+assert(contains(messageText,'The number_of_time_steps input must be')); % the error names the input

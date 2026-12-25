@@ -109,8 +109,14 @@ list_of_correlation_time = list_of_correlation_intervals/sampling_frequency;
 sampling_interval = 1/sampling_frequency;
 min_time = NaN;
 max_time = NaN;
-fcn_AVAR_avarI(data_x, data_t, list_of_correlation_time, sampling_interval, ...
-    min_time, max_time, 12347); % calculate allan variance of irregularly sampled data
+messageText = '';
+try
+    fcn_AVAR_avarI(data_x, data_t, list_of_correlation_time, sampling_interval, ...
+        min_time, max_time, 12347); % calculate allan variance of irregularly sampled data
+catch ME
+    messageText = ME.message;
+end
+assert(contains(messageText,'The data_x input must have')); % the error names the input
 
 %% Example 4: Error in 'data_t'
 power_spectral_density  = 0.0025; % PSD of white noise [unit^2 s]
@@ -167,8 +173,14 @@ list_of_correlation_time = list_of_correlation_intervals/sampling_frequency;
 sampling_interval = -1/sampling_frequency;
 min_time = NaN;
 max_time = NaN;
-fcn_AVAR_avarI(data_x, data_t, list_of_correlation_time, sampling_interval, ...
-    min_time, max_time, 12350); % calculate allan variance of irregularly sampled data
+messageText = '';
+try
+    fcn_AVAR_avarI(data_x, data_t, list_of_correlation_time, sampling_interval, ...
+        min_time, max_time, 12350); % calculate allan variance of irregularly sampled data
+catch ME
+    messageText = ME.message;
+end
+assert(contains(messageText,'The sampling_interval input must be')); % the error names the input
 
 %% Example 7: Error in 'min_time'
 power_spectral_density  = 0.0025; % PSD of white noise [unit^2 s]
@@ -186,8 +198,14 @@ list_of_correlation_time = list_of_correlation_intervals/sampling_frequency;
 sampling_interval = 1/sampling_frequency;
 min_time = -1;
 max_time = NaN;
-fcn_AVAR_avarI(data_x, data_t, list_of_correlation_time, sampling_interval, ...
-    min_time, max_time, 12351); % calculate allan variance of irregularly sampled data
+messageText = '';
+try
+    fcn_AVAR_avarI(data_x, data_t, list_of_correlation_time, sampling_interval, ...
+        min_time, max_time, 12351); % calculate allan variance of irregularly sampled data
+catch ME
+    messageText = ME.message;
+end
+assert(contains(messageText,'The min_time input must be')); % the error names the input
 
 %% Example 8: Error in 'max_time'
 power_spectral_density  = 0.0025; % PSD of white noise [unit^2 s]
@@ -205,5 +223,11 @@ list_of_correlation_time = list_of_correlation_intervals/sampling_frequency;
 sampling_interval = 1/sampling_frequency;
 min_time = NaN;
 max_time = -1;
-fcn_AVAR_avarI(data_x, data_t, list_of_correlation_time, sampling_interval, ...
-    min_time, max_time, 12352); % calculate allan variance of irregularly sampled data
+messageText = '';
+try
+    fcn_AVAR_avarI(data_x, data_t, list_of_correlation_time, sampling_interval, ...
+        min_time, max_time, 12352); % calculate allan variance of irregularly sampled data
+catch ME
+    messageText = ME.message;
+end
+assert(contains(messageText,'The max_time input must be')); % the error names the input

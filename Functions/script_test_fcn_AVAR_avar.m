@@ -111,7 +111,13 @@ sampling_frequency     = 20; % [Hz]
 white_noise = fcn_AVAR_synthesizeWhiteNoise(power_spectral_density,...
     sampling_frequency,number_of_time_steps); % synthesize white noise
 data = [white_noise,white_noise];
-fcn_AVAR_avar(data,list_of_correlation_intervals,12351);
+messageText = '';
+try
+    fcn_AVAR_avar(data,list_of_correlation_intervals,12351);
+catch ME
+    messageText = ME.message;
+end
+assert(contains(messageText,'The data input must have')); % the error names the input
 
 %% Example 8: Error in 'list_of_correlations_intervals'
 power_spectral_density = 0.0025; % PSD of white noise [unit^2 s]

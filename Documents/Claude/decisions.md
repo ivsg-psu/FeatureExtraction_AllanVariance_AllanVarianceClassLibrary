@@ -31,3 +31,13 @@ Affects: style_exceptions.md.
 This repo is the home of the shared `fcn_AVAR_` functions. Fixes are made and tested here, then released; the other repos follow. No function name, input or output changes until RepoCensus lists the callers.  ← Q002
 Why: FAVAR, MAFilter and FIRandIIRfilters seem to hold copies (from reading, not compared).
 Affects: W002, W006, CLAUDE.md (Related repos).
+
+## D005 · 2026-12-24, about 11:36 PM ET · Sean Brennan (clicked in this repo's chat)
+When data is trimmed to 2^p+1 points, the caller's interval list is kept: the output always has the length the caller asked for, and intervals that no longer fit give NaN.  ← Q004 A
+Why: not given.
+Affects: W002, B004; waits for W006.
+
+## D006 · 2026-12-24, about 11:36 PM ET · Sean Brennan (clicked in this repo's chat)
+Claude may install DebugTools here by running `script_demo_AVAR.m` in a separate hidden MATLAB.  ← Q005 A
+Why: the older test scripts' examples need it.
+Affects: W004, Installer/, Utilities/.
