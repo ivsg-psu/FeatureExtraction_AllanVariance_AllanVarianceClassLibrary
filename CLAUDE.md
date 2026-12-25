@@ -74,5 +74,5 @@ A MATLAB library for Allan variance (AVAR), a measure of how a signal's noise de
 - No script or function in `Functions/` saves files. The 26 older test scripts and the compare scripts start with `clear all`, `close all`, `clc`, so they wipe the MATLAB they run in. (from script_test_fcn_AVAR_avar.m:8-10)
 - `fcn_AVAR_dFavar` and `fcn_AVAR_dFavarI` remember the last result between calls: run `clear fcn_AVAR_dFavar` (or `...dFavarI`) before a new signal. (from fcn_AVAR_dFavar.m:28, fcn_AVAR_dFavarI.m:30, script_compare_fcn_AVAR_dFavar_with_fcn_AVAR_favar.m:60)
 - Versions before 2026-12-24 of `fcn_AVAR_favar` and `fcn_AVAR_favarI` give wrong values, with no error, for an interval list that starts at 4 or higher; copies in other repos may still do so. B001
-- Release AVAR_2026_12_25 still replaces the caller's interval list when data is trimmed, gives 0 for an interval too long for the data, and accepts correlation times that do not increase. Fixed after it. B004, B005, W009
+- Release AVAR_2026_12_25 still replaces the caller's interval list when data is trimmed, gives 0 for an interval too long for the data, and accepts correlation times that do not increase. Fixed in AVAR_2026_12_25b. B004, B005, W009
 - `clear all` in the older test scripts also clears functions, so a script that runs them must keep its own state inside a function.

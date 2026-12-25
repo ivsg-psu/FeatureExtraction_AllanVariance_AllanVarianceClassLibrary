@@ -17,23 +17,23 @@ Next IDs: Q008 · S001 · W015 · D009 · T002 · B006 · L001 · R001
 - **The review page**: `Documents/Documentation_AllanVarianceClassLibrary_review_2026-12-25.md`.
 
 ## Priorities
-*As of: 2026-12-25 01:24*
+*As of: 2026-12-25 01:28*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
-### #1 The repo follows template v1.10, and its four demos are approved
-*The repo was moved to the template on the night of 2026-12-25, with four draft demos and the fixes W002 and W009. All 37 tests pass. Sean has seen none of it yet.*
+### #1 The four demos are approved
+*The move to template v1.10 is merged and released (AVAR_2026_12_25b). Its four demos are still drafts: no person has judged their pace and words.*
 - **Status:** Now
 - **Goal:** G2
-- **What:** Review the night's work, then merge branch `claude/2026-12-25-avar-template` and make a release.
-- **Why:** The sibling repos have release AVAR_2026_12_25, which still replaces the caller's interval list and gives 0 for an interval too long for the data.
-- **How:** The review page lists what changed, what was checked and the pictures; T001 is the look at the demos.
-- **Then:** Claude prepares the release notes, moves the finished notes from the demo script to the README, and tells FIRandIIRfilters that its item 3 is released.
+- **What:** Sean looks at the demos; Claude changes what he asks for and takes the word "draft" out.
+- **Why:** The demos are the first thing a new user sees, and Claude only ran them hidden.
+- **How:** Run `script_demo_AVAR` and play the four demos; the questions are T001 on the review page.
+- **Then:** Claude updates the demos, their explanation files and pictures.
 - **Next by:** Sean
-- **Next:** Read the review page, run the demos (T001), then merge.
-- **Sean's part:** Light: about 20 min.
-- **Duration:** Claude 10 min, Sean 20 min
+- **Next:** Run the demos (T001).
+- **Sean's part:** Light: about 10 min.
+- **Duration:** Claude 20 min, Sean 10 min
 - **Can start:** now
-- **As of:** 2026-12-25 01:24
+- **As of:** 2026-12-25 01:28
 - **ID:** W013
 
 ### #2 Every README figure can be drawn again from a script
@@ -88,7 +88,7 @@ Next IDs: Q008 · S001 · W015 · D009 · T002 · B006 · L001 · R001
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- none (the merge is W013)
+- none
 
 ### Set aside for Sean (unattended night of 2026-12-25)
 - What `Data/sample_data.mat` holds: the unit of `noise`, and whether it was measured or synthesized. `Data/README_DATA.md` says "not recorded".
@@ -118,6 +118,7 @@ Next IDs: Q008 · S001 · W015 · D009 · T002 · B006 · L001 · R001
 - **The tests can fail:** nine functions were broken on purpose in copies outside the repo; the test of each one failed. The other functions' tests were not tried this way.
 
 ## Finished (newest first)
+- 2026-12-25 Release AVAR_2026_12_25b published (fbfc00d): template v1.10, four draft demos, W002, W009, B005. FIRandIIRfilters' receipt is complete.
 - 2026-12-25 W002 The caller's interval list is kept when data is trimmed; NaN where an interval does not fit (commit 241669f; B004, B005).
 - 2026-12-25 W009 Correlation times that do not increase are refused (241669f; request from FIRandIIRfilters; reaches it with the next release).
 - 2026-12-25 W012 Requests from AnalysisOfILC (its W004) and AnalysisOfPID (its W004): the debug fault is not in this library; answered with release AVAR_2026_12_25.

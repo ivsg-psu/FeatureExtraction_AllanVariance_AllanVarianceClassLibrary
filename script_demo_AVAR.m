@@ -32,13 +32,8 @@
 %   % notes", release AVAR_2026_12_25
 %
 % 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
-% - Moved the repo to IVSG template v1.10 (bootstrap v1.8): dependencies
-%   % are listed in dependencies.json, the sample data is in Data
-%   % (it was Datafiles), and the demos play from a menu
-% - The noise analysis this script used to run is now the first demo,
-%   % script_demo_AVAR_characterizeNoise, with the same data and results
-% - Three more draft demos: compareFastAndStandard, irregularSamples and
-%   % noiseChange
+% - IVSG template v1.10, four draft demos, interval list kept: see
+%   % README.md, "Release notes", release AVAR_2026_12_25b
 
 % TO-DO:
 %

@@ -447,6 +447,19 @@ This code is still in development (alpha testing)
 
 Releases are listed newest first.
 
+### AVAR_2026_12_25b
+
+Results always match the interval list you ask for, and the library has a menu of demos.
+
+* **Your interval list is kept:** when the data length is not a power of 2 plus 1, fcn_AVAR_favar, fcn_AVAR_favarI and the two confidence-curve functions trim the data, but no longer replace your list of intervals.
+* **NaN instead of 0:** an interval so long that no two of them fit in the data gives NaN. It gave 0 with no message, and stopped fcn_AVAR_dFavar and fcn_AVAR_dFavarI at the second call.
+* **Correlation times must increase:** a list such as [2;1] is refused, as the message always said.
+* **Demos:** script_demo_AVAR.m opens a menu of four draft demos, each with an explanation in Documents. The noise analysis that script used to run is the first of them, with the same data and results.
+* **Template v1.10:** dependencies are listed in dependencies.json, and the sample data moved from Datafiles to Data.
+* **DebugTools warnings** about type texts are gone; the input checks are the same.
+
+**What may break:** code that relied on the replaced interval list, on 0 for a too long interval, or on correlation times out of order.
+
 ### AVAR_2026_12_25
 
 First release. The fast functions give right values for every accepted interval list, and every function has a test that checks numbers.
@@ -455,7 +468,7 @@ First release. The fast functions give right values for every accepted interval 
 * **Dynamic functions:** fcn_AVAR_dFavar and fcn_AVAR_dFavarI accept interval lists that do not start at 1.
 * **Clear messages:** five functions stopped with "Assertion failed" for a wrong input; they now say what is wrong with it.
 * **Tests:** script_test_AVAR_runAllTests.m runs the test scripts.
-* **Known issues in this release:** when the data length is not a power of 2 plus 1, four functions replace the caller's interval list; an interval too long for the data gives 0 instead of NaN; correlation times that do not increase are accepted. All three are fixed after this release.
+* **Known issues in this release:** when the data length is not a power of 2 plus 1, four functions replace the caller's interval list; an interval too long for the data gives 0 instead of NaN; correlation times that do not increase are accepted. All three are fixed in AVAR_2026_12_25b.
 
 <a href="#featureExtraction_allanvariance_allanvarianceclasslibrary">Back to top</a>
 
