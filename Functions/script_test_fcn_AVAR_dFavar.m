@@ -8,6 +8,10 @@
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - In script_test_fcn_AVAR_dFavar
 %   % * Wrote the script
+%
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In script_test_fcn_AVAR_dFavar
+%   % * Added cases for trimmed data, too long intervals or bad times
 
 %% Set up the workspace
 close all
@@ -62,6 +66,14 @@ for firstInterval = [2 4 8]
     expected = fcn_AVAR_avar(signal(2:windowLength+1), listFromFirst, -1);
     assert(max(abs(dynamicAvar-expected)./expected)<1e-10);
 end
+
+%% BUG case: an interval too long for the window stopped the second call
+fprintf(1,'BUG case: an interval too long for the window\n');
+longList = 2.^(0:8)';
+clear fcn_AVAR_dFavar
+fcn_AVAR_dFavar(signal(1:windowLength), longList);
+dynamicAvar = fcn_AVAR_dFavar(signal(1:windowLength+1), longList);
+assert(isequal(isnan(dynamicAvar),2*longList>=windowLength)); % NaN only where it does not fit
 
 %% Fail conditions
 if 1==0

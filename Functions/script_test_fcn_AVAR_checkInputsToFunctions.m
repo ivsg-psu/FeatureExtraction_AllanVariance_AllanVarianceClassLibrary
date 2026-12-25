@@ -7,6 +7,10 @@
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - In script_test_fcn_AVAR_checkInputsToFunctions
 %   % * Wrote the script
+%
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In script_test_fcn_AVAR_checkInputsToFunctions
+%   % * Added cases for trimmed data, too long intervals or bad times
 
 %% Set up the workspace
 close all
@@ -80,6 +84,20 @@ try
 catch ME
     assert(strcmp(ME.message,['The list_of_correlation_intervals input must be a M x 1 vector ' ...
         'of increasing numbers of form 2^p (p >= 0)']));
+end
+
+%% BUG case: correlation times that do not increase were accepted
+% Reported by FIRandIIRfilters (its W009)
+fprintf(1,'BUG case: correlation times that do not increase\n');
+for badTimes = {[2; 1], [1; 1]}
+    correlationTimes = badTimes{1};
+    flagRefused = false;
+    try
+        fcn_AVAR_checkInputsToFunctions(correlationTimes, 'correlation time');
+    catch ME
+        flagRefused = contains(ME.message,'increasing positive numbers');
+    end
+    assert(flagRefused);
 end
 
 %% Fail conditions

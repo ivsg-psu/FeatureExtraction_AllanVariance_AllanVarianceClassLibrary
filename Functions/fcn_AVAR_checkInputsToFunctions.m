@@ -68,6 +68,12 @@ function fcn_AVAR_checkInputsToFunctions(variable,variable_type_string)
 %
 % This function was written on 2021_05_15 by Satya Prasad
 % Questions or comments? szm888@psu.edu
+
+% REVISION HISTORY:
+%
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_AVAR_checkInputsToFunctions
+%   % * "correlation time" now refuses times that do not increase
 %
 
 flag_do_debug = 0; % Flag to debug the results
@@ -171,7 +177,7 @@ end
 if strcmpi(variable_type_string,'correlation time')
     % Check if the input type is 'correlation time'
     if any(~isnumeric(variable)) || any(~isreal(variable)) || ...
-            1~=size(variable,2) || any(0>=variable)
+            1~=size(variable,2) || any(0>=variable) || any(0>=diff(variable))
         error('The %s input must be a M x 1 vector of increasing positive numbers', variable_name);
     end
 end

@@ -9,6 +9,10 @@
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - In script_test_fcn_AVAR_avar
 %   % * Added checks of the numbers, which run before the examples
+%
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In script_test_fcn_AVAR_avar
+%   % * Added cases for trimmed data, too long intervals or bad times
 
 %% Prepare workspace
 clear all %#ok<CLALL>
@@ -31,6 +35,9 @@ rng('default') % set random seeds
 %   interval 2: means 1.5 and 5.5   -> 0.5*4^2/1     = 8
 handData = [1; 2; 4; 7; 0];
 assert(max(abs(fcn_AVAR_avar(handData,[1; 2],-1)-[7/3; 8]))<1e-12);
+% BUG case: an interval too long for the data gave 0
+% An interval so long that no two of them fit in the data must give NaN
+assert(isequal(isnan(fcn_AVAR_avar(randn(9,1),[1; 2; 4; 8],-1)),[false; false; false; true]));
 fprintf(1,'Number checks passed.\n');
 rng('default') % the examples below use the same random numbers as before
 
