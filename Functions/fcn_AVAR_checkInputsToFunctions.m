@@ -25,6 +25,8 @@ function fcn_AVAR_checkInputsToFunctions(variable,variable_type_string)
 %
 %       'positive integer': A positive integer.
 %
+%       'non negative integer': Zero or a positive integer.
+%
 %       'avar': A M x 1 vector of non-negative numbers.
 %
 %       'correlation time': A M x 1 vector of increasing positive numbers.
@@ -58,8 +60,15 @@ function fcn_AVAR_checkInputsToFunctions(variable,variable_type_string)
 %
 %       'probability': It should lie between 0 and 1.
 %
-%   Note that the variable_type_string is not case sensitive: for example, 
-%   'avar' and 'Avar' or 'AVAR' all give the same result.
+%       'favar dataT', 'favar weightsT': As 'favar data' and 'favar
+%           weights', but of any length from 3 (data) or 5 (weights) on,
+%           for functions that trim them.
+%
+%       'quantization constant': A number from 1 to 2.
+%
+%   Note that the variable_type_string is not case sensitive: for example,
+%   'avar' and 'Avar' or 'AVAR' all give the same result. Any other type
+%   gives an error.
 %
 % OUTPUTS:
 %
@@ -75,6 +84,10 @@ function fcn_AVAR_checkInputsToFunctions(variable,variable_type_string)
 % - In fcn_AVAR_checkInputsToFunctions
 %   % * "correlation time" now refuses times that do not increase
 %
+% 2026_12_30 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_AVAR_checkInputsToFunctions
+%   % * A type name it does not know now gives an error (it checked nothing)
+%   % * Added the type 'non negative integer', which older copies had
 
 flag_do_debug = 0; % Flag to debug the results
 flag_check_inputs = 1; % Flag to perform input checking
@@ -121,6 +134,20 @@ end
 variable_name = inputname(1); % Grab the variable name
 variable_type_string = lower(variable_type_string); % Make the variable lower case
 
+%% Is the type one of those checked below?
+% Without this, a misspelled type would check nothing. A new type needs its
+% name here and its check below.
+known_types = {'string','number','non-negative','positive','positive integer', ...
+    'non negative integer','avar','correlation time','avar data','mavar data', ...
+    'avar interval','favar data','favar dataT','mfavar data','favar weightsT', ...
+    'favar weights','favar interval','dfavar data','dfavar weights', ...
+    'time vector','probability','quantization constant'};
+if ~any(strcmpi(variable_type_string,known_types))
+    error('AVAR:checkInputsToFunctions:unknownType', ...
+        'The type ''%s'' is not known, so nothing was checked. The known types are: %s.', ...
+        variable_type_string, strjoin(known_types,', '));
+end
+
 %% A String
 if strcmpi(variable_type_string,'string')
     % Check if the input type is 'string'
@@ -161,6 +188,15 @@ if strcmpi(variable_type_string,'positive integer')
     if ~isnumeric(variable) || ~isreal(variable) || 1~=numel(variable) || ...
             0>=variable || floor(variable)~=variable
         error('The %s input must be a positive integer', variable_name);
+    end
+end
+
+%% Non-Negative Integer
+if strcmpi(variable_type_string,'non negative integer')
+    % Check if the input type is 'non negative integer'
+    if ~isnumeric(variable) || ~isreal(variable) || 1~=numel(variable) || ...
+            0>variable || floor(variable)~=variable
+        error('The %s input must be a non-negative integer', variable_name);
     end
 end
 

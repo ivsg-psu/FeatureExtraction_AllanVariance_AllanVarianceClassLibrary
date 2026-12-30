@@ -11,6 +11,10 @@
 % 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - In script_test_fcn_AVAR_checkInputsToFunctions
 %   % * Added cases for trimmed data, too long intervals or bad times
+%
+% 2026_12_30 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In script_test_fcn_AVAR_checkInputsToFunctions
+%   % * Added cases for an unknown type name and 'non negative integer'
 
 %% Set up the workspace
 close all
@@ -28,6 +32,7 @@ goodAndBad = {
     'non-negative',          0,              -1
     'positive',              0.1,            0
     'positive integer',      3,              2.5
+    'non negative integer',  0,              -2
     'avar',                  [0; 1],         [1; -1]
     'correlation time',      [0.1; 0.2],     [0; 1]
     'avar data',             [1; -2; 3],     [1 2 3]
@@ -98,6 +103,42 @@ for badTimes = {[2; 1], [1; 1]}
         flagRefused = contains(ME.message,'increasing positive numbers');
     end
     assert(flagRefused);
+end
+
+%% BUG case: a type name the function does not know was accepted
+% Reported by MAFilter (its W013): the call then checked nothing, so a
+% misspelled type passed without a word
+fprintf(1,'BUG case: an unknown type name\n');
+anyValue = 1;
+for unknownType = {'non negative', 'favar intervall', ''}
+    flagRefused = false;
+    try
+        fcn_AVAR_checkInputsToFunctions(anyValue, unknownType{1});
+    catch ME
+        flagRefused = strcmp(ME.identifier,'AVAR:checkInputsToFunctions:unknownType') && ...
+            contains(ME.message,['''' unknownType{1} '''']);
+    end
+    if ~flagRefused
+        error('The unknown type "%s" was not refused as expected.',unknownType{1});
+    end
+end
+
+%% BUG case: the type 'non negative integer' was missing
+% MAFilter's and FIRandIIRfilters' functions ask for it by this name, and
+% compare its message word for word
+fprintf(1,'BUG case: the type non negative integer\n');
+for goodLag = [0 1 7]
+    fcn_AVAR_checkInputsToFunctions(goodLag, 'non negative integer');
+end
+for badLags = {-1, 1.5, [1 2], 'a', NaN}
+    lag = badLags{1};
+    messageText = '';
+    try
+        fcn_AVAR_checkInputsToFunctions(lag, 'non negative integer');
+    catch ME
+        messageText = ME.message;
+    end
+    assert(strcmp(messageText,'The lag input must be a non-negative integer'));
 end
 
 %% Fail conditions
