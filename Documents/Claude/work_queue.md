@@ -20,7 +20,7 @@ Next IDs: Q008 · S001 · W015 · D009 · T002 · B006 · L001 · R001
 *As of: 2026-12-25 01:28*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
-### #1 The four demos are approved
+### #1 The demos and the repo's layout are ready for users
 *The move to template v1.10 is merged and released (AVAR_2026_12_25b). Its four demos are still drafts: no person has judged their pace and words.*
 - **Status:** Now
 - **Goal:** G2
@@ -33,56 +33,29 @@ Next IDs: Q008 · S001 · W015 · D009 · T002 · B006 · L001 · R001
 - **Sean's part:** Light: about 10 min.
 - **Duration:** Claude 20 min, Sean 10 min
 - **Can start:** now
-- **As of:** 2026-12-25 01:28
-- **ID:** W013
+- **As of:** 2026-12-30 15:08
+- **W-items:**
+  - T001 (Sean, light): the pace, words and order of the four draft demos
+  - W013 (Claude, waiting): the demos lose the word "draft"; Resumes when: T001 is answered
 
-### #2 Every README figure can be drawn again from a script
-*18 of the 22 figures match what their scripts draw. The other four show white noise plus a random walk, which no script draws; two of them were made with a coefficient that is not recorded.*
-- **Status:** Someday
-- **Goal:** G2
-- **What:** Add the example "white noise plus random walk" to the tests of `avar`, `avarI`, `favar` and `favarI`, and redraw the four figures from it.
-- **Why:** A reader who runs the scripts cannot get the figures the README shows.
-- **How:** `Images/fcn_AVAR_avar.png`, `fcn_AVAR_avarI.png`, `fcn_AVAR_favar.png`, `fcn_AVAR_favarI.png`; put the coefficients in the README captions.
-- **Then:** Sean looks at the four new figures.
-- **Next by:** Sean
-- **Next:** Say whether the old figures may be replaced.
-- **Sean's part:** Light: yes or no.
-- **Duration:** Claude 10 min, Sean 1 min
-- **Can start:** someday
-- **As of:** 2026-12-25 01:24
-- **ID:** W014
-
-### #3 The library needs DebugTools only to install
-*The warnings are gone since 2026-12-25: 48 type texts were corrected. The calls themselves stay; the template asks to replace them with MATLAB's own checks where practical.*
+### #2 The library's figures, formulas and checks can be traced
+*Three improvements that change no result. None is urgent, and each needs one word or one page from Sean.*
 - **Status:** Someday
 - **Goal:** G1
-- **What:** Replace the 61 calls to `fcn_DebugTools_checkInputsToFunctions` with MATLAB's own checks.
-- **Why:** The calls are slow, and every repo that uses this library must install DebugTools for them.
-- **How:** 23 functions; the 35 wrong-input checks in the test scripts show whether bad inputs are still refused (their texts change with the messages).
-- **Then:** `dependencies.json` becomes empty.
+- **What:** Make four README figures reproducible, compare the degrees-of-freedom formulas with their printed source, and replace DebugTools' input checks with MATLAB's own.
+- **Why:** A reader cannot redraw those figures; a small error in a formula's constant would pass the tests; the DebugTools checks are slow.
+- **How:** The three items' old cards are under Item notes.
+- **Then:** Claude does the item Sean picks.
 - **Next by:** Sean
-- **Next:** Say whether this is worth doing.
-- **Sean's part:** Light: yes or no.
-- **Duration:** Claude 30 min, Sean 1 min
+- **Next:** Say which of the three is worth doing.
+- **Sean's part:** Light: a yes or no each, and a picture of the NIST table for W007.
+- **Duration:** Claude 45 min, Sean 10 min
 - **Can start:** someday
-- **As of:** 2026-12-25 01:24
-- **ID:** W011
-
-### #4 The degrees-of-freedom formulas are checked against a published source
-*White noise and random walk agree with simulations within 20 %. Flicker noise at interval 1 is 7 % above the exact value for 257 points. The printed formulas were not read.*
-- **Status:** Someday
-- **Goal:** G1
-- **What:** Compare the formulas in `Functions/fcn_AVAR_empiricalDOFofAVARofNoise.m` with NIST Special Publication 1065 (W. J. Riley, Handbook of Frequency Stability Analysis), section 5.4, around page 38.
-- **Why:** A small error in a constant would pass the present tests.
-- **How:** The PDF is at nvlpubs.nist.gov; Claude's web tool could not read its text. Check also whether N there counts phase points, one more than the data points used here.
-- **Then:** Claude notes the page in the function's header, or fixes the constant.
-- **Next by:** Sean
-- **Next:** Send a picture or the text of that table.
-- **Sean's part:** Light: about 5 min.
-- **Duration:** Claude 5 min, Sean 5 min
-- **Can start:** someday
-- **As of:** 2026-12-25 01:24
-- **ID:** W007
+- **As of:** 2026-12-30 15:08
+- **W-items:**
+  - W014 (Sean, light): the four README figures of white noise plus a random walk may be replaced by new ones from a script
+  - W007 (Sean, light): the formulas are compared with NIST SP 1065, section 5.4; next: a picture or the text of that table
+  - W011 (Sean, light): the 61 calls to DebugTools' input check are replaced by MATLAB's own checks
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
@@ -116,6 +89,70 @@ Next IDs: Q008 · S001 · W015 · D009 · T002 · B006 · L001 · R001
 - **B004 Trimming replaced the caller's interval list (W002).** Symptom: 8 values for 3 intervals. Fix: the list is kept (D005). Guard: BUG cases in the tests of the four functions.
 - **B005 An interval too long for the data gave 0, or stopped the dynamic functions** (found 2026-12-25 while testing W002). Cause: a sum over no terms, divided by a negative count. Fix: NaN when 2 x interval >= points, in `avar`, `favar`, `favarI`, `dFavar`, `dFavarI`. Guard: BUG cases in the tests of those and of the two confidence-curve functions.
 - **The tests can fail:** nine functions were broken on purpose in copies outside the repo; the test of each one failed. The other functions' tests were not tried this way.
+
+#### Was #1 The four demos are approved
+*The move to template v1.10 is merged and released (AVAR_2026_12_25b). Its four demos are still drafts: no person has judged their pace and words.*
+- **Status:** Now
+- **Goal:** G2
+- **What:** Sean looks at the demos; Claude changes what he asks for and takes the word "draft" out.
+- **Why:** The demos are the first thing a new user sees, and Claude only ran them hidden.
+- **How:** Run `script_demo_AVAR` and play the four demos; the questions are T001 on the review page.
+- **Then:** Claude updates the demos, their explanation files and pictures.
+- **Next by:** Sean
+- **Next:** Run the demos (T001).
+- **Sean's part:** Light: about 10 min.
+- **Duration:** Claude 20 min, Sean 10 min
+- **Can start:** now
+- **As of:** 2026-12-25 01:28
+- **ID:** W013
+
+#### Was #2 Every README figure can be drawn again from a script
+*18 of the 22 figures match what their scripts draw. The other four show white noise plus a random walk, which no script draws; two of them were made with a coefficient that is not recorded.*
+- **Status:** Someday
+- **Goal:** G2
+- **What:** Add the example "white noise plus random walk" to the tests of `avar`, `avarI`, `favar` and `favarI`, and redraw the four figures from it.
+- **Why:** A reader who runs the scripts cannot get the figures the README shows.
+- **How:** `Images/fcn_AVAR_avar.png`, `fcn_AVAR_avarI.png`, `fcn_AVAR_favar.png`, `fcn_AVAR_favarI.png`; put the coefficients in the README captions.
+- **Then:** Sean looks at the four new figures.
+- **Next by:** Sean
+- **Next:** Say whether the old figures may be replaced.
+- **Sean's part:** Light: yes or no.
+- **Duration:** Claude 10 min, Sean 1 min
+- **Can start:** someday
+- **As of:** 2026-12-25 01:24
+- **ID:** W014
+
+#### Was #3 The library needs DebugTools only to install
+*The warnings are gone since 2026-12-25: 48 type texts were corrected. The calls themselves stay; the template asks to replace them with MATLAB's own checks where practical.*
+- **Status:** Someday
+- **Goal:** G1
+- **What:** Replace the 61 calls to `fcn_DebugTools_checkInputsToFunctions` with MATLAB's own checks.
+- **Why:** The calls are slow, and every repo that uses this library must install DebugTools for them.
+- **How:** 23 functions; the 35 wrong-input checks in the test scripts show whether bad inputs are still refused (their texts change with the messages).
+- **Then:** `dependencies.json` becomes empty.
+- **Next by:** Sean
+- **Next:** Say whether this is worth doing.
+- **Sean's part:** Light: yes or no.
+- **Duration:** Claude 30 min, Sean 1 min
+- **Can start:** someday
+- **As of:** 2026-12-25 01:24
+- **ID:** W011
+
+#### Was #4 The degrees-of-freedom formulas are checked against a published source
+*White noise and random walk agree with simulations within 20 %. Flicker noise at interval 1 is 7 % above the exact value for 257 points. The printed formulas were not read.*
+- **Status:** Someday
+- **Goal:** G1
+- **What:** Compare the formulas in `Functions/fcn_AVAR_empiricalDOFofAVARofNoise.m` with NIST Special Publication 1065 (W. J. Riley, Handbook of Frequency Stability Analysis), section 5.4, around page 38.
+- **Why:** A small error in a constant would pass the present tests.
+- **How:** The PDF is at nvlpubs.nist.gov; Claude's web tool could not read its text. Check also whether N there counts phase points, one more than the data points used here.
+- **Then:** Claude notes the page in the function's header, or fixes the constant.
+- **Next by:** Sean
+- **Next:** Send a picture or the text of that table.
+- **Sean's part:** Light: about 5 min.
+- **Duration:** Claude 5 min, Sean 5 min
+- **Can start:** someday
+- **As of:** 2026-12-25 01:24
+- **ID:** W007
 
 ## Finished (newest first)
 - 2026-12-25 Release AVAR_2026_12_25b published (fbfc00d): template v1.10, four draft demos, W002, W009, B005. FIRandIIRfilters' receipt is complete.
