@@ -9,7 +9,7 @@
 % sbrennan@psu.edu
 %
 % IVSG template: main demo v1.9 (2026-12-23)
-% IVSG template release: v1.10 (2026-12-24)
+% IVSG template release: v1.11 (2026-12-28)
 %
 % The purpose of the code is to measure noise with the Allan variance: how
 % much a signal's average changes from one stretch of time to the next, for
@@ -34,6 +34,18 @@
 % 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - IVSG template v1.10, four draft demos, interval list kept: see
 %   % README.md, "Release notes", release AVAR_2026_12_25b
+%
+% 2026_12_30 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_AVAR_checkInputsToFunctions
+%   % * An input type it does not know is an error; it was accepted unchecked
+%   % * New type 'non negative integer'
+% - IVSG template v1.11
+%   % * The four draft demos use solid lines only, and give axis labels as
+%   %   % "Time [s]"
+%   % * Newer fcn_AVAR_demoPanels: a demo that sets the plot's toolbar no
+%   %   % longer gets slower at every step
+% - In all functions that plot
+%   % * Plotting calls name their figure and axes; the plots are unchanged
 
 % TO-DO:
 %

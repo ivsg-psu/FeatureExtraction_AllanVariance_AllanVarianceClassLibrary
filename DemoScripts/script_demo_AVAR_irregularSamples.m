@@ -16,12 +16,15 @@
 % This script was written on 2026_12_25 by S. Brennan (drafted with Claude)
 % Questions or comments? sbrennan@psu.edu
 %
-% IVSG template: demo script v2.1 (2026-12-22)
+% IVSG template: demo script v2.2 (2026-12-28)
 
 % REVISION HISTORY:
 %
 % 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - First write of the script
+%
+% 2026_12_30 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Template v1.11: solid lines only, axis labels as "Time [s]"; the signal is in volts
 
 % TO-DO:
 %
@@ -56,7 +59,7 @@ else
 end
 
 %% The work: every result the panels show, computed first
-% A random walk, seen at random times. The random numbers are the same at
+% A random walk, 0.025 V/sqrt(s), seen at random times. The random numbers are the same at
 % every run, and the user's own random numbers are left as they were.
 savedRandomState = rng;
 rng(1);
@@ -135,9 +138,9 @@ stepLines = {};
 
 if 5==stage
 	grid(demoAxes,'on');
-	set(demoAxes,'XScale','log','YScale','log');
-	xlabel(demoAxes,'Correlation time: length of each stretch (s)');
-	ylabel(demoAxes,'Allan variance (unit^2)');
+	set(demoAxes,'XScale','log','YScale','log','XMinorGrid','off','YMinorGrid','off'); % the minor grid is dotted
+	xlabel(demoAxes,'Correlation time: length of each stretch [s]');
+	ylabel(demoAxes,'Allan variance [V^2]');
 	xlim(demoAxes, [sceneData.ListOfTimes(1)/1.5 sceneData.ListOfTimes(end)*1.5]);
 	ylim(demoAxes, [min(sceneData.StandardAvar)/2 max(sceneData.StandardAvar)*2]);
 	plot(demoAxes, sceneData.ListOfTimes, sceneData.StandardAvar, 'o-', 'Color', [0.2 0.4 0.8], 'LineWidth', 2, ...
@@ -152,8 +155,8 @@ end
 spanOfValues = max(sceneData.SampleValues)-min(sceneData.SampleValues);
 lowLimit  = min(sceneData.SampleValues)-0.1*spanOfValues;
 highLimit = max(sceneData.SampleValues)+0.25*spanOfValues; % room for the counts
-xlabel(demoAxes,'Time (s)');
-ylabel(demoAxes,'Signal (unit)');
+xlabel(demoAxes,'Time [s]');
+ylabel(demoAxes,'Signal [V]');
 xlim(demoAxes, [0 sceneData.SecondsShown]);
 ylim(demoAxes, [lowLimit highLimit]);
 stepStarts = sceneData.TimeStep*(0:numel(sceneData.StepWeights)-1)';
@@ -168,7 +171,7 @@ if stage>=3
 		text(demoAxes, stepStarts(ithStep)+sceneData.TimeStep/2, highLimit-0.08*spanOfValues, ...
 			sprintf('%.0f', sceneData.StepWeights(ithStep)), 'HorizontalAlignment', 'center');
 	end
-	xline(demoAxes, stepStarts(2:end), ':', 'Color', [0.5 0.5 0.5], 'HandleVisibility', 'off');
+	xline(demoAxes, stepStarts(2:end), '-', 'Color', [0.8 0.8 0.8], 'HandleVisibility', 'off');
 end
 if stage>=2
 	plot(demoAxes, sceneData.SampleTimes, sceneData.SampleValues, '.', 'Color', [0.2 0.4 0.8], 'MarkerSize', 16, ...

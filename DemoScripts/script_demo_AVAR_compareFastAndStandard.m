@@ -18,12 +18,15 @@
 % This script was written on 2026_12_25 by S. Brennan (drafted with Claude)
 % Questions or comments? sbrennan@psu.edu
 %
-% IVSG template: demo script v2.1 (2026-12-22)
+% IVSG template: demo script v2.2 (2026-12-28)
 
 % REVISION HISTORY:
 %
 % 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - First write of the script
+%
+% 2026_12_30 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Template v1.11: axis labels as "Time [s]"; the signal is in volts
 
 % TO-DO:
 %
@@ -57,7 +60,8 @@ else
 end
 
 %% The work: every result the panels show, computed first
-% A signal: white noise plus a random walk. The random numbers are the same
+% A signal in volts: white noise, 0.0025 V^2 s, plus a random walk, 0.025
+% V/sqrt(s). The random numbers are the same
 % at every run, and the user's own random numbers are left as they were.
 numTimeSteps = 2^listOfPowers(end)+1;
 savedRandomState = rng;
@@ -150,8 +154,8 @@ colorStandard = [0.2 0.4 0.8];
 colorFast     = [0.8 0.2 0.1];
 
 if stage<=2
-	xlabel(demoAxes,'Time (s)');
-	ylabel(demoAxes,'Signal (unit)');
+	xlabel(demoAxes,'Time [s]');
+	ylabel(demoAxes,'Signal [V]');
 	xlim(demoAxes, sceneData.TimeValues([1 end])');
 	ylim(demoAxes, [min(sceneData.SignalValues) max(sceneData.SignalValues)]);
 	if 2==stage
@@ -162,10 +166,10 @@ if stage<=2
 	return
 end
 
-set(demoAxes,'XScale','log','YScale','log');
+set(demoAxes,'XScale','log','YScale','log','XMinorGrid','off','YMinorGrid','off'); % the minor grid is dotted
 if stage<=4
-	xlabel(demoAxes,'Correlation time: length of each stretch (s)');
-	ylabel(demoAxes,'Allan variance (unit^2)');
+	xlabel(demoAxes,'Correlation time: length of each stretch [s]');
+	ylabel(demoAxes,'Allan variance [V^2]');
 	xlim(demoAxes, [sceneData.ListOfTimes(1)/1.5 sceneData.ListOfTimes(end)*1.5]);
 	ylim(demoAxes, [min(sceneData.StandardAvar)/2 max(sceneData.StandardAvar)*2]);
 	plot(demoAxes, sceneData.ListOfTimes, sceneData.StandardAvar, 'o-', 'Color', colorStandard, 'LineWidth', 2, ...
@@ -176,7 +180,7 @@ if stage<=4
 	end
 else
 	xlabel(demoAxes,'Samples in the signal');
-	ylabel(demoAxes,'Time to compute (ms)');
+	ylabel(demoAxes,'Time to compute [ms]');
 	xlim(demoAxes, [sceneData.SignalLengths(1)/1.3 sceneData.SignalLengths(end)*1.3]);
 	set(demoAxes,'XTick',sceneData.SignalLengths,'XMinorTick','off');
 	plot(demoAxes, sceneData.SignalLengths, 1000*sceneData.StandardTimes, 'o-', 'Color', colorStandard, 'LineWidth', 2, ...

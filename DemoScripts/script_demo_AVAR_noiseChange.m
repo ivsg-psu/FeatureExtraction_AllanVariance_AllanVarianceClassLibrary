@@ -18,12 +18,15 @@
 % This script was written on 2026_12_25 by S. Brennan (drafted with Claude)
 % Questions or comments? sbrennan@psu.edu
 %
-% IVSG template: demo script v2.1 (2026-12-22)
+% IVSG template: demo script v2.2 (2026-12-28)
 
 % REVISION HISTORY:
 %
 % 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - First write of the script
+%
+% 2026_12_30 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Template v1.11: solid lines only, axis labels as "Time [s]"; the signal is in volts
 
 % TO-DO:
 %
@@ -37,7 +40,7 @@ secondsPerFrame   = 0.15;   % how long each frame of the animation shows
 samplingFrequency = 20;     % [Hz]
 numTimeSteps      = 6000;   % samples in the signal
 changeIndex       = 3000;   % the sample where the noise grows
-whiteNoisePSDs    = [0.0025 0.01]; % white noise before and after [unit^2 s]
+whiteNoisePSDs    = [0.0025 0.01]; % white noise before and after [V^2 s]
 windowLength      = 2^9+1;  % samples in the sliding window, 2^p+1
 frameStride       = 100;    % the animation moves the window this many samples per frame
 
@@ -173,13 +176,13 @@ grid(signalAxes,'on');
 xlim(signalAxes, timeValues([1 end])');
 signalLimit = 1.05*max(abs(sceneData.SignalValues));
 ylim(signalAxes, signalLimit*[-1 1]);
-ylabel(signalAxes,'Signal (unit)');
+ylabel(signalAxes,'Signal [V]');
 if stage<=2
-	xlabel(signalAxes,'Time (s)');
+	xlabel(signalAxes,'Time [s]');
 end
 if stage>=2
 	plot(signalAxes, timeValues, sceneData.SignalValues, '-', 'Color', colorSignal);
-	xline(signalAxes, timeValues(sceneData.ChangeIndex), 'k--', 'noise grows', ...
+	xline(signalAxes, timeValues(sceneData.ChangeIndex), 'k-', 'noise grows', ...
 		'LabelOrientation', 'horizontal', 'LabelHorizontalAlignment', 'left', 'LabelVerticalAlignment', 'top');
 end
 if stage<=2
@@ -193,12 +196,12 @@ else
 	windowEnd = numel(timeValues);
 end
 grid(avarAxes,'on');
-set(avarAxes,'YScale','log');
+set(avarAxes,'YScale','log','YMinorGrid','off'); % the minor grid is dotted
 xlim(avarAxes, timeValues([1 end])');
 ylim(avarAxes, [sceneData.AvarLevels(1)/2 sceneData.AvarLevels(2)*2]);
-xlabel(avarAxes,'Time at the window''s end (s)');
-ylabel(avarAxes,'Allan variance (unit^2)');
-yline(avarAxes, sceneData.AvarLevels, ':', {'true value before','true value after'}, 'Color', [0.3 0.3 0.3]);
+xlabel(avarAxes,'Time at the window''s end [s]');
+ylabel(avarAxes,'Allan variance [V^2]');
+yline(avarAxes, sceneData.AvarLevels, '-', {'true value before','true value after'}, 'Color', [0.6 0.6 0.6], 'LabelColor', [0.2 0.2 0.2]);
 plot(avarAxes, timeValues(1:windowEnd), sceneData.DynamicAvar(1:windowEnd), '-', 'Color', colorAvar, 'LineWidth', 2);
 
 if 3==stage
@@ -207,7 +210,7 @@ if 3==stage
 	patch(signalAxes, windowTimes([1 2 2 1]), signalLimit*[-1 -1 1 1], [1 0.8 0.4], ...
 		'FaceAlpha', 0.4, 'EdgeColor', 'none');
 	plot(avarAxes, timeValues(windowEnd), sceneData.DynamicAvar(windowEnd), 'o', 'Color', colorAvar, 'MarkerFaceColor', colorAvar);
-	stepLines = {sprintf('Window from %.1f to %.1f s: Allan variance %.3f', windowTimes(1), windowTimes(2), sceneData.DynamicAvar(windowEnd))};
+	stepLines = {sprintf('Window from %.1f to %.1f s: Allan variance %.3f V^2', windowTimes(1), windowTimes(2), sceneData.DynamicAvar(windowEnd))};
 else
 	plot(avarAxes, timeValues(sceneData.DetectIndex), sceneData.DynamicAvar(sceneData.DetectIndex), 'kp', ...
 		'MarkerSize', 14, 'MarkerFaceColor', 'y');

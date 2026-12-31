@@ -18,12 +18,16 @@
 % This script was written on 2026_12_25 by S. Brennan (drafted with Claude)
 % Questions or comments? sbrennan@psu.edu
 %
-% IVSG template: demo script v2.1 (2026-12-22)
+% IVSG template: demo script v2.2 (2026-12-28)
 
 % REVISION HISTORY:
 %
 % 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - First write of the script, from the demo code of script_demo_AVAR
+%
+% 2026_12_30 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Template v1.11: solid lines only, and axis labels as "Time [s]". The
+%   % unit of the sample data is not recorded, so it is written "unit"
 
 % TO-DO:
 %
@@ -140,13 +144,13 @@ function stepLines = fcn_INTERNAL_drawScene(demoAxes, sceneData, stage)
 % variance beside the measured one
 stepLines = {};
 grid(demoAxes,'on');
-colorMeasured  = [0.2 0.4 0.8];
+colorMeasured  = [0.45 0.65 0.95]; % light, and drawn wide where another line lies on it
 colorSynthetic = [0.8 0.2 0.1];
 
 % Stages 1, 2 and 6 show signals against time
 if any(stage==[1 2 6])
-	xlabel(demoAxes,'Time (s)');
-	ylabel(demoAxes,'Signal (unit)');
+	xlabel(demoAxes,'Time [s]');
+	ylabel(demoAxes,'Signal [unit]');
 	bothSignals = [sceneData.MeasuredSignal; sceneData.SyntheticSignal];
 	xlim(demoAxes, sceneData.TimeValues([1 end])');
 	ylim(demoAxes, [min(bothSignals) max(bothSignals)]);
@@ -165,25 +169,25 @@ if any(stage==[1 2 6])
 end
 
 % The other stages show Allan variances against correlation time
-set(demoAxes,'XScale','log','YScale','log');
-xlabel(demoAxes,'Correlation time: length of each stretch (s)');
-ylabel(demoAxes,'Allan variance (unit^2)');
+set(demoAxes,'XScale','log','YScale','log','XMinorGrid','off','YMinorGrid','off'); % the minor grid is dotted
+xlabel(demoAxes,'Correlation time: length of each stretch [s]');
+ylabel(demoAxes,'Allan variance [unit^2]');
 xlim(demoAxes, [sceneData.ListOfTimes(1)/1.5 sceneData.ListOfTimes(end)*1.5]);
 ylim(demoAxes, [min(sceneData.AllanVariance)/4 max(sceneData.AllanVariance)*4]);
-plot(demoAxes, sceneData.ListOfTimes, sceneData.AllanVariance, 'o-', 'Color', colorMeasured, 'LineWidth', 2, ...
+plot(demoAxes, sceneData.ListOfTimes, sceneData.AllanVariance, 'o-', 'Color', colorMeasured, 'LineWidth', 5, ...
 	'MarkerFaceColor', colorMeasured, 'DisplayName', 'Measured signal');
 if any(stage==[4 5])
-	plot(demoAxes, sceneData.ListOfTimes, sceneData.AvarWhiteNoise, '--', 'Color', [0.1 0.6 0.3], 'LineWidth', 2, ...
+	plot(demoAxes, sceneData.ListOfTimes, sceneData.AvarWhiteNoise, '-', 'Color', [0.1 0.6 0.3], 'LineWidth', 2, ...
 		'DisplayName', 'White noise alone');
-	plot(demoAxes, sceneData.ListOfTimes, sceneData.AvarRandomWalk, '-.', 'Color', [0.7 0.4 0], 'LineWidth', 2, ...
+	plot(demoAxes, sceneData.ListOfTimes, sceneData.AvarRandomWalk, '-', 'Color', [0.9 0.5 0], 'LineWidth', 2, ...
 		'DisplayName', 'Random walk alone');
 end
 if 5==stage
-	plot(demoAxes, sceneData.ListOfTimes, sceneData.AvarWhiteNoise+sceneData.AvarRandomWalk, 'k-', 'LineWidth', 2, ...
+	plot(demoAxes, sceneData.ListOfTimes, sceneData.AvarWhiteNoise+sceneData.AvarRandomWalk, 'k-', 'LineWidth', 1.5, ...
 		'DisplayName', 'Both together');
 end
 if 7==stage
-	plot(demoAxes, sceneData.ListOfTimes, sceneData.SyntheticAvar, 's--', 'Color', colorSynthetic, 'LineWidth', 2, ...
+	plot(demoAxes, sceneData.ListOfTimes, sceneData.SyntheticAvar, 's-', 'Color', colorSynthetic, 'LineWidth', 1.5, ...
 		'DisplayName', 'New signal');
 end
 legend(demoAxes);

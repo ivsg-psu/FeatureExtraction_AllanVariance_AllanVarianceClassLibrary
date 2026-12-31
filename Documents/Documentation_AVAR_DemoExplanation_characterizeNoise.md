@@ -2,6 +2,8 @@
 
 *DRAFT, not yet seen by Sean. Script `DemoScripts/script_demo_AVAR_characterizeNoise.m`; it shows `fcn_AVAR_favar`, `fcn_AVAR_characterizeWhiteNoise`, `fcn_AVAR_characterizeRateRandomWalk` and the synthesis functions. Menu option 1 of `script_demo_AVAR`. The analysis is the one the main demo ran before template v1.10, by Satya Prasad.*
 
+The unit of the sample data is not recorded, so the demo writes it as "unit".
+
 ## How to run it
 
 After `script_demo_AVAR` has run once (it sets the path), type:

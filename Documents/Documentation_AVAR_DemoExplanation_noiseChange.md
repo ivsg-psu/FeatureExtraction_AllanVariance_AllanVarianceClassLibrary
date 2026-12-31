@@ -2,6 +2,8 @@
 
 *DRAFT, not yet seen by Sean. Script `DemoScripts/script_demo_AVAR_noiseChange.m`; it shows `fcn_AVAR_dFavar`. Menu option 4 of `script_demo_AVAR`.*
 
+The signal is in volts, the example's own choice; the functions take any unit.
+
 ## How to run it
 
 After `script_demo_AVAR` has run once (it sets the path), type:
@@ -18,7 +20,7 @@ demoStartPanel = 3; script_demo_AVAR_noiseChange
 | Panel | What it shows | What to notice |
 |---|---|---|
 | 1 of 5 | The goal: notice when a sensor gets noisier | Empty axes |
-| 2 of 5 | White noise whose power grows 4 times at 150 s | The dashed line marks the change |
+| 2 of 5 | White noise whose power grows 4 times at 150 s | The black line marks the change |
 | 3 of 5 (56 steps) | A window sliding along the signal, its Allan variance below | An animation; the blue tick on the progress bar is the noise change |
 | 4 of 5 | The whole curve | It is halfway between the two levels about 7 s after the change |
 | 5 of 5 | The summary | The updates still match a full calculation |

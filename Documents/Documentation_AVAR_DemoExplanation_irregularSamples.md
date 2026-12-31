@@ -2,6 +2,8 @@
 
 *DRAFT, not yet seen by Sean. Script `DemoScripts/script_demo_AVAR_irregularSamples.m`; it shows `fcn_AVAR_irregular2regularWeightedData` and `fcn_AVAR_favarI`, checked against `fcn_AVAR_avarI`. Menu option 3 of `script_demo_AVAR`.*
 
+The signal is in volts, the example's own choice; the functions take any unit.
+
 ## How to run it
 
 After `script_demo_AVAR` has run once (it sets the path), type:

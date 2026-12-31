@@ -2,6 +2,8 @@
 
 *DRAFT, not yet seen by Sean. Script `DemoScripts/script_demo_AVAR_compareFastAndStandard.m`; it compares `fcn_AVAR_favar` with `fcn_AVAR_avar`. Menu option 2 of `script_demo_AVAR`.*
 
+The signal is in volts, the example's own choice; the functions take any unit.
+
 ## How to run it
 
 After `script_demo_AVAR` has run once (it sets the path), type:
