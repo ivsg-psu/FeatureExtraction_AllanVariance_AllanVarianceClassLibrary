@@ -46,6 +46,11 @@
 %   %   % longer gets slower at every step
 % - In all functions that plot
 %   % * Plotting calls name their figure and axes; the plots are unchanged
+% - In the eight fcn_AVAR_synthesize functions that draw random numbers (all
+%   % but synthesizeRateRamp)
+%   % * New option Seed=5: the same random numbers at every call, without
+%   %   % touching MATLAB's own. FigNum= works by name too. Calls without
+%   %   % them give the same numbers as before
 
 % TO-DO:
 %

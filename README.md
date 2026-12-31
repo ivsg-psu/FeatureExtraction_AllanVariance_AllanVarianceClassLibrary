@@ -135,7 +135,7 @@ The following are the top level directories within the repository:
 
 ### Dependencies
 
-* MATLAB's Statistics and Machine Learning Toolbox - used to synthesize noise (normrnd) and for confidence bounds (icdf).
+* MATLAB's Statistics and Machine Learning Toolbox - used for confidence bounds (icdf). Releases up to AVAR_2026_12_25b also need it to synthesize noise (normrnd).
 
 * [Errata_Tutorials_DebugTools](https://github.com/ivsg-psu/Errata_Tutorials_DebugTools) - The DebugTools repo is used for the initial automated folder setup, and for input checking and general debugging calls within subfunctions. The repo can be found at: <https://github.com/ivsg-psu/Errata_Tutorials_DebugTools>
 
@@ -284,6 +284,15 @@ The function fcn_AVAR_avarRateRamp calculates AVAR of rate ramp as a function of
 ### Noise Synthesis
 
 These functions synthesize a noise based on its properties.
+
+Every one that draws random numbers (all but fcn_AVAR_synthesizeRateRamp) takes a seed by name, for the same numbers at every call. A seeded call does not touch MATLAB's own random numbers:
+
+```matlab
+whiteNoise = fcn_AVAR_synthesizeWhiteNoise(0.0025, 20, 1000, Seed=5);
+randomWalk = fcn_AVAR_synthesizeRandomWalk(0.025, 20, 1000, Seed=6, FigNum=1);
+```
+
+Give each signal a seed of its own. Two functions with the same seed draw the same random numbers, so their sum does not have the Allan variance of two independent noises.
 
 #### fcn_AVAR_synthesizeWhiteNoise
 

@@ -56,3 +56,8 @@ Affects: W013. For that night only: the folder is not on the approved list in CL
 "Yes, from now on": Claude may read, never write, the Templates repo from this repo's sessions; Claude added the folder, read only, to the approved list in CLAUDE.local.md. Supersedes D008.  ← Q008 A
 Why: not given.
 Affects: W015, and later template moves.
+
+## D010 · 2026-12-30, about 10:09 PM ET · Sean Brennan (clicked in this repo's chat)
+"Yes, add it": the eight `synthesize` functions that draw random numbers get an optional input `Seed=5`, and `FigNum=` by name; calls written before keep working with the same results.  ← Q009 A
+Why: they replace the `generateWhiteNoise` and `generateRandomWalk` copies in six other repos (the coordinating agent's AVRT-D005, AVRT-D006).
+Affects: W018.

@@ -29,7 +29,7 @@ A MATLAB library for Allan variance (AVAR), a measure of how a signal's noise de
 - Demo: run `script_demo_AVAR.m`; the first run needs the internet. It installs DebugTools into `Utilities/`, sets the path and opens the demo menu; it changes files: see Gotchas. Hidden, with answers given in advance: `setenv('MATLABFLAG_AVAR_DEMO_MENU_RESPONSES','1|2|3|4|q')` first.
 - Full test suite: `Functions/script_test_AVAR_runAllTests.m`. As it stands it runs the number checks of 34 test scripts in seconds, without DebugTools; `flagRunExamples = true` also runs the older scripts' examples and the 3 tests of the demo tools, needs DebugTools, and takes about 4 minutes (measured 2026-12-25; log: `Documents/Claude/long_runs.md`). The two `Functions/script_compare_*.m` are run by hand, under a minute each.
 - Rebuild or batch command: none. (from `git ls-files`)
-- Needs MATLAB R2021a or newer (Name=Value inputs in the demo tools; tested on R2025b only) and the Statistics and Machine Learning Toolbox (`normrnd`, from fcn_AVAR_synthesizeWhiteNoise.m:108; `icdf`, from fcn_AVAR_avarEmpiricalConfidenceCurves.m:155).
+- Needs MATLAB R2021a or newer (Name=Value inputs in the demo tools and the synthesize functions; tested on R2025b only) and, for the confidence curves, the Statistics and Machine Learning Toolbox (`icdf`, from fcn_AVAR_avarEmpiricalConfidenceCurves.m and fcn_AVAR_avarNumericalConfidenceCurves.m).
 
 ## Layout (only what differs from the profile's standard)
 - `Functions/`: all `fcn_AVAR_*` functions, their test scripts, and two scripts that compare the dynamic functions with repeated FAVAR runs. (from `git ls-files`)
@@ -51,7 +51,7 @@ A MATLAB library for Allan variance (AVAR), a measure of how a signal's noise de
 - Units: time in s, frequency in Hz, the signal in a generic `[unit]`; white noise PSD `[unit^2 s]`, random walk `[unit/sqrt(s)]`, flicker `[unit/s]`, rate random walk `[unit/s^(3/2)]`, rate ramp `[unit/s^2]`. (from script_test_fcn_AVAR_avar.m:39-73) No spatial axes. The unit of `sample_data.noise`: UNCONFIRMED (the demo labels it "[Unit]").
 - Correlation **interval** = a number of samples; correlation **time** = interval / sampling frequency, in s. An interval so long that no two fit in the data (2 x interval >= points) gives NaN.
 - FAVAR data has 2^p+1 points; DAVAR data after the first call has 2^p+2; intervals are consecutive powers of 2. (from fcn_AVAR_checkInputsToFunctions.m:38-54, 256-264)
-- The optional last input is a figure number; `-1` skips checks and plots. (from fcn_AVAR_favar.m:31-50)
+- The optional last input is a figure number; `-1` skips checks and plots. (from fcn_AVAR_favar.m:31-50) Eight `synthesize` functions also take `Seed=` and `FigNum=` by name (D010).
 - Environment variables `MATLABFLAG_AVAR_FLAG_CHECK_INPUTS` and `MATLABFLAG_AVAR_FLAG_DO_DEBUG` switch checks and debug printing; they are read only when both are set. (from fcn_AVAR_favar.m:44-49)
 
 ## Related repos

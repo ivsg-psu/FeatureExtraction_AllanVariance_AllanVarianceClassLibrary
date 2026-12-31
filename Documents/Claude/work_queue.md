@@ -1,5 +1,5 @@
 # Work queue: AllanVarianceClassLibrary   (updated 2026-12-30)
-Next IDs: Q009 · S001 · W018 · D010 · T002 · B007 · L001 · R001
+Next IDs: Q010 · S001 · W019 · D011 · T002 · B007 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -155,6 +155,7 @@ Next IDs: Q009 · S001 · W018 · D010 · T002 · B007 · L001 · R001
 - **ID:** W007
 
 ## Finished (newest first)
+- 2026-12-30 W018 The eight synthesize functions that draw random numbers take Seed= and FigNum= by name, not released yet (D010; REQ_0_AllanVarianceRoot_W007). Calls without them give the numbers of AVAR_2026_12_25b exactly.
 - 2026-12-30 W015 Template v1.11, not released yet: the four demos and the demo tools (28a18b2); plotting calls that name their axes in 24 functions, plots unchanged (the commit after it). The test scripts' sections became W017.
 - 2026-12-30 W016 The input checker refuses unknown type names and knows 'non negative integer' (commit e60b357, not released yet; B006).
 - 2026-12-30 Receipts: REQ_FAVAR_W011, REQ_AnalysisOfILC_W010 and REQ_BPlusTreeImplementation_W010 were settled by AVAR_2026_12_25b; REQ_MAFilter_W013 is taken, Done with the next release; REQ_0_AllanVarianceRoot_W002 answered.

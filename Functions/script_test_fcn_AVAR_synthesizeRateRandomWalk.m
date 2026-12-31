@@ -9,6 +9,10 @@
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - In script_test_fcn_AVAR_synthesizeRateRandomWalk
 %   % * Added checks of the numbers, which run before the examples
+%
+% 2026_12_30 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In script_test_fcn_AVAR_synthesizeRateRandomWalk
+%   % * Added checks of the options Seed and FigNum, and an example
 
 %% Prepare workspace
 clear all %#ok<CLALL>
@@ -29,6 +33,49 @@ rng('default') % set random seeds
 assert(isequal(size(checkWalk),[1e5 1]) && isequal(size(checkTime),[1e5 1]));
 % The variance of each step is coefficient^2 times the time step
 assert(abs(var(diff(checkWalk))/(0.0001^2*0.05)-1)<0.05);
+% The options Seed and FigNum, by name
+checkInputs  = {{0.0001,20,1000}};
+expectedSums = 2.309294242564571; % from release AVAR_2026_12_25b, with rng(5,'twister')
+numOutputs   = 3;
+for ithCase = 1:numel(checkInputs)
+    theseInputs = checkInputs{ithCase};
+    [seeded,seededAgain,otherSeed,seedOldForm,afterRng,emptySeed] = deal(cell(1,numOutputs));
+    rng(7,'twister')
+    stateBefore = rng;
+    [seeded{:}]      = fcn_AVAR_synthesizeRateRandomWalk(theseInputs{:},'Seed',5,'FigNum',-1);
+    [seededAgain{:}] = fcn_AVAR_synthesizeRateRandomWalk(theseInputs{:},'FigNum',-1,'Seed',5);
+    [seedOldForm{:}] = fcn_AVAR_synthesizeRateRandomWalk(theseInputs{:},-1,'Seed',5);
+    [otherSeed{:}]   = fcn_AVAR_synthesizeRateRandomWalk(theseInputs{:},'Seed',6,'FigNum',-1);
+    assert(isequal(rng,stateBefore));                % MATLAB's own numbers are left alone
+    assert(isequal(seeded,seededAgain,seedOldForm)); % same seed, same numbers
+    assert(~isequal(seeded{1},otherSeed{1}));        % another seed, other numbers
+    rng(5,'twister')
+    [afterRng{:}] = fcn_AVAR_synthesizeRateRandomWalk(theseInputs{:},-1);
+    assert(isequal(seeded,afterRng));                % as rng(5) and a call without a seed
+    rng(5,'twister')
+    [emptySeed{:}] = fcn_AVAR_synthesizeRateRandomWalk(theseInputs{:},'Seed',[],'FigNum',-1);
+    assert(isequal(emptySeed,afterRng) && ~isequal(rng,stateBefore));
+    assert(abs(sum(abs(afterRng{1}))/expectedSums(ithCase)-1)<1e-12);
+end
+% Wrong options are errors that say what is wrong
+theseInputs = checkInputs{1};
+badOptions = {{'Seed',-1},{'Seed',1.5},{'Seed',[1 2]},{'Seed','a'},{'Seed',NaN},{'Seed',2^32}, ...
+    {-1,'FigNum',-1},{'Sed',5}};
+for ithCase = 1:numel(badOptions)
+    errorID = 'no error';
+    try
+        fcn_AVAR_synthesizeRateRandomWalk(theseInputs{:},badOptions{ithCase}{:});
+    catch ME
+        errorID = ME.identifier;
+    end
+    if ithCase<=6
+        assert(strcmp(errorID,'AVAR:synthesizeRateRandomWalk:badSeed'));
+    elseif 7==ithCase
+        assert(strcmp(errorID,'AVAR:synthesizeRateRandomWalk:figNumTwice'));
+    else
+        assert(~strcmp(errorID,'no error')); % a misspelled name
+    end
+end
 fprintf(1,'Number checks passed.\n');
 rng('default') % the examples below use the same random numbers as before
 
@@ -112,3 +159,14 @@ catch ME
     messageText = ME.message;
 end
 assert(contains(messageText,'The number_of_time_steps input must be')); % the error names the input
+
+%% Example: The same numbers at every call, with Seed
+% Seed: any whole number, 0 or larger; use another one for each signal.
+% FigNum: the figure to plot into
+rate_random_walk_coefficient = 0.0001;
+sampling_frequency = 20;
+number_of_time_steps = 1000;
+
+fcn_AVAR_synthesizeRateRandomWalk(rate_random_walk_coefficient, sampling_frequency, number_of_time_steps, ...
+    Seed=5, FigNum=12360);
+assert(~isempty(findobj(findall(groot,'Type','figure','Number',12360),'Type','axes')));
