@@ -61,6 +61,10 @@ function [allan_variance,lower_confidence_curve,upper_confidence_curve] = ...
 %   %   % interval too long for the data gives NaN
 %   % * Type texts for DebugTools' input check written as its list gives
 %   %   % them: same checks, no more warnings
+%
+% 2026_12_30 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_AVAR_avarNumericalConfidenceCurves
+%   % * Plotting calls name their figure and axes; the plot is unchanged
 
 %% Debugging and Input checks
 
@@ -191,19 +195,20 @@ upper_confidence_curve = (dof_numerical.*allan_variance)./chi1_squared;
 %                           |___/ 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 if flag_do_plots
-    figure(fig_num)
-    clf
+    plotFigure = figure(fig_num);
+    clf(plotFigure);
     width = 540; height = 400; right = 100; bottom = 200;
-    set(gcf, 'position', [right, bottom, width, height])
-    hold on
-    grid on
-    plot(list_of_correlation_intervals,allan_variance,'b','Linewidth',1.2)
-    plot(list_of_correlation_intervals,lower_confidence_curve,'b--','Linewidth',1.2)
-    plot(list_of_correlation_intervals,upper_confidence_curve,'b-.','Linewidth',1.2)
-    set(gca,'XScale','log','YScale','log','FontSize',13)
-    ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',18)
-    xlabel('Correlation Interval [Number of Samples]','Interpreter','latex','FontSize',17)
-    legend('Numerical AVAR','Lower Bound','Upper Bound','location','best','Interpreter','latex','FontSize',13)
+    set(plotFigure, 'position', [right, bottom, width, height])
+    plotAxes = axes(plotFigure);
+    hold(plotAxes,'on');
+    grid(plotAxes,'on');
+    plot(plotAxes,list_of_correlation_intervals,allan_variance,'b','Linewidth',1.2)
+    plot(plotAxes,list_of_correlation_intervals,lower_confidence_curve,'b--','Linewidth',1.2)
+    plot(plotAxes,list_of_correlation_intervals,upper_confidence_curve,'b-.','Linewidth',1.2)
+    set(plotAxes,'XScale','log','YScale','log','FontSize',13)
+    ylabel(plotAxes,'Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',18)
+    xlabel(plotAxes,'Correlation Interval [Number of Samples]','Interpreter','latex','FontSize',17)
+    legend(plotAxes,'Numerical AVAR','Lower Bound','Upper Bound','location','best','Interpreter','latex','FontSize',13)
 end % NOTE: END IF statement 'flag_do_plots'
 
 if flag_do_debug

@@ -33,7 +33,7 @@ A MATLAB library for Allan variance (AVAR), a measure of how a signal's noise de
 
 ## Layout (only what differs from the profile's standard)
 - `Functions/`: all `fcn_AVAR_*` functions, their test scripts, and two scripts that compare the dynamic functions with repeated FAVAR runs. (from `git ls-files`)
-- Template: v1.10, bootstrap v1.8. Three functions are copies from the Templates repo, renamed: `fcn_AVAR_demoPanels`, `fcn_AVAR_demoMenu`, `fcn_AVAR_demoIcon`. A fix to them goes to Templates as a request.
+- Template: v1.11, bootstrap v1.8. Three functions are copies from the Templates repo, renamed: `fcn_AVAR_demoPanels`, `fcn_AVAR_demoMenu`, `fcn_AVAR_demoIcon`. A fix to them goes to Templates as a request.
 - `Data/`: `sample_data.mat`, the first demo's input, with fields `time` and `noise`; it was `Datafiles/` until 2026-12-25. (from DemoScripts/script_demo_AVAR_characterizeNoise.m)
 - `DemoScripts/`: the demos of the menu; each has `Documents/Documentation_AVAR_DemoExplanation_<topic>.md`.
 - `Images/`: the README's figures. (from README.md)

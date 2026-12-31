@@ -51,3 +51,8 @@ Affects: the six repos may list this library in their dependencies.json.
 Claude may read (never write) the Templates repo from this session tonight.  ← Q007 A
 Why: needed for template v1.10 and the demo menu.
 Affects: W013. For that night only: the folder is not on the approved list in CLAUDE.local.md.
+
+## D009 · 2026-12-30, about 3:08 PM ET · Sean Brennan (clicked in this repo's chat)
+"Yes, from now on": Claude may read, never write, the Templates repo from this repo's sessions; Claude added the folder, read only, to the approved list in CLAUDE.local.md. Supersedes D008.  ← Q008 A
+Why: not given.
+Affects: W015, and later template moves.

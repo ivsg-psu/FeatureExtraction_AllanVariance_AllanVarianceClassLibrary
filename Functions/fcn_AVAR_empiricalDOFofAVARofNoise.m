@@ -33,6 +33,10 @@ function degrees_of_freedom = fcn_AVAR_empiricalDOFofAVARofNoise(...
 % - In fcn_AVAR_empiricalDOFofAVARofNoise
 %   % * Type texts for DebugTools' input check written as its list gives
 %   %   % them: same checks, no more warnings
+%
+% 2026_12_30 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_AVAR_empiricalDOFofAVARofNoise
+%   % * Plotting calls name their figure and axes; the plot is unchanged
 
 %% Debugging and Input checks
 
@@ -150,17 +154,18 @@ end % NOTE: END IF statement
 if flag_do_plots
     figure_title = inputname(1);
     figure_title('_' == figure_title) = ' ';
-    figure(fig_num)
-    clf
+    plotFigure = figure(fig_num);
+    clf(plotFigure);
     width = 540; height = 400; right = 100; bottom = 200;
-    set(gcf, 'position', [right, bottom, width, height])
-    hold on
-    grid on
-    plot(list_of_correlation_intervals,degrees_of_freedom,'b','Linewidth',1.2)
-    set(gca,'XScale','log','FontSize',13)
-    ylabel('AVAR DOF','Interpreter','latex','FontSize',18)
-    xlabel('Correlation Interval [Number of Samples]','Interpreter','latex','FontSize',18)
-    title(figure_title,'Interpreter','latex','FontSize',18)    
+    set(plotFigure, 'position', [right, bottom, width, height])
+    plotAxes = axes(plotFigure);
+    hold(plotAxes,'on');
+    grid(plotAxes,'on');
+    plot(plotAxes,list_of_correlation_intervals,degrees_of_freedom,'b','Linewidth',1.2)
+    set(plotAxes,'XScale','log','FontSize',13)
+    ylabel(plotAxes,'AVAR DOF','Interpreter','latex','FontSize',18)
+    xlabel(plotAxes,'Correlation Interval [Number of Samples]','Interpreter','latex','FontSize',18)
+    title(plotAxes,figure_title,'Interpreter','latex','FontSize',18)
 end % NOTE: END IF statement 'flag_do_plots'
 
 if flag_do_debug

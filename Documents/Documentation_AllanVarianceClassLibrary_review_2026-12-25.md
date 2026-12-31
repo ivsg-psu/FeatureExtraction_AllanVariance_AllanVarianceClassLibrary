@@ -67,3 +67,4 @@ None.
 ## Change log
 
 - 2026-12-25 01:23, Claude: first version.
+- 2026-12-30, Claude: the four demos and their pictures follow template v1.11: solid lines only, axis labels as "Time [s]", a unit on every measured number. The results are the same.

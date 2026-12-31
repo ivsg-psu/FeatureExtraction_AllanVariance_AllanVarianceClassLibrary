@@ -27,6 +27,12 @@ function fcn_AVAR_plotCompareDAVAR(name_method1, davar_method1, ...
 % Author:  Satya Prasad (spmaddipatla@gmail.com)
 % Updated: 2026/01/19
 
+% REVISION HISTORY:
+%
+% 2026_12_30 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_AVAR_plotCompareDAVAR
+%   % * Plotting calls name their figure and axes; the plot is unchanged
+
 %% Debugging and Input checks
 
 % Check if flag_max_speed set. This occurs if the fig_num variable input
@@ -104,37 +110,33 @@ end % NOTE: END IF statement '(nargin==MAX_NARGIN && -1~=varargin{end})'
 
 [correlation_time_grid,time_step_grid] = meshgrid(list_of_correlation_time,...
                                          time_steps); % generate grid of correlation time and time-step
-figure(fig_num)
-clf
-subplot(2,1,1)
-waterfall(correlation_time_grid,time_step_grid,davar_method1)
-set(gca,'XScale','log')
-set(gca,'ZScale','log')
-set(gca,'Xdir','reverse','Ydir','reverse')
-title(name_method1,'Interpreter','latex','FontSize',11)
-xlabel('Correlation Time [s]','Interpreter','latex','FontSize',11)
-ylabel('Time Step','Interpreter','latex','FontSize',11)
-zlabel('DAVAR $[Unit^2]$','Interpreter','latex','FontSize',11)
-% Get handle to current axes.
-ax = gca;
+plotFigure = figure(fig_num);
+clf(plotFigure);
+plotAxes = subplot(2,1,1,'Parent',plotFigure);
+waterfall(plotAxes,correlation_time_grid,time_step_grid,davar_method1)
+set(plotAxes,'XScale','log')
+set(plotAxes,'ZScale','log')
+set(plotAxes,'Xdir','reverse','Ydir','reverse')
+title(plotAxes,name_method1,'Interpreter','latex','FontSize',11)
+xlabel(plotAxes,'Correlation Time [s]','Interpreter','latex','FontSize',11)
+ylabel(plotAxes,'Time Step','Interpreter','latex','FontSize',11)
+zlabel(plotAxes,'DAVAR $[Unit^2]$','Interpreter','latex','FontSize',11)
 % Set x and y font sizes.
-ax.XAxis.FontSize = 11;
-ax.YAxis.FontSize = 11;
+plotAxes.XAxis.FontSize = 11;
+plotAxes.YAxis.FontSize = 11;
 
-subplot(2,1,2)
-waterfall(correlation_time_grid,time_step_grid,davar_method2)
-set(gca,'XScale','log')
-set(gca,'ZScale','log')
-set(gca,'Xdir','reverse','Ydir','reverse')
-title(name_method2,'Interpreter','latex','FontSize',11)
-xlabel('Correlation Time [s]','Interpreter','latex','FontSize',11)
-ylabel('Time Step','Interpreter','latex','FontSize',11)
-zlabel('DAVAR $[Unit^2]$','Interpreter','latex','FontSize',11)
-% Get handle to current axes.
-ax = gca;
+plotAxes = subplot(2,1,2,'Parent',plotFigure);
+waterfall(plotAxes,correlation_time_grid,time_step_grid,davar_method2)
+set(plotAxes,'XScale','log')
+set(plotAxes,'ZScale','log')
+set(plotAxes,'Xdir','reverse','Ydir','reverse')
+title(plotAxes,name_method2,'Interpreter','latex','FontSize',11)
+xlabel(plotAxes,'Correlation Time [s]','Interpreter','latex','FontSize',11)
+ylabel(plotAxes,'Time Step','Interpreter','latex','FontSize',11)
+zlabel(plotAxes,'DAVAR $[Unit^2]$','Interpreter','latex','FontSize',11)
 % Set x and y font sizes.
-ax.XAxis.FontSize = 11;
-ax.YAxis.FontSize = 11;
+plotAxes.XAxis.FontSize = 11;
+plotAxes.YAxis.FontSize = 11;
 
 %% Any debugging?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

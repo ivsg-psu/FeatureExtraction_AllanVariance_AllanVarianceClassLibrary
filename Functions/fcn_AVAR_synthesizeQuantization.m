@@ -37,6 +37,10 @@ function [quantization_noise,rate_quantization_noise,quantization_noise_coeffici
 % - In fcn_AVAR_synthesizeQuantization
 %   % * Type texts for DebugTools' input check written as its list gives
 %   %   % them: same checks, no more warnings
+%
+% 2026_12_30 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_AVAR_synthesizeQuantization
+%   % * Plotting calls name their figure and axes; the plot is unchanged
 
 %% Debugging and Input checks
 
@@ -163,28 +167,28 @@ if flag_do_plots
     mag_ub = max(quantization_noise);
     mag_range = mag_ub-mag_lb;
     
-    figure(fig_num)
-    clf
+    plotFigure = figure(fig_num);
+    clf(plotFigure);
     width = 540; height = 600; right = 100; bottom = 100;
-    set(gcf, 'position', [right, bottom, width, height])
-    subplot(2,1,1)
-    hold on
-    grid on
-    plot(time_vector,input_signal,'r','Linewidth',1.2)
-    plot(time_vector,output_signal,'b--','Linewidth',1.2)
-    set(gca,'FontSize',13)
-    ylabel('Sinusoid Signal $[Unit]$','Interpreter','latex','FontSize',18)
-    legend('Input','Output','Interpreter','latex','FontSize',13)
+    set(plotFigure, 'position', [right, bottom, width, height])
+    plotAxes = subplot(2,1,1,'Parent',plotFigure);
+    hold(plotAxes,'on');
+    grid(plotAxes,'on');
+    plot(plotAxes,time_vector,input_signal,'r','Linewidth',1.2)
+    plot(plotAxes,time_vector,output_signal,'b--','Linewidth',1.2)
+    set(plotAxes,'FontSize',13)
+    ylabel(plotAxes,'Sinusoid Signal $[Unit]$','Interpreter','latex','FontSize',18)
+    legend(plotAxes,'Input','Output','Interpreter','latex','FontSize',13)
     
-    subplot(2,1,2)
-    hold on
-    grid on
-    plot(time_vector,quantization_noise,'b.','MarkerSize',8)
-    set(gca,'FontSize',13)
-    ylabel('Quantization Noise $[Unit]$','Interpreter','latex','FontSize',18)
-    xlabel('Time $[s]$','Interpreter','latex','FontSize',18)
-    xlim([time_vector(1) time_vector(end)])
-    ylim([mag_lb-0.1*mag_range mag_ub+0.1*mag_range])
+    plotAxes = subplot(2,1,2,'Parent',plotFigure);
+    hold(plotAxes,'on');
+    grid(plotAxes,'on');
+    plot(plotAxes,time_vector,quantization_noise,'b.','MarkerSize',8)
+    set(plotAxes,'FontSize',13)
+    ylabel(plotAxes,'Quantization Noise $[Unit]$','Interpreter','latex','FontSize',18)
+    xlabel(plotAxes,'Time $[s]$','Interpreter','latex','FontSize',18)
+    xlim(plotAxes,[time_vector(1) time_vector(end)])
+    ylim(plotAxes,[mag_lb-0.1*mag_range mag_ub+0.1*mag_range])
 end % NOTE: END IF statement 'flag_do_plots'
 
 if flag_do_debug

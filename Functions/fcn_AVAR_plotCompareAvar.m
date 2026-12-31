@@ -26,6 +26,12 @@ function fcn_AVAR_plotCompareAvar(name_method1,avar_method1,name_method2,...
 % Author:  Satya Prasad (spmaddipatla@gmail.com)
 % Updated: 2026/01/19
 
+% REVISION HISTORY:
+%
+% 2026_12_30 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_AVAR_plotCompareAvar
+%   % * Plotting calls name their figure and axes; the plot is unchanged
+
 %% Debugging and Input checks
 
 % Check if flag_max_speed set. This occurs if the fig_num variable input
@@ -117,18 +123,19 @@ else
     fig_num = fig.Number;
 end % NOTE: END IF statement '(nargin==MAX_NARGIN && -1~=varargin{end})'
 
-figure(fig_num)
-clf
+plotFigure = figure(fig_num);
+clf(plotFigure);
 width = 540; height = 400; right = 100; bottom = 200;
-set(gcf, 'position', [right, bottom, width, height])
-hold on
-grid on
-plot(list_of_correlation_time,avar_method1,'b','Linewidth',1.2)
-plot(list_of_correlation_time,avar_method2,'r--','Linewidth',1.2)
-set(gca,'XScale','log','YScale','log','FontSize',13)
-ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',18)
-xlabel('Correlation Time $[s]$','Interpreter','latex','FontSize',18)
-legend(name_method1,name_method2,'Location','best','Interpreter','latex','FontSize',13)
+set(plotFigure, 'position', [right, bottom, width, height])
+plotAxes = axes(plotFigure);
+hold(plotAxes,'on');
+grid(plotAxes,'on');
+plot(plotAxes,list_of_correlation_time,avar_method1,'b','Linewidth',1.2)
+plot(plotAxes,list_of_correlation_time,avar_method2,'r--','Linewidth',1.2)
+set(plotAxes,'XScale','log','YScale','log','FontSize',13)
+ylabel(plotAxes,'Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',18)
+xlabel(plotAxes,'Correlation Time $[s]$','Interpreter','latex','FontSize',18)
+legend(plotAxes,name_method1,name_method2,'Location','best','Interpreter','latex','FontSize',13)
 
 %% Any debugging?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

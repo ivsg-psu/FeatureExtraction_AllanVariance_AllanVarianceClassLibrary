@@ -34,6 +34,10 @@ function [mean_reverting_rw,time_vector] = ...
 % - In fcn_AVAR_synthesizeMeanRevertingRW
 %   % * Type texts for DebugTools' input check written as its list gives
 %   %   % them: same checks, no more warnings
+%
+% 2026_12_30 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_AVAR_synthesizeMeanRevertingRW
+%   % * Plotting calls name their figure and axes; the plot is unchanged
 
 %% Debugging and Input checks
 
@@ -143,18 +147,19 @@ if flag_do_plots
     mag_ub = max(mean_reverting_rw);
     mag_range = mag_ub-mag_lb;
     
-    figure(fig_num)
-    clf
+    plotFigure = figure(fig_num);
+    clf(plotFigure);
     width = 540; height = 400; right = 100; bottom = 200;
-    set(gcf, 'position', [right, bottom, width, height])
-    hold on
-    grid on
-    plot(time_vector,mean_reverting_rw,'b','Linewidth',0.7)
-    set(gca,'FontSize',13)
-    ylabel('Measurement $[Unit]$','Interpreter','latex','FontSize',18)
-    xlabel('Time $[s]$','Interpreter','latex','FontSize',18)
-    xlim([time_vector(1) time_vector(end)])
-    ylim([mag_lb-0.1*mag_range mag_ub+0.1*mag_range])
+    set(plotFigure, 'position', [right, bottom, width, height])
+    plotAxes = axes(plotFigure);
+    hold(plotAxes,'on');
+    grid(plotAxes,'on');
+    plot(plotAxes,time_vector,mean_reverting_rw,'b','Linewidth',0.7)
+    set(plotAxes,'FontSize',13)
+    ylabel(plotAxes,'Measurement $[Unit]$','Interpreter','latex','FontSize',18)
+    xlabel(plotAxes,'Time $[s]$','Interpreter','latex','FontSize',18)
+    xlim(plotAxes,[time_vector(1) time_vector(end)])
+    ylim(plotAxes,[mag_lb-0.1*mag_range mag_ub+0.1*mag_range])
 end % NOTE: END IF statement 'flag_do_plots'
 
 if flag_do_debug
