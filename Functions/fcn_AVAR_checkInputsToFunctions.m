@@ -75,6 +75,13 @@ function fcn_AVAR_checkInputsToFunctions(variable,variable_type_string)
 %   No explicit outputs, but produces MATLAB error outputs if conditions
 %   not met, with explanation within the error outputs of the problem.
 %
+% DEPENDENCIES:
+%   (none outside base MATLAB)
+%
+% EXAMPLES:
+%   See the script:
+%       script_test_fcn_AVAR_checkInputsToFunctions.m for a full test suite.
+%
 % This function was written on 2021_05_15 by Satya Prasad
 % Questions or comments? szm888@psu.edu
 
@@ -88,7 +95,14 @@ function fcn_AVAR_checkInputsToFunctions(variable,variable_type_string)
 % - In fcn_AVAR_checkInputsToFunctions
 %   % * A type name it does not know now gives an error (it checked nothing)
 %   % * Added the type 'non negative integer', which older copies had
+%   % * Layout as in IVSG template v1.11: section titles, header, flag names
 
+% TO-DO:
+%
+% 2026_12_30 by Sean Brennan, sbrennan@psu.edu
+% - (fill in items here)
+
+%% Debugging and Input checks
 flag_do_debug = 0; % Flag to debug the results
 flag_check_inputs = 1; % Flag to perform input checking
 
@@ -97,7 +111,7 @@ if flag_do_debug
     fprintf(1, 'STARTING function: %s, in file: %s\n', st(1).name, st(1).file);
 end
 
-%% check input arguments
+%% check input arguments?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   _____                   _
 %  |_   _|                 | |
@@ -121,7 +135,7 @@ if 1 == flag_check_inputs
     end
 end
 
-%% Start of main code
+%% Main code
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   __  __       _
 %  |  \/  |     (_)
@@ -355,7 +369,7 @@ if strcmpi(variable_type_string,'quantization constant')
     end
 end
 
-%% Debugging?
+%% Plot the results (for debugging)?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   _____       _
 %  |  __ \     | |
@@ -371,4 +385,4 @@ if flag_do_debug
     fprintf(1, 'ENDING function: %s, in file: %s\n\n', st(1).name, st(1).file);
 end
 
-end
+end % Ends main function

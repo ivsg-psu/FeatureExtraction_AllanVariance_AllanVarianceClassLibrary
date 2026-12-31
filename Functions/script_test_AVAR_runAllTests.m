@@ -16,6 +16,11 @@
 % 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - In script_test_AVAR_runAllTests
 %   % * The tests of the demo window and menu run only with the examples
+%
+% 2026_12_30 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In script_test_AVAR_runAllTests
+%   % * Finds the checks by the section titles of IVSG template v1.11: "TEST
+%   %   % case: Number checks" and "BUG case: ..."
 
 %% Settings (EDIT HERE)
 flagRunExamples = false;
@@ -46,18 +51,20 @@ for ithFile = 1:numel(testFiles)
     testName = testFiles(ithFile).name(1:end-2);
     testText = fileread(fullfile(functionsFolder,testFiles(ithFile).name));
 
-    % The older scripts keep their number checks in one section, followed by
-    % examples. The newer scripts are checks from start to end.
-    firstCheck = strfind(testText,'%% Number checks');
-    endOfCheck = strfind(testText,'%% Code demos start here');
-    flagOnlySection = ~flagRunExamples && ~isempty(firstCheck);
+    % Scripts with a section "TEST case: Number checks" need DebugTools for
+    % their other sections, so only that section and the BUG cases run here.
+    % The other scripts need no DebugTools and run from start to end.
+    sectionTexts    = regexp(testText,'^%% .*?(?=^%% )','match','lineanchors');
+    isNumberCheck   = startsWith(sectionTexts,'%% TEST case: Number checks');
+    isBugCase       = startsWith(sectionTexts,'%% BUG case: ');
+    flagOnlySection = ~flagRunExamples && any(isNumberCheck);
 
     startTime = tic;
     try
         if flagOnlySection
             setenv('MATLABFLAG_AVAR_FLAG_CHECK_INPUTS','1');
             setenv('MATLABFLAG_AVAR_FLAG_DO_DEBUG','0');
-            fcn_INTERNAL_runText(testText(firstCheck(1):endOfCheck(1)-1));
+            fcn_INTERNAL_runText(strjoin(sectionTexts(isNumberCheck | isBugCase),newline));
         else
             fcn_INTERNAL_runText(testName);
         end

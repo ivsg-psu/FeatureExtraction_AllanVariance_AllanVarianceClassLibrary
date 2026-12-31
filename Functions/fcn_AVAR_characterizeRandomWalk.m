@@ -20,12 +20,27 @@ function random_walk_coefficient = fcn_AVAR_characterizeRandomWalk(avar,...
 % OUTPUTS:
 %   random_walk_coefficient: Noise coefficient for random walk [unit/sqrt(s)].
 %
+% DEPENDENCIES:
+%   fcn_AVAR_checkInputsToFunctions
+%
 % EXAMPLES:
 %   See the script:
 %       script_test_fcn_AVAR_characterizeRandomWalk.m for a full test suite.
 %
+% This function was written on or before 2026_01_19 by Satya Prasad
 % Author:  Satya Prasad (spmaddipatla@gmail.com)
 % Updated: 2026/01/19
+
+% REVISION HISTORY:
+%
+% 2026_12_30 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_AVAR_characterizeRandomWalk
+%   % * Layout as in IVSG template v1.11: section titles, header, flag names
+
+% TO-DO:
+%
+% 2026_12_30 by Sean Brennan, sbrennan@psu.edu
+% - (fill in items here)
 
 %% Debugging and Input checks
 
@@ -42,12 +57,12 @@ if (nargin==MAX_NARGIN && isequal(varargin{end},-1))
 else
     % Check to see if we are externally setting debug mode to be "on"
     flag_check_inputs = 1; % Flag to perform input checking
-    MATLABFLAG_LAPS_FLAG_DO_DEBUG = getenv("MATLABFLAG_AVAR_FLAG_DO_DEBUG");
-    MATLABFLAG_LAPS_FLAG_CHECK_INPUTS = getenv("MATLABFLAG_AVAR_FLAG_CHECK_INPUTS");
-    if ~isempty(MATLABFLAG_LAPS_FLAG_DO_DEBUG) && ~isempty(MATLABFLAG_LAPS_FLAG_CHECK_INPUTS)
-        flag_do_debug = str2double(MATLABFLAG_LAPS_FLAG_DO_DEBUG);
-        flag_check_inputs = str2double(MATLABFLAG_LAPS_FLAG_CHECK_INPUTS);
-    end % NOTE: END IF statment '~isempty(MATLABFLAG_LAPS_FLAG_DO_DEBUG) && ~isempty(MATLABFLAG_LAPS_FLAG_CHECK_INPUTS)'
+    MATLABFLAG_AVAR_FLAG_DO_DEBUG = getenv("MATLABFLAG_AVAR_FLAG_DO_DEBUG");
+    MATLABFLAG_AVAR_FLAG_CHECK_INPUTS = getenv("MATLABFLAG_AVAR_FLAG_CHECK_INPUTS");
+    if ~isempty(MATLABFLAG_AVAR_FLAG_DO_DEBUG) && ~isempty(MATLABFLAG_AVAR_FLAG_CHECK_INPUTS)
+        flag_do_debug = str2double(MATLABFLAG_AVAR_FLAG_DO_DEBUG);
+        flag_check_inputs = str2double(MATLABFLAG_AVAR_FLAG_CHECK_INPUTS);
+    end % NOTE: END IF statment '~isempty(MATLABFLAG_AVAR_FLAG_DO_DEBUG) && ~isempty(MATLABFLAG_AVAR_FLAG_CHECK_INPUTS)'
 end % NOTE: END IF statment '(nargin==MAX_NARGIN && isequal(varargin{end},-1))'
 
 if 1==flag_do_debug % If debugging is on, print on entry/exit to the function
@@ -55,7 +70,7 @@ if 1==flag_do_debug % If debugging is on, print on entry/exit to the function
     fprintf(1, 'STARTING function: %s, in file: %s\n', st(1).name, st(1).file);
 end % NOTE: END IF statment 'flag_do_debug'
 
-%% Check input arguments
+%% check input arguments?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   _____                   _       
 %  |_   _|                 | |      
@@ -89,7 +104,7 @@ if (0==flag_max_speed && 1==flag_check_inputs)
     end
 end % NOTE: END IF statement '(0==flag_max_speed && 1==flag_check_inputs)'
 
-%% Linear Regression to estimate noise coefficient
+%% Main code
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   __  __       _       
 %  |  \/  |     (_)      
@@ -99,6 +114,7 @@ end % NOTE: END IF statement '(0==flag_max_speed && 1==flag_check_inputs)'
 %  |_|  |_|\__,_|_|_| |_|
 % 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Linear Regression to estimate noise coefficient
 T_ARW   = 1./list_of_correlation_time;
 sigma_A = avar;
 W       = diag(10.^round(log10(sigma_A)));
@@ -107,7 +123,7 @@ C_ARW   = (eye(size(temp))/temp)*(T_ARW')*W*sigma_A;
 
 random_walk_coefficient = sqrt(C_ARW);
 
-%% Any debugging?
+%% Plot the results (for debugging)?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   _____       _                 
 %  |  __ \     | |                
@@ -122,4 +138,4 @@ if flag_do_debug
     fprintf(1, 'ENDING function: %s, in file: %s\n\n', st(1).name, st(1).file);
 end % NOTE: END IF statement 'flag_do_debug'
 
-end % NOTE: END function 'fcn_AVAR_characterizeRandomWalk'
+end % Ends main function

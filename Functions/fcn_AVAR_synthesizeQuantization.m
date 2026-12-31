@@ -37,10 +37,15 @@ function [quantization_noise,rate_quantization_noise,quantization_noise_coeffici
 %   quantization_noise_coefficient: Quantization noise coefficient.
 %   time_vector: time stamp for 'quantization_noise'.
 %
+% DEPENDENCIES:
+%   fcn_AVAR_checkInputsToFunctions
+%   fcn_DebugTools_checkInputsToFunctions
+%
 % EXAMPLES:
 %   See the script:
 %       script_test_fcn_AVAR_synthesizeQuantization.m for a full test suite.
 %
+% This function was written on or before 2026_01_19 by Satya Prasad
 % Author:  Satya Prasad (spmaddipatla@gmail.com)
 % Updated: 2026/01/19
 
@@ -56,6 +61,12 @@ function [quantization_noise,rate_quantization_noise,quantization_noise_coeffici
 %   % * Plotting calls name their figure and axes; the plot is unchanged
 %   % * New options by name, Seed and FigNum. Calls without them give the
 %   %   % same numbers as before
+%   % * Layout as in IVSG template v1.11: section titles, header, flag names
+
+% TO-DO:
+%
+% 2026_12_30 by Sean Brennan, sbrennan@psu.edu
+% - (fill in items here)
 
 arguments
     K
@@ -90,12 +101,12 @@ if isequal(fig_num,-1)
 else
     % Check to see if we are externally setting debug mode to be "on"
     flag_check_inputs = 1; % Flag to perform input checking
-    MATLABFLAG_LAPS_FLAG_DO_DEBUG = getenv("MATLABFLAG_AVAR_FLAG_DO_DEBUG");
-    MATLABFLAG_LAPS_FLAG_CHECK_INPUTS = getenv("MATLABFLAG_AVAR_FLAG_CHECK_INPUTS");
-    if ~isempty(MATLABFLAG_LAPS_FLAG_DO_DEBUG) && ~isempty(MATLABFLAG_LAPS_FLAG_CHECK_INPUTS)
-        flag_do_debug = str2double(MATLABFLAG_LAPS_FLAG_DO_DEBUG);
-        flag_check_inputs = str2double(MATLABFLAG_LAPS_FLAG_CHECK_INPUTS);
-    end % NOTE: END IF statment '~isempty(MATLABFLAG_LAPS_FLAG_DO_DEBUG) && ~isempty(MATLABFLAG_LAPS_FLAG_CHECK_INPUTS)'
+    MATLABFLAG_AVAR_FLAG_DO_DEBUG = getenv("MATLABFLAG_AVAR_FLAG_DO_DEBUG");
+    MATLABFLAG_AVAR_FLAG_CHECK_INPUTS = getenv("MATLABFLAG_AVAR_FLAG_CHECK_INPUTS");
+    if ~isempty(MATLABFLAG_AVAR_FLAG_DO_DEBUG) && ~isempty(MATLABFLAG_AVAR_FLAG_CHECK_INPUTS)
+        flag_do_debug = str2double(MATLABFLAG_AVAR_FLAG_DO_DEBUG);
+        flag_check_inputs = str2double(MATLABFLAG_AVAR_FLAG_CHECK_INPUTS);
+    end % NOTE: END IF statment '~isempty(MATLABFLAG_AVAR_FLAG_DO_DEBUG) && ~isempty(MATLABFLAG_AVAR_FLAG_CHECK_INPUTS)'
 end % NOTE: END IF statment 'isequal(fig_num,-1)'
 
 if 1==flag_do_debug % If debugging is on, print on entry/exit to the function
@@ -103,7 +114,7 @@ if 1==flag_do_debug % If debugging is on, print on entry/exit to the function
     fprintf(1, 'STARTING function: %s, in file: %s\n', st(1).name, st(1).file);
 end % NOTE: END IF statment 'flag_do_debug'
 
-%% Check input arguments
+%% check input arguments?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   _____                   _       
 %  |_   _|                 | |      
@@ -151,7 +162,7 @@ if (0==flag_max_speed && ~isempty(fig_num))
     flag_do_plots = 1;
 end % NOTE: END IF statement '(0==flag_max_speed && ~isempty(fig_num))'
 
-%% Synthesize Quantization Noise
+%% Main code
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   __  __       _       
 %  |  \/  |     (_)      
@@ -161,6 +172,7 @@ end % NOTE: END IF statement '(0==flag_max_speed && ~isempty(fig_num))'
 %  |_|  |_|\__,_|_|_| |_|
 % 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Synthesize Quantization Noise
 % The random numbers: from MATLAB's own stream, or, with a seed, from a
 % stream made only for this call
 if isempty(options.Seed)
@@ -192,7 +204,7 @@ output_signal      = q*round(input_signal/q);
 quantization_noise = input_signal - output_signal;
 rate_quantization_noise = [diff(quantization_noise)/sampling_interval; NaN];
 
-%% Any debugging?
+%% Plot the results (for debugging)?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   _____       _                 
 %  |  __ \     | |                
@@ -236,4 +248,4 @@ if flag_do_debug
     fprintf(1,'ENDING function: %s, in file: %s\n\n',st(1).name,st(1).file);
 end % NOTE: END IF statement 'flag_do_debug'
 
-end % NOTE: END function 'fcn_AVAR_synthesizeQuantization'
+end % Ends main function

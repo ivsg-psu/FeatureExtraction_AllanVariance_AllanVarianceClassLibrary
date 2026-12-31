@@ -51,6 +51,9 @@
 %   % * New option Seed=5: the same random numbers at every call, without
 %   %   % touching MATLAB's own. FigNum= works by name too. Calls without
 %   %   % them give the same numbers as before
+% - In all functions and test scripts but those of the demo tools
+%   % * Layout of the template: section titles, header parts, flag names
+%   % * 26 test scripts also test fast mode; no earlier check was dropped
 
 % TO-DO:
 %

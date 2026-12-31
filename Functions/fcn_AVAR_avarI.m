@@ -29,10 +29,15 @@ function allan_variance = fcn_AVAR_avarI(data_x,data_t,...
 %   allan_variance: A Mx1 vector of allan variance corresponding to each
 %   correlation time in 'list_of_correlation_time'.
 %
+% DEPENDENCIES:
+%   fcn_AVAR_checkInputsToFunctions
+%   fcn_DebugTools_checkInputsToFunctions
+%
 % EXAMPLES:
 %   See the script:
 %       script_test_fcn_AVAR_avarI.m
 % 
+% This function was written on or before 2026_01_19 by Hossein Haeri; adapted by Satya Prasad
 % Author:  Satya Prasad (spmaddipatla@gmail.com)
 % Updated: 2026/01/19
 
@@ -46,6 +51,12 @@ function allan_variance = fcn_AVAR_avarI(data_x,data_t,...
 % 2026_12_30 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - In fcn_AVAR_avarI
 %   % * Plotting calls name their figure and axes; the plot is unchanged
+%   % * Layout as in IVSG template v1.11: section titles, header, flag names
+
+% TO-DO:
+%
+% 2026_12_30 by Sean Brennan, sbrennan@psu.edu
+% - (fill in items here)
 
 %% Debugging and Input checks
 
@@ -62,12 +73,12 @@ if (nargin==MAX_NARGIN && isequal(varargin{end},-1))
 else
     % Check to see if we are externally setting debug mode to be "on"
     flag_check_inputs = 1; % Flag to perform input checking
-    MATLABFLAG_LAPS_FLAG_DO_DEBUG = getenv("MATLABFLAG_AVAR_FLAG_DO_DEBUG");
-    MATLABFLAG_LAPS_FLAG_CHECK_INPUTS = getenv("MATLABFLAG_AVAR_FLAG_CHECK_INPUTS");
-    if ~isempty(MATLABFLAG_LAPS_FLAG_DO_DEBUG) && ~isempty(MATLABFLAG_LAPS_FLAG_CHECK_INPUTS)
-        flag_do_debug = str2double(MATLABFLAG_LAPS_FLAG_DO_DEBUG);
-        flag_check_inputs = str2double(MATLABFLAG_LAPS_FLAG_CHECK_INPUTS);
-    end % NOTE: END IF statment '~isempty(MATLABFLAG_LAPS_FLAG_DO_DEBUG) && ~isempty(MATLABFLAG_LAPS_FLAG_CHECK_INPUTS)'
+    MATLABFLAG_AVAR_FLAG_DO_DEBUG = getenv("MATLABFLAG_AVAR_FLAG_DO_DEBUG");
+    MATLABFLAG_AVAR_FLAG_CHECK_INPUTS = getenv("MATLABFLAG_AVAR_FLAG_CHECK_INPUTS");
+    if ~isempty(MATLABFLAG_AVAR_FLAG_DO_DEBUG) && ~isempty(MATLABFLAG_AVAR_FLAG_CHECK_INPUTS)
+        flag_do_debug = str2double(MATLABFLAG_AVAR_FLAG_DO_DEBUG);
+        flag_check_inputs = str2double(MATLABFLAG_AVAR_FLAG_CHECK_INPUTS);
+    end % NOTE: END IF statment '~isempty(MATLABFLAG_AVAR_FLAG_DO_DEBUG) && ~isempty(MATLABFLAG_AVAR_FLAG_CHECK_INPUTS)'
 end % NOTE: END IF statment '(nargin==MAX_NARGIN && isequal(varargin{end},-1))'
 
 if 1==flag_do_debug % If debugging is on, print on entry/exit to the function
@@ -75,7 +86,7 @@ if 1==flag_do_debug % If debugging is on, print on entry/exit to the function
     fprintf(1, 'STARTING function: %s, in file: %s\n', st(1).name, st(1).file);
 end % NOTE: END IF statment 'flag_do_debug'
 
-%% Check input arguments
+%% check input arguments?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   _____                   _       
 %  |_   _|                 | |      
@@ -131,7 +142,7 @@ if (0==flag_max_speed && nargin==MAX_NARGIN)
     end % NOTE: END IF statement '~isempty(temp)'
 end % NOTE: END IF statement '(0==flag_max_speed && nargin==MAX_NARGIN)'
 
-%% Calculate Allan Variance of irregularly sampled data
+%% Main code
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   __  __       _       
 %  |  \/  |     (_)      
@@ -141,6 +152,7 @@ end % NOTE: END IF statement '(0==flag_max_speed && nargin==MAX_NARGIN)'
 %  |_|  |_|\__,_|_|_| |_|
 % 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Calculate Allan Variance of irregularly sampled data
 number_of_correlation_time = numel(list_of_correlation_time);
 if isnan(min_time)
     min_time = data_t(1);
@@ -193,7 +205,7 @@ for tau_indx = 1:number_of_correlation_time
     allan_variance(tau_indx) = 0.5*allan_variance_sum/total_weight;
 end % NOTE: END FOR loop 'number_of_correlation_time'
 
-%% Any debugging?
+%% Plot the results (for debugging)?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   _____       _                 
 %  |  __ \     | |                
@@ -225,4 +237,4 @@ if flag_do_debug
     fprintf(1,'ENDING function: %s, in file: %s\n\n',st(1).name,st(1).file);
 end % NOTE: END IF statement 'flag_do_debug'
 
-end % NOTE: END function 'fcn_AVAR_avarI'
+end % Ends main function

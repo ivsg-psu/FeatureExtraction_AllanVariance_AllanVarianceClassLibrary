@@ -1,5 +1,5 @@
 # Work queue: AllanVarianceClassLibrary   (updated 2026-12-30)
-Next IDs: Q010 · S001 · W019 · D011 · T002 · B007 · L001 · R001
+Next IDs: Q010 · S001 · W020 · D011 · T002 · B007 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -21,10 +21,10 @@ Next IDs: Q010 · S001 · W019 · D011 · T002 · B007 · L001 · R001
 *One card per topic, its open W- and T-items inside, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name or Claude. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 The demos and the repo's layout are ready for users
-*The branch follows the steps of template v1.11 (W015, not released yet). The four demos are still drafts: no person has judged their pace and words. The older test scripts do not have the template's sections.*
+*The branch follows the steps of template v1.11 (W015, not released yet). The four demos are still drafts: no person has judged their pace and words. Functions and test scripts have the template's layout (W017).*
 - **Status:** Now
 - **Goal:** G2
-- **What:** Sean looks at the demos, and Claude changes what he asks for; Claude gives the test scripts the template's sections.
+- **What:** Sean looks at the demos, and Claude changes what Sean asks for; Sean decides about three script names.
 - **Why:** The demos are the first thing a new user sees, and Claude only ran them hidden.
 - **How:** T001 on the review page; the kit's template check lists what is left. No release and no merge request yet: more goes into the same release.
 - **Then:** The word "draft" goes (W013).
@@ -35,7 +35,7 @@ Next IDs: Q010 · S001 · W019 · D011 · T002 · B007 · L001 · R001
 - **Can start:** now
 - **As of:** 2026-12-30 21:42
 - **W-items:**
-  - W017 (Claude): the older test scripts have the template's sections (DEMO, TEST, FAST, BUG, fail conditions), and three script names follow the naming rule or have a recorded exception; the template check then has no FAIL, which the next release needs
+  - W019 (Sean, light): three script names break the template's naming rule: `script_test_AVAR_runAllTests` (proposed: an exception) and the two `script_compare_...` (proposed: to `Functions/DEPRECATED`); the coordinating agent asks Sean; the next release needs it
   - T001 (Sean, light): the pace, words and order of the four draft demos; ready to watch
   - W013 (Claude, waiting): the demos lose the word "draft"; Resumes when: T001 is answered
 
@@ -155,6 +155,7 @@ Next IDs: Q010 · S001 · W019 · D011 · T002 · B007 · L001 · R001
 - **ID:** W007
 
 ## Finished (newest first)
+- 2026-12-30 W017 Template layout, not released yet: section titles, header parts and flag names in 34 functions; the template's sections in 34 test scripts, with FAST cases in the 26 older ones (REQ_0_AllanVarianceRoot_W008). The three script names became W019.
 - 2026-12-30 W018 The eight synthesize functions that draw random numbers take Seed= and FigNum= by name, not released yet (D010; REQ_0_AllanVarianceRoot_W007). Calls without them give the numbers of AVAR_2026_12_25b exactly.
 - 2026-12-30 W015 Template v1.11, not released yet: the four demos and the demo tools (28a18b2); plotting calls that name their axes in 24 functions, plots unchanged (the commit after it). The test scripts' sections became W017.
 - 2026-12-30 W016 The input checker refuses unknown type names and knows 'non negative integer' (commit e60b357, not released yet; B006).

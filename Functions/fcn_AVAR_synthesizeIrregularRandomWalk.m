@@ -47,10 +47,15 @@ function [ireg_random_walk,ireg_time_vector] = ...
 %   ireg_time_vector: A 'number_of_time_steps x 1' vector of time 
 %   corresponding to 'ireg_random_walk'.
 %
+% DEPENDENCIES:
+%   fcn_AVAR_checkInputsToFunctions
+%   fcn_DebugTools_checkInputsToFunctions
+%
 % EXAMPLES:
 %   See the script:
 %       script_test_fcn_AVAR_synthesizeIrregularRandomWalk.m for a full test suite.
 %
+% This function was written on or before 2026_01_19 by Satya Prasad
 % Author:  Satya Prasad (spmaddipatla@gmail.com)
 % Updated: 2026/01/19
 
@@ -66,6 +71,12 @@ function [ireg_random_walk,ireg_time_vector] = ...
 %   % * Plotting calls name their figure and axes; the plot is unchanged
 %   % * New options by name, Seed and FigNum. Calls without them give the
 %   %   % same numbers as before
+%   % * Layout as in IVSG template v1.11: section titles, header, flag names
+
+% TO-DO:
+%
+% 2026_12_30 by Sean Brennan, sbrennan@psu.edu
+% - (fill in items here)
 
 arguments
     random_walk_coefficient
@@ -100,12 +111,12 @@ if isequal(fig_num,-1)
 else
     % Check to see if we are externally setting debug mode to be "on"
     flag_check_inputs = 1; % Flag to perform input checking
-    MATLABFLAG_LAPS_FLAG_DO_DEBUG = getenv("MATLABFLAG_AVAR_FLAG_DO_DEBUG");
-    MATLABFLAG_LAPS_FLAG_CHECK_INPUTS = getenv("MATLABFLAG_AVAR_FLAG_CHECK_INPUTS");
-    if ~isempty(MATLABFLAG_LAPS_FLAG_DO_DEBUG) && ~isempty(MATLABFLAG_LAPS_FLAG_CHECK_INPUTS)
-        flag_do_debug = str2double(MATLABFLAG_LAPS_FLAG_DO_DEBUG);
-        flag_check_inputs = str2double(MATLABFLAG_LAPS_FLAG_CHECK_INPUTS);
-    end % NOTE: END IF statment '~isempty(MATLABFLAG_LAPS_FLAG_DO_DEBUG) && ~isempty(MATLABFLAG_LAPS_FLAG_CHECK_INPUTS)'
+    MATLABFLAG_AVAR_FLAG_DO_DEBUG = getenv("MATLABFLAG_AVAR_FLAG_DO_DEBUG");
+    MATLABFLAG_AVAR_FLAG_CHECK_INPUTS = getenv("MATLABFLAG_AVAR_FLAG_CHECK_INPUTS");
+    if ~isempty(MATLABFLAG_AVAR_FLAG_DO_DEBUG) && ~isempty(MATLABFLAG_AVAR_FLAG_CHECK_INPUTS)
+        flag_do_debug = str2double(MATLABFLAG_AVAR_FLAG_DO_DEBUG);
+        flag_check_inputs = str2double(MATLABFLAG_AVAR_FLAG_CHECK_INPUTS);
+    end % NOTE: END IF statment '~isempty(MATLABFLAG_AVAR_FLAG_DO_DEBUG) && ~isempty(MATLABFLAG_AVAR_FLAG_CHECK_INPUTS)'
 end % NOTE: END IF statment 'isequal(fig_num,-1)'
 
 if 1==flag_do_debug % If debugging is on, print on entry/exit to the function
@@ -113,7 +124,7 @@ if 1==flag_do_debug % If debugging is on, print on entry/exit to the function
     fprintf(1, 'STARTING function: %s, in file: %s\n', st(1).name, st(1).file);
 end % NOTE: END IF statment 'flag_do_debug'
 
-%% Check input arguments
+%% check input arguments?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   _____                   _       
 %  |_   _|                 | |      
@@ -164,7 +175,7 @@ if (0==flag_max_speed && ~isempty(fig_num))
     flag_do_plots = 1;
 end % NOTE: END IF statement '(0==flag_max_speed && ~isempty(fig_num))'
 
-%% Synthesize irregularly sampled Random Walk
+%% Main code
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   __  __       _       
 %  |  \/  |     (_)      
@@ -174,6 +185,7 @@ end % NOTE: END IF statement '(0==flag_max_speed && ~isempty(fig_num))'
 %  |_|  |_|\__,_|_|_| |_|
 % 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Synthesize irregularly sampled Random Walk
 % The random numbers: from MATLAB's own stream, or, with a seed, from a
 % stream made only for this call
 if isempty(options.Seed)
@@ -225,7 +237,7 @@ elseif strcmp(synthesis_method,'nonuniform_timestamp')
     end % NOTE: END IF statement 'isempty(ireg_time_vector)'
 end % NOTE: END IF statement 'strcmp(synthesis_method,'missing_data')'
 
-%% Any debugging?
+%% Plot the results (for debugging)?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   _____       _                 
 %  |  __ \     | |                
@@ -260,4 +272,4 @@ if flag_do_debug
     fprintf(1,'ENDING function: %s, in file: %s\n\n',st(1).name,st(1).file);
 end % NOTE: END IF statement 'flag_do_debug'
 
-end % NOTE: END function 'fcn_AVAR_synthesizeIrregularRandomWalk'
+end % Ends main function
