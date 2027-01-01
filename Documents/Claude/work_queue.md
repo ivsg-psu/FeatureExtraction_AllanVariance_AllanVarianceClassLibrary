@@ -1,5 +1,5 @@
 # Work queue: AllanVarianceClassLibrary   (updated 2027-01-01)
-Next IDs: Q011 · S001 · W021 · D011 · T002 · B007 · L001 · R001
+Next IDs: Q013 · S001 · W021 · D012 · T002 · B007 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -35,7 +35,6 @@ Next IDs: Q011 · S001 · W021 · D011 · T002 · B007 · L001 · R001
 - **Can start:** now
 - **As of:** 2027-01-01 03:21
 - **W-items:**
-  - W020 (Claude, waiting): the library becomes the home of `fcn_AVAR_mseMA`, `fcn_AVAR_RDeltaRandomWalk` and `fcn_AVAR_RDeltaWhiteNoise`, with their tests (AVRT-D008, REQ_0_AllanVarianceRoot_W009); Resumes when: the six files are in this repo's requests folder
   - W019 (Sean, light): three script names still break the template's naming rule; the two `script_compare_...` now live in `ComparisonScripts/` (AVRT-D009) with their names unchanged, and a new name for `script_test_AVAR_runAllTests` is being discussed; the coordinating agent asks Sean; the next release needs it
   - T001 (Sean, light): the pace, words and order of the four draft demos; ready to watch
   - W013 (Claude, waiting): the demos lose the word "draft"; Resumes when: T001 is answered
@@ -82,7 +81,7 @@ Next IDs: Q011 · S001 · W021 · D011 · T002 · B007 · L001 · R001
 ## Item notes
 *Longer records of cards, by ID, when a card would grow too long.*
 - **Change list of the template move (W013).** Taken from the Templates README, releases v1.0 to v1.10: main demo with bootstrap v1.8 (checked identical to the template's); `dependencies.json`; `DemoScripts/` with the menu; the three demo tools with their tests; `Datafiles/` renamed `Data/`; `README_DATA.md`, `README_IMAGES.md`; `.gitignore`; README. Not done, on purpose: older functions keep positional inputs, their `gca`/`gcf` calls and old headers, and older test scripts keep `clear all` (their own work items if wanted).
-- **W010 MAFilter's request (its W009):** its item 2 (debug mode) is not present here, tested 2026-12-25; its item 3 (the square) was already right here. MAFilter offers `fcn_AVAR_avarMA` and `fcn_AVAR_mseMA`, which this library does not hold; moving them here would be Sean's decision.
+- **W010 MAFilter's request (its W009):** its item 2 (debug mode) is not present here, tested 2026-12-25; its item 3 (the square) was already right here. MAFilter offered `fcn_AVAR_avarMA` and `fcn_AVAR_mseMA`; the second came here as W020, the first stays in MAFilter.
 - **B001 Wrong values for lists that start above 2 (W001).** Cause: each step averaged pairs of the previous means, but the first step assumed means of half the first interval. Measured before the fix, against the standard algorithm: starts at 1 and 2 right to rounding error; starts at 4, 8 and 16 off by up to 1.07, 3.07 and 8.97 times the right value. Fix: `fcn_AVAR_favar.m`, `fcn_AVAR_favarI.m`, averaging doubles up from 1. Guard: BUG cases in their test scripts.
 - **B002 The dynamic functions stopped at the second call for lists that do not start at 1.** Cause: the means at interval 1 were set only when 1 was in the list. Fix: `fcn_AVAR_dFavar.m`, `fcn_AVAR_dFavarI.m`. Guard: BUG cases in their test scripts.
 - **B003 "Assertion failed" instead of the clear message (W003).** Cause: callers compared the checker's text with older wording. Fix: the expected text in five functions. Guard: BUG cases in the tests of the checker, `fcn_AVAR_favar` and `fcn_AVAR_dFavar`; the other three were checked once, by a scratch script.
@@ -156,6 +155,7 @@ Next IDs: Q011 · S001 · W021 · D011 · T002 · B007 · L001 · R001
 - **ID:** W007
 
 ## Finished (newest first)
+- 2027-01-01 W020 The library is the home of `fcn_AVAR_mseMA`, `fcn_AVAR_RDeltaRandomWalk` and `fcn_AVAR_RDeltaWhiteNoise`, with their tests, not released yet (AVRT-D008, REQ_0_AllanVarianceRoot_W009; read from MAFilter, Q011 A). Same outputs as MAFilter's versions in 1,260 calls.
 - 2026-12-30 W017 Template layout, not released yet: section titles, header parts and flag names in 34 functions; the template's sections in 34 test scripts, with FAST cases in the 26 older ones (REQ_0_AllanVarianceRoot_W008). The three script names became W019.
 - 2026-12-30 W018 The eight synthesize functions that draw random numbers take Seed= and FigNum= by name, not released yet (D010; REQ_0_AllanVarianceRoot_W007). Calls without them give the numbers of AVAR_2026_12_25b exactly.
 - 2026-12-30 W015 Template v1.11, not released yet: the four demos and the demo tools (28a18b2); plotting calls that name their axes in 24 functions, plots unchanged (the commit after it). The test scripts' sections became W017.

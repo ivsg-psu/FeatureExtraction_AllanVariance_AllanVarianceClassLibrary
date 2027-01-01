@@ -56,6 +56,8 @@
 %   % * 26 test scripts also test fast mode; no earlier check was dropped
 % - New folder ComparisonScripts, on the path
 %   % * Holds the two script_compare files, moved from Functions
+% - New functions, moved here from the MAFilter repo with the same results
+%   % * fcn_AVAR_mseMA, fcn_AVAR_RDeltaRandomWalk, fcn_AVAR_RDeltaWhiteNoise
 
 % TO-DO:
 %

@@ -61,3 +61,8 @@ Affects: W015, and later template moves.
 "Yes, add it": the eight `synthesize` functions that draw random numbers get an optional input `Seed=5`, and `FigNum=` by name; calls written before keep working with the same results.  ← Q009 A
 Why: they replace the `generateWhiteNoise` and `generateRandomWalk` copies in six other repos (the coordinating agent's AVRT-D005, AVRT-D006).
 Affects: W018.
+
+## D011 · 2027-01-01, about 3:56 AM ET · Sean Brennan (clicked in this repo's chat)
+"Yes, from now on": Claude may read, never write, the MAFilter repo from this repo's sessions; Claude added the folder, read only, to the approved list in CLAUDE.local.md.  ← Q011 A
+Why: this library becomes the home of three functions that were in MAFilter (the coordinating agent's AVRT-D008).
+Affects: W020, and later comparisons with MAFilter.

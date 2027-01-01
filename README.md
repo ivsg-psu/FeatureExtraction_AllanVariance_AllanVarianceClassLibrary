@@ -48,6 +48,14 @@
       </ul>
     </li>
     <li>
+      <a href="#correlation-and-filter-error-from-noise-coefficients">Correlation and Filter Error from Noise Coefficients</a>
+      <ul>
+        <li><a href="#fcn_avar_rdeltawhitenoise">fcn_AVAR_RDeltaWhiteNoise - Auto-correlation of the differences between averages, for white noise</li>
+        <li><a href="#fcn_avar_rdeltarandomwalk">fcn_AVAR_RDeltaRandomWalk - Auto-correlation of the differences between averages, for random walk</li>
+        <li><a href="#fcn_avar_msema">fcn_AVAR_mseMA - Mean squared error of a moving average filter</li>
+      </ul>
+    </li>
+    <li>
       <a href="#noise-synthesis">Noise Synthesis</a>
       <ul>
         <li><a href="#fcn_avar_synthesizewhitenoise">fcn_AVAR_synthesizeWhiteNoise - Synthesizes white noise</li>
@@ -277,6 +285,26 @@ The function fcn_AVAR_avarRateRamp calculates AVAR of rate ramp as a function of
   <figcaption>AVAR of rate ramp with a noise coefficient of 1e-8 at 20Hz.</figcaption>
   <!--font size="-2">Photo by <a href="https://unsplash.com/ko/@samuelchenard?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Samuel Chenard</a> on <a href="https://unsplash.com/photos/Bdc8uzY9EPw?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a></font -->
 </pre>
+
+<a href="#featureExtraction_allanvariance_allanvarianceclasslibrary">Back to top</a>
+
+***
+
+### Correlation and Filter Error from Noise Coefficients
+
+These functions calculate other properties of white noise and random walk from their coefficients. They make no plots, so they take no figure number.
+
+#### fcn_AVAR_RDeltaWhiteNoise
+
+The function fcn_AVAR_RDeltaWhiteNoise calculates the auto-correlation, at a given lag, of the difference between successive averages of white noise. At lag 0 it is twice the AVAR.
+
+#### fcn_AVAR_RDeltaRandomWalk
+
+The function fcn_AVAR_RDeltaRandomWalk does the same for random walk.
+
+#### fcn_AVAR_mseMA
+
+The function fcn_AVAR_mseMA calculates the mean squared error of a moving average filter, for a random walk corrupted by white noise (noise model 1) or a constant corrupted by random walk and white noise (noise model 2, which also needs a time vector).
 
 <a href="#featureExtraction_allanvariance_allanvarianceclasslibrary">Back to top</a>
 
