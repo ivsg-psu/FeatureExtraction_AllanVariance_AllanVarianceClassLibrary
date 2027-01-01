@@ -120,6 +120,7 @@ To get a local copy up and running follow these simple steps.
 
 The following are the top level directories within the repository:
 <ul>
+ <li>/ComparisonScripts folder: Two scripts that compare the dynamic functions (fcn_AVAR_dFavar, fcn_AVAR_dFavarI) with repeated runs of the fast ones (fcn_AVAR_favar, fcn_AVAR_favarI). They are run by hand.</li>
  <li>/Data folder: The sample data used by the first demo, described in README_DATA.md.</li>
  <li>/DemoScripts folder: The demos that the menu of script_demo_AVAR.m runs. Each has an explanation file, Documents/Documentation_AVAR_DemoExplanation_&lt;topic&gt;.md.</li>
  <li>/Documents folder: Descriptions of the functionality and usage of the various MATLAB functions and scripts in the repository.</li>

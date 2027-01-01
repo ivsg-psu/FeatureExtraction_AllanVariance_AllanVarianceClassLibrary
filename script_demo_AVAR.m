@@ -54,6 +54,8 @@
 % - In all functions and test scripts but those of the demo tools
 %   % * Layout of the template: section titles, header parts, flag names
 %   % * 26 test scripts also test fast mode; no earlier check was dropped
+% - New folder ComparisonScripts, on the path
+%   % * Holds the two script_compare files, moved from Functions
 
 % TO-DO:
 %
@@ -87,7 +89,7 @@ repoSettings.RepoShortName = 'AVAR';
 repoSettings.ExpectedRelease = '2025b';
 
 % Folders of this repo to add to the MATLAB path
-repoSettings.ProjectFolders = {'Functions','Data','DemoScripts'};
+repoSettings.ProjectFolders = {'Functions','Data','DemoScripts','ComparisonScripts'};
 
 % Class repos only: set to true to create the Submissions and StudentWork
 % folders. Folders go on the path only if listed in ProjectFolders above

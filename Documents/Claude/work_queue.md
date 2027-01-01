@@ -1,5 +1,5 @@
-# Work queue: AllanVarianceClassLibrary   (updated 2026-12-30)
-Next IDs: Q010 · S001 · W020 · D011 · T002 · B007 · L001 · R001
+# Work queue: AllanVarianceClassLibrary   (updated 2027-01-01)
+Next IDs: Q011 · S001 · W021 · D011 · T002 · B007 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -17,7 +17,7 @@ Next IDs: Q010 · S001 · W020 · D011 · T002 · B007 · L001 · R001
 - **The review page**: `Documents/Documentation_AllanVarianceClassLibrary_review_2026-12-25.md`.
 
 ## Priorities
-*As of: 2026-12-30 21:42*
+*As of: 2027-01-01 03:21*
 *One card per topic, its open W- and T-items inside, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name or Claude. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 The demos and the repo's layout are ready for users
@@ -33,9 +33,10 @@ Next IDs: Q010 · S001 · W020 · D011 · T002 · B007 · L001 · R001
 - **Sean's part:** Light: about 10 min.
 - **Duration:** Claude 60 min, Sean 10 min
 - **Can start:** now
-- **As of:** 2026-12-30 21:42
+- **As of:** 2027-01-01 03:21
 - **W-items:**
-  - W019 (Sean, light): three script names break the template's naming rule: `script_test_AVAR_runAllTests` (proposed: an exception) and the two `script_compare_...` (proposed: to `Functions/DEPRECATED`); the coordinating agent asks Sean; the next release needs it
+  - W020 (Claude, waiting): the library becomes the home of `fcn_AVAR_mseMA`, `fcn_AVAR_RDeltaRandomWalk` and `fcn_AVAR_RDeltaWhiteNoise`, with their tests (AVRT-D008, REQ_0_AllanVarianceRoot_W009); Resumes when: the six files are in this repo's requests folder
+  - W019 (Sean, light): three script names still break the template's naming rule; the two `script_compare_...` now live in `ComparisonScripts/` (AVRT-D009) with their names unchanged, and a new name for `script_test_AVAR_runAllTests` is being discussed; the coordinating agent asks Sean; the next release needs it
   - T001 (Sean, light): the pace, words and order of the four draft demos; ready to watch
   - W013 (Claude, waiting): the demos lose the word "draft"; Resumes when: T001 is answered
 
@@ -62,7 +63,7 @@ Next IDs: Q010 · S001 · W020 · D011 · T002 · B007 · L001 · R001
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- none
+- Q010 May Claude correct three places in this repo's `CLAUDE.md` after the two comparison scripts moved to `ComparisonScripts/`? "Commands" gives their old path, "Layout" says they are in `Functions/`, and the new folder is not listed. A: Yes (recommended). B: Sean edits it. Until then `CLAUDE.md` names the old folder.
 
 ### Set aside for Sean (unattended night of 2026-12-25)
 - What `Data/sample_data.mat` holds: the unit of `noise`, and whether it was measured or synthesized. `Data/README_DATA.md` says "not recorded".
