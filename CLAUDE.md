@@ -27,12 +27,13 @@ A MATLAB library for Allan variance (AVAR), a measure of how a signal's noise de
 
 ## Commands
 - Demo: run `script_demo_AVAR.m`; the first run needs the internet. It installs DebugTools into `Utilities/`, sets the path and opens the demo menu; it changes files: see Gotchas. Hidden, with answers given in advance: `setenv('MATLABFLAG_AVAR_DEMO_MENU_RESPONSES','1|2|3|4|q')` first.
-- Full test suite: `Functions/script_test_AVAR_runAllTests.m`. As it stands it runs the number checks of 34 test scripts in seconds, without DebugTools; `flagRunExamples = true` also runs the older scripts' examples and the 3 tests of the demo tools, needs DebugTools, and takes about 4 minutes (measured 2026-12-25; log: `Documents/Claude/long_runs.md`). The two `Functions/script_compare_*.m` are run by hand, under a minute each.
+- Full test suite: `Functions/script_test_AVAR_runAllTests.m`. As it stands it runs the number checks of 34 test scripts in seconds, without DebugTools; `flagRunExamples = true` also runs the older scripts' examples and the 3 tests of the demo tools, needs DebugTools, and takes about 4 minutes (measured 2026-12-25; log: `Documents/Claude/long_runs.md`). The two `ComparisonScripts/script_compare_*.m` are run by hand, under a minute each.
 - Rebuild or batch command: none. (from `git ls-files`)
 - Needs MATLAB R2021a or newer (Name=Value inputs in the demo tools and the synthesize functions; tested on R2025b only) and, for the confidence curves, the Statistics and Machine Learning Toolbox (`icdf`, from fcn_AVAR_avarEmpiricalConfidenceCurves.m and fcn_AVAR_avarNumericalConfidenceCurves.m).
 
 ## Layout (only what differs from the profile's standard)
-- `Functions/`: all `fcn_AVAR_*` functions, their test scripts, and two scripts that compare the dynamic functions with repeated FAVAR runs. (from `git ls-files`)
+- `Functions/`: all `fcn_AVAR_*` functions and their test scripts. (from `git ls-files`)
+- `ComparisonScripts/`: two scripts that compare the dynamic functions with repeated FAVAR runs; they were in `Functions/` until 2027-01-01. (from `git ls-files`)
 - Template: v1.11, bootstrap v1.8. Three functions are copies from the Templates repo, renamed: `fcn_AVAR_demoPanels`, `fcn_AVAR_demoMenu`, `fcn_AVAR_demoIcon`. A fix to them goes to Templates as a request.
 - `Data/`: `sample_data.mat`, the first demo's input, with fields `time` and `noise`; it was `Datafiles/` until 2026-12-25. (from DemoScripts/script_demo_AVAR_characterizeNoise.m)
 - `DemoScripts/`: the demos of the menu; each has `Documents/Documentation_AVAR_DemoExplanation_<topic>.md`.

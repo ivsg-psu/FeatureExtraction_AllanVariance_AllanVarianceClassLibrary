@@ -63,7 +63,7 @@ Next IDs: Q011 · S001 · W021 · D011 · T002 · B007 · L001 · R001
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- Q010 May Claude correct three places in this repo's `CLAUDE.md` after the two comparison scripts moved to `ComparisonScripts/`? "Commands" gives their old path, "Layout" says they are in `Functions/`, and the new folder is not listed. A: Yes (recommended). B: Sean edits it. Until then `CLAUDE.md` names the old folder.
+- none
 
 ### Set aside for Sean (unattended night of 2026-12-25)
 - What `Data/sample_data.mat` holds: the unit of `noise`, and whether it was measured or synthesized. `Data/README_DATA.md` says "not recorded".
